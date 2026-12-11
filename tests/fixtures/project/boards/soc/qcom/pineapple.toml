@@ -1,0 +1,96 @@
+# SoC layer: what every device on this chip shares, per KMI branch.
+# Merged before the OEM and device layers (see boards/device/aurora/device.toml for the order).
+
+arch = "arm64"
+
+# The module blocklist plugin of the vendor: blocklists/qcom-debug.toml of the
+# vendor repository.
+[modules]
+block_lists = ["qcom-debug"]
+
+[kernel]
+"android14-6.1" = {
+  features = {},
+}
+
+# The SoC module group of the module layer (soc-sm8850 of src_oplus, built by
+# scripts/module-layer). Its group.toml names configs/canoe_perf.bzl as the base configuration;
+# these values apply on top of it. They enable the drivers Pineapple needs instead of dropping
+# the registrations canoe_perf.bzl leaves off. The ARCH_KALAMA and *_KALAMA Kconfig entries
+# that only this tree adds need no value here: they have no default, nothing selects them and
+# canoe_perf.bzl does not set them, so they are n.
+"android17-6.18" = {
+  module_groups = {
+    "groups/acme/chip-alpha" = {
+      config = {
+        CONFIG_ARCH_PINEAPPLE = "y",
+        CONFIG_ARM_QCOM_CPUFREQ_HW = "m",
+        CONFIG_ARM_QCOM_CPUFREQ_HW_DEBUG = "m",
+        CONFIG_BACKLIGHT_QCOM_SPMI_WLED = "m",
+        CONFIG_DRM_DP_AUX_BUS = "m",
+        # On the legacy path the host runs the vCPUs of secondary VMs (the TEE VM among them)
+        # through the proxy scheduler in gunyah_loader. Without it, GH_VCPU_RUN only waits for
+        # the VM to exit and the VM never boots.
+        CONFIG_GH_PROXY_SCHED = "m",
+        CONFIG_GH_SECURE_VM_LOADER = "m",
+        # The AVF-path vCPU manager registers the same resource manager callbacks and exports
+        # the same symbols as the proxy scheduler; stock pineapple does not ship it.
+        CONFIG_GH_VCPU_MGR = "n",
+        CONFIG_GH_VIRT_WATCHDOG = "m",
+        CONFIG_GUNYAH_QCOM_PLATFORM = "m",
+        CONFIG_INTERCONNECT_QCOM_PINEAPPLE = "m",
+        CONFIG_LEDS_QTI_FLASH = "m",
+        CONFIG_LEDS_QTI_TRI_LED = "m",
+        CONFIG_MSM_CORE_HANG_DETECT = "m",
+        CONFIG_MSM_TMECOM_QMP = "m",
+        # Also builds the legacy generic compatible, requested for the first-stage set.
+        CONFIG_PHY_QCOM_UFS_V4 = "m",
+        CONFIG_PHY_QCOM_UFS_V4_PINEAPPLE = "m",
+        CONFIG_PINCTRL_PINEAPPLE = "m",
+        CONFIG_PWM_QTI_LPG = "m",
+        # The Pineapple crypto BAM uses the standard NDP pipe offsets (0x13000); the canoe
+        # "optimized" ones (0xc000) hit unmapped BAM space and abort.
+        CONFIG_QCE_OPTIMIZED_BAM = "n",
+        CONFIG_QCOM_CPUSS_SLEEP_STATS = "m",
+        # Pineapple uses the original CRM register interface.
+        CONFIG_QCOM_CRM = "m",
+        # Pineapple uses the original CRM register interface, not CRM v2.
+        CONFIG_QCOM_CRM_V2 = "n",
+        CONFIG_QCOM_DMABUF_HEAPS_UBWCP = "y",
+        # Reads struct walt_task_struct from the Android task vendor data, which is invalid with
+        # CONFIG_SCHED_WALT=n (module_load.skip of boards/device/aurora/device.toml).
+        CONFIG_QCOM_HUNG_TASK_ENH = "n",
+        CONFIG_QCOM_LLCC_PERFMON = "m",
+        CONFIG_QCOM_QFPROM_SYS = "m",
+        # Keeps the module soft dependency that the pinctrl driver declares.
+        CONFIG_QCOM_TLMM_VM_IRQCHIP = "m",
+        CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE = "y",
+        # A Pineapple CPUCP SCMI client (stock 6.1 vendor_boot).
+        CONFIG_QTI_C1DCVS_SCMI_V2 = "m",
+        # A Pineapple CPUCP SCMI client (stock 6.1 vendor_boot).
+        CONFIG_QTI_CPUFREQ_STATS_SCMI_V2 = "m",
+        # thermal_pause mitigates only through walt_pause_cpus/walt_resume_cpus, whose !WALT
+        # stubs return success without pausing a CPU (module_load.skip of the device layer).
+        CONFIG_QTI_CPU_PAUSE_COOLING_DEVICE = "n",
+        CONFIG_QTI_CPU_VOLTAGE_COOLING_DEVICE = "m",
+        # A Pineapple CPUCP SCMI client (stock 6.1 vendor_boot).
+        CONFIG_QTI_DYNPF_SCMI = "m",
+        CONFIG_QTI_THERMAL_LIMITS_DCVS = "m",
+        # The first-stage loader uses the legacy secure-VM path.
+        CONFIG_QTVM_WITH_AVF = "n",
+        CONFIG_REGULATOR_QPNP_LCDB = "m",
+        # The SoC modules are still built with WALT off, although the aurora daily kernel has
+        # WALT built in; hung_task_enh and thermal_pause stay off with it.
+        CONFIG_SCHED_WALT = "n",
+        CONFIG_SM_CAMCC_PINEAPPLE = "m",
+        CONFIG_SM_DEBUGCC_PINEAPPLE = "m",
+        CONFIG_SM_DISPCC_PINEAPPLE = "m",
+        CONFIG_SM_GCC_PINEAPPLE = "m",
+        CONFIG_SM_GPUCC_PINEAPPLE = "m",
+        CONFIG_SM_TCSRCC_PINEAPPLE = "m",
+        CONFIG_SM_VIDEOCC_PINEAPPLE = "m",
+        CONFIG_USB_MSM_EUSB2_PHY = "m",
+      },
+    },
+  },
+}

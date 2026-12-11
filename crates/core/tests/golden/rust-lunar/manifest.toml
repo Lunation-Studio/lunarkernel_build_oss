@@ -1,0 +1,44 @@
+name = "LunarKernel Rust crate"
+
+[license]
+spdx = "GPL-2.0"
+
+[origin]
+kind = "backport"
+basis = [
+  "ACK android17-6.18-2026-06_r75 (ca332eba048a) rust/kernel; see README.md for per-module origins and original code",
+  "Mainline v7.3 rust/kernel/i2c.rs and rust/kernel/pwm.rs, adapted to the ACK r75 driver model",
+]
+vendor = "ack"
+
+[provides]
+rust_runtime = {
+  crates = [
+    "lunar",
+    "lunar_core",
+  ],
+  ctypes_prefix = "::lunar::ffi",
+  ext_feature = "core/ext",
+  ext_layout = "core/ext_layout.rs",
+  legacy_lookup = "lunar_symbol_get_legacy",
+  plugin = "lunar-rust",
+}
+
+[support]
+branches = [
+  "android16-6.12",
+  "android17-6.18",
+]
+# The crate has to be in vmlinux so that modules can link against it.
+modes = ["builtin"]
+
+[relations]
+requires = []
+
+[integrate]
+headers = {
+  "include/linux/lunar_rust_vh.h" = "include/lunar_rust_vh.h",
+}
+
+[preset]
+enable = true

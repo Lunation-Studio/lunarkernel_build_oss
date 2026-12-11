@@ -1,0 +1,10 @@
+contribute = [
+  {
+    host = "kernel/sched/demo",
+    object = "sched_demo",
+    sources = [
+      "demo_oem.c",
+    ],
+    when = "enable",
+  },
+]

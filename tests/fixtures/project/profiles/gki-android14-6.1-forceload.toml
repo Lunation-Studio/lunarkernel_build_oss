@@ -1,0 +1,24 @@
+# Unsafe profile for devices whose vendor modules must be force-loaded (CRC and vermagic checks disabled); never use for general builds.
+name = "gki-android14-6.1-forceload"
+features = [
+  "core/hooks",
+  "core/info",
+]
+flavor = "gki"
+patches = []
+source = "android14-6.1"
+tag = "android14-6.1-2025-06_r17"
+targets = ["Image"]
+uname = "lunar"
+
+[modules]
+block_lists = ["qcom-debug"]
+
+[unsafe]
+force_module_load = true
+
+[package]
+ak3 = {
+  image = "Image",
+  kernel_string = "LunarKernel",
+}

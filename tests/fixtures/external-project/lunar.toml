@@ -1,0 +1,25 @@
+# A project outside the build repository: what is not written here (the GKI sources, the toolchain
+# locations, the container, the cache and the QEMU check) comes from lunar's defaults.
+# `lunar config show --resolved` prints the whole configuration.
+vendor = [
+  {
+    id = "lunar",
+    local = "../../../../lunarkernel_vendor_oss",
+    url = "https://github.com/Lunation-Studio/lunarkernel_vendor_oss",
+  },
+]
+
+[policy]
+remove_protected_exports = true
+
+[release]
+name = "example"
+gki = {
+  package_prefix = "Example-GKI",
+  public_repo = "example/gki",
+}
+ogki = {
+  install_warning = "Only for ogki devices.",
+  package_prefix = "Example-OGKI",
+  public_repo = "example/ogki",
+}

@@ -1,0 +1,10 @@
+[enable]
+
+[names]
+title = "Blocked module names (comma separated)"
+type = "string"
+default = ""
+description = """
+Names of the modules to block, separated by commas, with '_'
+instead of '-'. The build tool fills this in.
+"""

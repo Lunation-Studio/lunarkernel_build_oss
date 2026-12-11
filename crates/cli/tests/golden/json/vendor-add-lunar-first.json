@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "cli.argument_invalid",
+    "message": "lunar.toml has no vendor lunar: add the vendor with features first: lunar vendor add lunar",
+    "at": "lunar.toml: vendor",
+    "why": null,
+    "hint": "every project has the vendor lunar; add it first, or in the same command",
+    "next": [
+      "lunar vendor add lunar"
+    ],
+    "exit_code": 4
+  }
+}

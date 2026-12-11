@@ -1,0 +1,19 @@
+name = "Demo erofs and f2fs features"
+authors = ["LunarKernel Developers"]
+
+[origin]
+kind = "reverse"
+basis = ["an example device image"]
+vendor = "acme"
+
+[support]
+branches = ["android16-6.12"]
+modes = ["builtin"]
+
+[integrate]
+
+[preset]
+erofs_stats = true
+f2fs_stats = true
+f2fs_prio = true
+f2fs_report = true

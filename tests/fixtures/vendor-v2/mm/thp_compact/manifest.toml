@@ -1,0 +1,28 @@
+name = "Demo THP compaction"
+aliases = ["lunar_demo_mm"]
+authors = ["LunarKernel Developers"]
+
+[origin]
+kind = "reverse"
+basis = ["an example device image"]
+vendor = "acme"
+
+[support]
+branches = ["android16-6.12"]
+modes = ["builtin"]
+
+[preset]
+enable = true
+
+[abi]
+sysfs = [
+  "/sys/kernel/mm/demo_compact/enabled",
+  "/sys/kernel/mm/demo_compact/min_order",
+  "/sys/kernel/mm/demo_compact/scan_ms",
+  "/sys/kernel/mm/demo_compact/batch",
+]
+
+[test]
+equals = {
+  "/sys/kernel/mm/demo_compact/enabled" = "1",
+}

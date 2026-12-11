@@ -1,0 +1,10 @@
+object = [
+  {
+    name = "zram",
+    sources = [
+      "zcomp.c",
+      "zram_drv.c",
+    ],
+    when = "enable",
+  },
+]

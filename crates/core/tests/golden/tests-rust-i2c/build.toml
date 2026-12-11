@@ -1,0 +1,10 @@
+object = [
+  {
+    name = "lunar_i2c",
+    sources = [
+      "lunar_i2c_main.rs",
+      "lunar_i2c_soft.c",
+    ],
+    when = "enable",
+  },
+]

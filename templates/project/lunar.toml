@@ -1,0 +1,45 @@
+# Project settings (docs/en/reference/project.md in the lunar build repository). Tables and keys that
+# are not written take lunar's defaults: `lunar config show --resolved` lists the values in effect
+# and where they come from. `lunar sources diff` compares sources/ and toolchains.toml with the
+# templates of the lunar that lunar.lock pins.
+#
+# The project loads once it names the vendor repository that holds the features. Where an index
+# lists it, add it and the official plugins with `lunar vendor add`, which reads the indexes from
+# the network, checks each release against its index and asks before it trusts a repository:
+#
+# lunar vendor add lunar lunar-plugins
+#
+# Or write the entry and trust its URL by hand, then run `lunar vendor lock`:
+#
+# vendor = [
+#   {
+#     id = "lunar",
+#     local = "../vendor",
+#     url = "https://example.com/vendor.git",
+#   },
+# ]
+#
+# lunar trust add https://example.com/vendor.git --features
+#
+# Then run `lunar lock` and `lunar doctor`.
+
+[release]
+# The product name: `{name}` of the release channel templates, the `-<name>` of `uname -r` and the
+# kernel's build user. `lunar init` writes the name of the project directory.
+name = "{project}"
+
+# The package names and public repositories of the gki and ogki release lines. Replace the
+# placeholders before the first release.
+gki = {
+  package_prefix = "Kernel-GKI",
+  public_repo = "owner/kernel-gki",
+}
+
+# The ogki package's warning is required: an ogki kernel flashed to a plain GKI device can damage
+# its f2fs data. Name the devices the package is for, for example "For ogki (<brand>, <brand>)
+# devices only: ...".
+ogki = {
+  install_warning = "For ogki devices only: flashing it to another GKI device damages its f2fs data.",
+  package_prefix = "Kernel-OGKI",
+  public_repo = "owner/kernel-ogki",
+}

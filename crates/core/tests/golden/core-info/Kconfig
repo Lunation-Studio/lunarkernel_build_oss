@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_CORE_INFO
+	tristate "LunarKernel information in sysfs"
+	help
+	  Create /sys/kernel/lunar/ with read-only files that tell which LunarKernel release is running: version, flavor, kmi, source and module_blocklist.
+
+	  If unsure, say N.

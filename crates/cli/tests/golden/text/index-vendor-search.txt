@@ -1,0 +1,2 @@
+lunar/lunar          v0.5.0  features  LunarKernel features
+lunar/lunar-plugins  v0.2.0  plugins   Official lunar plugins

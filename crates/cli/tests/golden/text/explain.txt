@@ -1,0 +1,14 @@
+feature core/a
+  vendor:     lunar
+  visibility: private (from the vendor)
+  origin:     original
+  branches:   *
+  modes:      builtin
+  layers
+    FILE                   TEXT
+    profiles/two-a.toml:3  features = [{ name = "core/a", mode = "builtin" }]
+  derived
+    enable.type:        bool ← support.modes of manifest.toml
+    enable.title:       core/a ← manifest.toml (default)
+    enable.symbol:      LUNAR_CORE_A ← vendor id and feature ID
+    enable.description: "Fixture option for core/a.\n\nIf unsure, say N." ← first paragraph of README.md

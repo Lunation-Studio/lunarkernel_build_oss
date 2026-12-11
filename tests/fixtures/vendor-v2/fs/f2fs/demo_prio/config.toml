@@ -1,0 +1,4 @@
+[enable]
+depends = {
+  all = ["F2FS_FS=y"],
+}

@@ -1,0 +1,124 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_MM_ZRAM_EXTM
+	bool "Xiaomi ExtM zram (built in)"
+	depends on BLOCK && SYSFS && MMU
+	depends on ZRAM != y
+	depends on CRYPTO_LZO || CRYPTO_LZ4 || CRYPTO_LZ4HC || CRYPTO_DEFLATE || CRYPTO_842 || CRYPTO_ZSTD
+	select ZSMALLOC
+	help
+	  Built-in zram with Xiaomi's ExtM changes (idle levels, batched writeback, low compression ratio tracking, per-memcg writeback control). It registers the same "zram" block devices and the "zram-control" class as the zram module, so the zram and zsmalloc modules must not be loaded next to it: block them with the kernel module blocklist. zsmalloc is built in as well.
+
+	  If unsure, say N.
+
+choice
+	prompt "Default ExtM zram compressor"
+	default LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZ4
+	depends on LUNAR_MM_ZRAM_EXTM
+
+config LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZO
+	bool "lzo"
+	depends on CRYPTO_LZO
+
+config LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZORLE
+	bool "lzo-rle"
+	depends on CRYPTO_LZO
+
+config LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZ4
+	bool "lz4"
+	depends on CRYPTO_LZ4
+
+config LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZ4HC
+	bool "lz4hc"
+	depends on CRYPTO_LZ4HC
+
+config LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_DEFLATE
+	bool "deflate"
+	depends on CRYPTO_DEFLATE
+
+config LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_842
+	bool "842"
+	depends on CRYPTO_842
+
+config LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_ZSTD
+	bool "zstd"
+	depends on CRYPTO_ZSTD
+
+endchoice
+
+config LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP
+	string
+	depends on LUNAR_MM_ZRAM_EXTM
+	default "lzo" if LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZO
+	default "lzo-rle" if LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZORLE
+	default "lz4" if LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZ4
+	default "lz4hc" if LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_LZ4HC
+	default "deflate" if LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_DEFLATE
+	default "842" if LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_842
+	default "zstd" if LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_ZSTD
+
+config LUNAR_MM_ZRAM_EXTM_ENTROPY
+	bool "Store high-entropy pages uncompressed"
+	depends on LUNAR_MM_ZRAM_EXTM && LUNAR_MM_ZRAM_EXTM_DEFAULT_COMP_ZSTD
+	help
+	  With this feature, entropy will be calculated for each page.
+	  Pages above LUNAR_MM_ZRAM_EXTM_ENTROPY_THRESHOLD entropy will be
+	  stored uncompressed. Use this feature if you need a performance
+	  boost and a small loss in compression.
+
+config LUNAR_MM_ZRAM_EXTM_ENTROPY_THRESHOLD
+	int
+	depends on LUNAR_MM_ZRAM_EXTM
+	depends on LUNAR_MM_ZRAM_EXTM_ENTROPY
+	default 100000
+	help
+	  Pages with entropy above this value will be stored uncompressed.
+
+config LUNAR_MM_ZRAM_EXTM_WRITEBACK
+	bool "ExtM writeback of idle and incompressible pages"
+	depends on LUNAR_MM_ZRAM_EXTM && MEMCG
+	help
+	  Write idle or incompressible pages to a backing device. Nothing
+	  is written until user space sets /sys/block/zramX/backing_dev and
+	  writes to /sys/block/zramX/writeback. Adds the memory cgroup file
+	  anno_writeback_control, which keeps a cgroup's pages out of
+	  writeback (it uses android_oem_data1[0] of struct mem_cgroup, as
+	  Xiaomi's zram module does).
+
+config LUNAR_MM_ZRAM_EXTM_MEMORY_TRACKING
+	bool "Track ExtM zram block state in debugfs"
+	depends on LUNAR_MM_ZRAM_EXTM && DEBUG_FS
+	help
+	  Show the state of every allocated block in
+	  /sys/kernel/debug/zram/zramX/block_state.
+
+config LUNAR_MM_ZRAM_EXTM_MULTI_COMP
+	bool "ExtM zram recompression with secondary algorithms"
+	depends on LUNAR_MM_ZRAM_EXTM && BROKEN
+	help
+	  Recompress pages with up to three secondary algorithms
+	  (recomp_algorithm, recompress). It needs zs_lookup_class_index(),
+	  which the android14-6.1 zsmalloc does not have, so it cannot be
+	  enabled without patching mm/zsmalloc.c.
+
+config LUNAR_MM_ZRAM_EXTM_STATS
+	bool "ExtM zram statistics"
+	depends on LUNAR_MM_ZRAM_EXTM
+	help
+	  Page life, average size and peak statistics in /sys/block/zramX/
+	  (time_list, pages_life, avg_size, origin_pages_max, wb_pages_max,
+	  low_compress_ratio).
+
+config LUNAR_MM_ZRAM_EXTM_MEMORY_FREEZE
+	bool "ExtM writeback quota for frozen apps (MemoryFreeze)"
+	depends on LUNAR_MM_ZRAM_EXTM
+	depends on LUNAR_MM_ZRAM_EXTM_WRITEBACK
+	help
+	  Pages of memory cgroups whose anno_writeback_control is 2
+	  (frozen apps) are tracked separately: mfz_disk_quota reserves
+	  backing device blocks for them, other pages may only use the
+	  rest, and "writeback idle <max> <idle_min> 1" writes only them
+	  (mfz_enable, mfz_disk_quota, mfz_compr_data_size, mfz_idle_stat).
+	  Xiaomi's aurora firmware does not enable it.
+
+	  If unsure, say N.

@@ -1,0 +1,19 @@
+# SoC layer of popsicle (Xiaomi 17 Pro Max).
+#
+# Named after the Qualcomm platform codename: the module set
+# popsicle-OS4.0.0.44.XPBCNXM ships gcc-canoe.ko, camcc-canoe.ko,
+# pinctrl-canoe.ko and the other <block>-canoe.ko clock and pin drivers next
+# to clk-qcom.ko. The marketing part number is not recorded in the module
+# set metadata, so it is not used as the ID.
+
+arch = "arm64"
+
+# The module blocklist plugin of the vendor: blocklists/qcom-debug.toml of the
+# vendor repository.
+[modules]
+block_lists = ["qcom-debug"]
+
+[kernel]
+"android16-6.12" = {
+  features = {},
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "kmi.kcfi_mismatch",
+    "message": "lunar_callback.demo.sample::first: kCFI mismatch: Rust 0x00000007, C c_callback_reference 0x00000008",
+    "at": "demo/sample",
+    "why": null,
+    "hint": "match the Rust function's type to the C function pointer type used to store or call it",
+    "next": [
+      "lunar explain demo/sample"
+    ],
+    "exit_code": 1
+  }
+}

@@ -1,0 +1,20 @@
+name = "Demo block demo_discard"
+authors = ["LunarKernel Developers"]
+
+[license]
+spdx = "GPL-2.0-only"
+
+[origin]
+kind = "reverse"
+basis = ["Fictional reference implementation"]
+vendor = "acme"
+
+[support]
+branches = ["android16-6.12"]
+modes = ["builtin"]
+
+[integrate]
+
+[preset]
+request_batch = true
+discard_merge = true

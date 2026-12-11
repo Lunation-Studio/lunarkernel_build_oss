@@ -1,0 +1,61 @@
+arch = "arm64"
+flavor = "ogki"
+id = "oneplus-sm8650-android14-6.1"
+kernel = "6.1"
+
+[repo]
+kind = "manifest"
+branch = "oneplus/sm8650"
+file = "oneplus_12_b.xml"
+kernel_project = "android_kernel_common_oneplus_sm8650"
+projects = [
+  "android_kernel_common_oneplus_sm8650",
+  "android_kernel_modules_and_devicetree_oneplus_sm8650",
+]
+symlinks = "resolve"
+url = "https://github.com/OnePlusOSS/kernel_manifest"
+
+[layout]
+constants = {
+  file = "build.config.constants",
+  format = "shell",
+}
+defconfig = "arch/arm64/configs/gki_defconfig"
+kernel_dir = "kernel_platform/common"
+kmi_generation_file = {
+  file = "build.config.common",
+  format = "shell",
+}
+protected_exports = ["android/abi_gki_protected_exports_aarch64"]
+
+[kmi]
+branch = "android14-6.1"
+generation = 11
+symbol_lists = [
+  "android/abi_gki_aarch64",
+  "android/abi_gki_aarch64_qcom",
+  "android/abi_gki_aarch64_oplus",
+]
+
+[toolchain]
+clang = "r487747c"
+components = [
+  "clang",
+  "build-tools",
+  "kernel-build-tools",
+  "host-sysroot",
+]
+prebuilts_ref = "main-kernel-build-2023"
+rust = "none"
+
+[expect]
+gendwarfksyms = false
+rust = false
+
+[build]
+image = "arch/arm64/boot/Image"
+make_vars = {
+  LLVM = "1",
+  LLVM_IAS = "1",
+}
+targets = ["Image"]

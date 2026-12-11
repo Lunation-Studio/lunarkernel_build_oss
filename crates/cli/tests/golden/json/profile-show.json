@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "name": "gki-android14-6.1",
+    "source": "android14-6.1",
+    "flavor": "gki",
+    "tag": "android14-6.1-2025-06_r17",
+    "uname": "lunar",
+    "targets": [
+      "Image"
+    ],
+    "features": [
+      "core/hooks",
+      "core/info"
+    ],
+    "config": [],
+    "patches": [],
+    "modules": {
+      "block_lists": [
+        "qcom-debug"
+      ]
+    },
+    "package": {
+      "ak3": {
+        "kernel_string": "LunarKernel",
+        "image": "Image"
+      }
+    }
+  }
+}

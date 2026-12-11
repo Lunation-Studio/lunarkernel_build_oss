@@ -1,0 +1,287 @@
+[enable]
+title = "Demo enable option"
+depends = {
+  all = [
+    "BLOCK",
+    "SYSFS",
+    "MMU",
+    "SWAP",
+  ],
+  any = [
+    "CRYPTO_LZO",
+    "CRYPTO_LZ4",
+    "CRYPTO_LZ4HC",
+    "CRYPTO_842",
+    "CRYPTO_ZSTD",
+  ],
+  not = [
+    "ZRAM=y",
+    "ZSMALLOC=y",
+    "ZPOOL",
+  ],
+}
+
+[def_comp]
+type = "string"
+default = [
+  {
+    value = "codec_a",
+    if = {
+      all = [
+        "codec_a",
+      ],
+    },
+  },
+  {
+    value = "lzo-rle",
+  },
+]
+
+[backend_lzo]
+type = "bool"
+default = [
+  {
+    value = true,
+    if = {
+      all = [
+        "enable",
+        "CRYPTO_LZO",
+      ],
+    },
+  },
+]
+select = {
+  force = [
+    "LZO_COMPRESS",
+    "LZO_DECOMPRESS",
+  ],
+}
+
+[backend_lz4]
+type = "bool"
+default = [
+  {
+    value = true,
+    if = {
+      all = [
+        "enable",
+        "CRYPTO_LZ4",
+      ],
+    },
+  },
+]
+select = {
+  force = [
+    "LZ4_COMPRESS",
+    "LZ4_DECOMPRESS",
+  ],
+}
+
+[lz4_neon]
+title = "Demo lz4 neon option"
+type = "bool"
+depends = {
+  all = [
+    "ARM64",
+    "KERNEL_MODE_NEON",
+  ],
+  any = [
+    "backend_lz4",
+    "codec_a",
+  ],
+}
+select = {
+  force = ["LZ4_DECOMPRESS"],
+}
+description = """
+Exercise the lz4 neon option.
+"""
+
+[backend_zstd]
+type = "bool"
+default = [
+  {
+    value = true,
+    if = {
+      all = [
+        "enable",
+        "CRYPTO_ZSTD",
+      ],
+    },
+  },
+]
+select = {
+  force = [
+    "ZSTD_COMPRESS",
+    "ZSTD_DECOMPRESS",
+  ],
+}
+
+[codec_a]
+title = "Demo codec a option"
+type = "bool"
+description = """
+Add an alternative compression backend.
+The backend can be selected as the default algorithm.
+"""
+
+[codec_b]
+title = "Demo codec b option"
+type = "bool"
+select = {
+  force = ["XXHASH"],
+}
+description = """
+Exercise the codec b option.
+"""
+
+[writeback]
+title = "Demo writeback option"
+type = "bool"
+description = """
+Exercise the writeback option.
+"""
+
+[track_entry_actime]
+title = "Demo track entry actime option"
+type = "bool"
+description = """
+Exercise the track entry actime option.
+"""
+
+[memory_tracking]
+title = "Demo memory tracking option"
+type = "bool"
+depends = {
+  all = ["DEBUG_FS"],
+}
+select = {
+  force = ["track_entry_actime"],
+}
+description = """
+Exercise the memory tracking option.
+"""
+
+[multi_comp]
+title = "Demo multi comp option"
+type = "bool"
+description = """
+Exercise the multi comp option.
+"""
+
+[dedup]
+title = "Demo dedup option"
+type = "bool"
+depends = {
+  not = ["qpace"],
+}
+select = {
+  force = ["CRC32"],
+}
+description = """
+Exercise the dedup option.
+"""
+
+[qpace]
+type = "bool"
+default = false
+description = """
+Exercise the qpace option.
+"""
+
+[memcg]
+title = "Demo memcg option"
+type = "bool"
+default = true
+depends = {
+  all = [
+    "MEMCG",
+    "ANDROID_VENDOR_HOOKS",
+  ],
+}
+description = """
+Exercise the memcg option.
+"""
+
+[memcg_writeback]
+title = "Demo memcg writeback option"
+type = "bool"
+default = true
+depends = {
+  all = [
+    "memcg",
+    "BLK_INLINE_ENCRYPTION",
+    "KEYS",
+  ],
+}
+select = {
+  force = [
+    "CRYPTO_SKCIPHER",
+    "CRYPTO_XTS",
+    "CRYPTO_AES",
+  ],
+}
+description = """
+Exercise the memcg writeback option.
+"""
+
+[memcg_debug]
+title = "Demo memcg debug option"
+type = "bool"
+depends = {
+  all = ["memcg"],
+}
+description = """
+Exercise the memcg debug option.
+"""
+
+[reclaim_worker]
+title = "Demo reclaim worker option"
+type = "bool"
+default = true
+depends = {
+  all = [
+    "memcg",
+    "MEMORY_HOTPLUG",
+  ],
+}
+description = """
+Exercise the reclaim worker option.
+"""
+
+[cache_limit]
+title = "Demo cache limit option"
+type = "bool"
+default = true
+depends = {
+  all = ["memcg"],
+}
+description = """
+Exercise the cache limit option.
+"""
+
+[zsmalloc_stat]
+title = "Demo zsmalloc stat option"
+type = "bool"
+depends = {
+  all = ["DEBUG_FS"],
+}
+description = """
+Exercise the zsmalloc stat option.
+"""
+
+[zsmalloc_chain_size]
+title = "Demo zsmalloc chain size option"
+type = "int"
+default = 8
+range = [4, 16]
+description = """
+Exercise the zsmalloc chain size option.
+"""
+
+[zsmalloc_no_zone_normal]
+title = "Demo zsmalloc no zone normal option"
+type = "bool"
+description = """
+Exercise the zsmalloc no zone normal option.
+"""

@@ -1,0 +1,154 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_MM_ZRAM_TIERED
+	bool "Demo enable option"
+	depends on BLOCK && SYSFS && MMU && SWAP
+	depends on ZRAM != y && ZSMALLOC != y && !ZPOOL
+	depends on CRYPTO_LZO || CRYPTO_LZ4 || CRYPTO_LZ4HC || CRYPTO_842 || CRYPTO_ZSTD
+	help
+	  Provide a compressed memory device with grouped accounting. Optional components add alternative codecs and reclaim behavior. Enable this only when the corresponding modules are unavailable.
+
+	  If unsure, say N.
+
+config LUNAR_MM_ZRAM_TIERED_DEF_COMP
+	string
+	default "codec_a" if LUNAR_MM_ZRAM_TIERED_CODEC_A
+	default "lzo-rle"
+	depends on LUNAR_MM_ZRAM_TIERED
+
+config LUNAR_MM_ZRAM_TIERED_BACKEND_LZO
+	def_bool LUNAR_MM_ZRAM_TIERED && CRYPTO_LZO
+	depends on LUNAR_MM_ZRAM_TIERED
+	select LZO_COMPRESS
+	select LZO_DECOMPRESS
+
+config LUNAR_MM_ZRAM_TIERED_BACKEND_LZ4
+	def_bool LUNAR_MM_ZRAM_TIERED && CRYPTO_LZ4
+	depends on LUNAR_MM_ZRAM_TIERED
+	select LZ4_COMPRESS
+	select LZ4_DECOMPRESS
+
+config LUNAR_MM_ZRAM_TIERED_LZ4_NEON
+	bool "Demo lz4 neon option"
+	depends on LUNAR_MM_ZRAM_TIERED
+	depends on LUNAR_MM_ZRAM_TIERED_BACKEND_LZ4 || LUNAR_MM_ZRAM_TIERED_CODEC_A
+	depends on ARM64 && KERNEL_MODE_NEON
+	select LZ4_DECOMPRESS
+	help
+	  Exercise the lz4 neon option.
+
+config LUNAR_MM_ZRAM_TIERED_BACKEND_ZSTD
+	def_bool LUNAR_MM_ZRAM_TIERED && CRYPTO_ZSTD
+	depends on LUNAR_MM_ZRAM_TIERED
+	select ZSTD_COMPRESS
+	select ZSTD_DECOMPRESS
+
+config LUNAR_MM_ZRAM_TIERED_CODEC_A
+	bool "Demo codec a option"
+	depends on LUNAR_MM_ZRAM_TIERED
+	help
+	  Add an alternative compression backend.
+	  The backend can be selected as the default algorithm.
+
+config LUNAR_MM_ZRAM_TIERED_CODEC_B
+	bool "Demo codec b option"
+	depends on LUNAR_MM_ZRAM_TIERED
+	select XXHASH
+	help
+	  Exercise the codec b option.
+
+config LUNAR_MM_ZRAM_TIERED_WRITEBACK
+	bool "Demo writeback option"
+	depends on LUNAR_MM_ZRAM_TIERED
+	help
+	  Exercise the writeback option.
+
+config LUNAR_MM_ZRAM_TIERED_TRACK_ENTRY_ACTIME
+	bool "Demo track entry actime option"
+	depends on LUNAR_MM_ZRAM_TIERED
+	help
+	  Exercise the track entry actime option.
+
+config LUNAR_MM_ZRAM_TIERED_MEMORY_TRACKING
+	bool "Demo memory tracking option"
+	depends on LUNAR_MM_ZRAM_TIERED && DEBUG_FS
+	select LUNAR_MM_ZRAM_TIERED_TRACK_ENTRY_ACTIME
+	help
+	  Exercise the memory tracking option.
+
+config LUNAR_MM_ZRAM_TIERED_MULTI_COMP
+	bool "Demo multi comp option"
+	depends on LUNAR_MM_ZRAM_TIERED
+	help
+	  Exercise the multi comp option.
+
+config LUNAR_MM_ZRAM_TIERED_DEDUP
+	bool "Demo dedup option"
+	depends on LUNAR_MM_ZRAM_TIERED && !LUNAR_MM_ZRAM_TIERED_QPACE
+	select CRC32
+	help
+	  Exercise the dedup option.
+
+config LUNAR_MM_ZRAM_TIERED_QPACE
+	bool
+	default n
+	depends on LUNAR_MM_ZRAM_TIERED
+	help
+	  Exercise the qpace option.
+
+config LUNAR_MM_ZRAM_TIERED_MEMCG
+	bool "Demo memcg option"
+	default y
+	depends on LUNAR_MM_ZRAM_TIERED && MEMCG && ANDROID_VENDOR_HOOKS
+	help
+	  Exercise the memcg option.
+
+config LUNAR_MM_ZRAM_TIERED_MEMCG_WRITEBACK
+	bool "Demo memcg writeback option"
+	default y
+	depends on LUNAR_MM_ZRAM_TIERED && LUNAR_MM_ZRAM_TIERED_MEMCG && BLK_INLINE_ENCRYPTION && KEYS
+	select CRYPTO_SKCIPHER
+	select CRYPTO_XTS
+	select CRYPTO_AES
+	help
+	  Exercise the memcg writeback option.
+
+config LUNAR_MM_ZRAM_TIERED_MEMCG_DEBUG
+	bool "Demo memcg debug option"
+	depends on LUNAR_MM_ZRAM_TIERED && LUNAR_MM_ZRAM_TIERED_MEMCG
+	help
+	  Exercise the memcg debug option.
+
+config LUNAR_MM_ZRAM_TIERED_RECLAIM_WORKER
+	bool "Demo reclaim worker option"
+	default y
+	depends on LUNAR_MM_ZRAM_TIERED && LUNAR_MM_ZRAM_TIERED_MEMCG && MEMORY_HOTPLUG
+	help
+	  Exercise the reclaim worker option.
+
+config LUNAR_MM_ZRAM_TIERED_CACHE_LIMIT
+	bool "Demo cache limit option"
+	default y
+	depends on LUNAR_MM_ZRAM_TIERED && LUNAR_MM_ZRAM_TIERED_MEMCG
+	help
+	  Exercise the cache limit option.
+
+config LUNAR_MM_ZRAM_TIERED_ZSMALLOC_STAT
+	bool "Demo zsmalloc stat option"
+	depends on LUNAR_MM_ZRAM_TIERED && DEBUG_FS
+	help
+	  Exercise the zsmalloc stat option.
+
+config LUNAR_MM_ZRAM_TIERED_ZSMALLOC_CHAIN_SIZE
+	int "Demo zsmalloc chain size option"
+	default 8
+	range 4 16
+	depends on LUNAR_MM_ZRAM_TIERED
+	help
+	  Exercise the zsmalloc chain size option.
+
+config LUNAR_MM_ZRAM_TIERED_ZSMALLOC_NO_ZONE_NORMAL
+	bool "Demo zsmalloc no zone normal option"
+	depends on LUNAR_MM_ZRAM_TIERED
+	help
+	  Exercise the zsmalloc no zone normal option.

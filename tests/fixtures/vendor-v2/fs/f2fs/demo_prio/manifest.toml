@@ -1,0 +1,25 @@
+name = "Demo f2fs priority"
+aliases = ["lunar_demo_fs"]
+authors = ["LunarKernel Developers"]
+
+[origin]
+kind = "reverse"
+basis = ["an example device image"]
+vendor = "acme"
+
+[support]
+branches = ["android16-6.12"]
+modes = ["builtin"]
+
+[preset]
+enable = true
+
+[abi]
+ioctl = [
+  {
+    name = "F2FS_IOC_DEMO_SET_PRIO",
+    on = "f2fs files",
+    value = "0x4004fa42",
+  },
+]
+sysfs = ["/sys/fs/f2fs/<dev>/demo_prio_enable"]

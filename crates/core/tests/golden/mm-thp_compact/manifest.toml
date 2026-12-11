@@ -1,0 +1,33 @@
+name = "Demo mm thp_compact"
+aliases = ["demo_mm_thp_compact"]
+authors = ["LunarKernel Developers"]
+
+[license]
+spdx = "GPL-2.0-only"
+
+[origin]
+kind = "reverse"
+basis = ["Fictional reference implementation"]
+vendor = "acme"
+
+[support]
+branches = ["android16-6.12"]
+modes = ["builtin"]
+
+[integrate]
+
+[preset]
+enable = true
+
+[abi]
+sysfs = [
+  "/sys/kernel/mm/demo_compact/enabled",
+  "/sys/kernel/mm/demo_compact/min_order",
+  "/sys/kernel/mm/demo_compact/scan_ms",
+  "/sys/kernel/mm/demo_compact/batch",
+]
+
+[test]
+equals = {
+  "/sys/kernel/mm/demo_compact/enabled" = "1",
+}

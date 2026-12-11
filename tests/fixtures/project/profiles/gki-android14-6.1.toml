@@ -1,0 +1,20 @@
+name = "gki-android14-6.1"
+features = [
+  "core/hooks",
+  "core/info",
+]
+flavor = "gki"
+patches = []
+source = "android14-6.1"
+tag = "android14-6.1-2025-06_r17"
+targets = ["Image"]
+uname = "lunar"
+
+[modules]
+block_lists = ["qcom-debug"]
+
+[package]
+ak3 = {
+  image = "Image",
+  kernel_string = "LunarKernel",
+}

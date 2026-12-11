@@ -1,0 +1,4 @@
+error[cli.argument_invalid]: lunar.toml has no vendor lunar: add the vendor with features first: lunar vendor add lunar
+at: lunar.toml: vendor
+hint: every project has the vendor lunar; add it first, or in the same command
+try: lunar vendor add lunar

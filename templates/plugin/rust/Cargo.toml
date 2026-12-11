@@ -1,0 +1,14 @@
+[package]
+name = "@NAME@"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# A workspace of its own, whatever repository it is in.
+[workspace]
+
+[dependencies]
+# The protocol types, from the build repository until the crate is published; Cargo.lock pins the
+# commit.
+lunar-plugin-api = { git = "https://github.com/Lunation-Studio/lunarkernel_build_oss" }
+serde_json = "1"

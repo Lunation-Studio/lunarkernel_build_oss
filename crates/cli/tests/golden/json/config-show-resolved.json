@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "file": "<project>/lunar.toml",
+  "values": [
+    {
+      "key": "ak3.ref",
+      "value": "master",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "ak3.repo",
+      "value": "https://github.com/osm0sis/AnyKernel3",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "allow.review_after",
+      "value": "2026-11-21",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "ccache.enabled",
+      "value": true,
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "ccache.max_size",
+      "value": "5G",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "container.engine",
+      "value": "auto",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "container.image",
+      "value": "lunar-build-env",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "container.storage_driver",
+      "value": "overlay",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "external",
+      "value": [
+        {
+          "id": "qcom-msm-6.1",
+          "ref": "refs/tags/KERNEL.PLATFORM.3.0.r1-10100-kernel.0",
+          "url": "https://git.codelinaro.org/clo/la/kernel/qcom.git"
+        },
+        {
+          "id": "qcom-dataipa",
+          "ref": "refs/tags/LA.VENDOR.14.3.0.r1-11500-lanai.0",
+          "url": "https://git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa.git"
+        },
+        {
+          "id": "qcom-datarmnet-ext",
+          "ref": "refs/tags/LA.VENDOR.14.3.0.r1-11500-lanai.0",
+          "url": "https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext.git"
+        }
+      ],
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "general.generate_modinfo",
+      "value": true,
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "general.home",
+      "value": "<home>",
+      "origin": "command line"
+    },
+    {
+      "key": "general.jobs",
+      "value": "auto",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "general.runner",
+      "value": "auto",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "general.subsystem_menus",
+      "value": false,
+      "origin": "default"
+    },
+    {
+      "key": "plugins.paths",
+      "value": [
+        "plugins"
+      ],
+      "origin": "default"
+    },
+    {
+      "key": "policy.remove_protected_exports",
+      "value": true,
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "qemu.boot_after_build",
+      "value": true,
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "qemu.busybox_sha256",
+      "value": "c833be48abfa16bc19c4966ec93e289ff1ce5d2f1476cad3a57bd105378cd15c",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "qemu.busybox_url",
+      "value": "https://snapshot.debian.org/file/<commit>",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.channels.nightly.external",
+      "value": false,
+      "origin": "default"
+    },
+    {
+      "key": "release.channels.nightly.uname",
+      "value": "{name}-nightly-{yy}w{ww}{x}-g{commit}",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.channels.nova.external",
+      "value": true,
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.channels.nova.uname",
+      "value": "{name}-nova-{yymmdd}.{n}-g{commit}",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.channels.plena.external",
+      "value": true,
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.channels.plena.uname",
+      "value": "{name}-plena-{yymmdd}.{n}-g{commit}",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.channels.quarta.external",
+      "value": true,
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.channels.quarta.uname",
+      "value": "{name}-quarta-{yymmdd}.{n}-g{commit}",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.gki.package_prefix",
+      "value": "LunarKernel-GKI",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.gki.public_repo",
+      "value": "Lunation-Studio/lunarkernel_gki_oss",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.name",
+      "value": "lunar",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.ogki.install_warning",
+      "value": "Only for OnePlus, OPPO, and realme ogki devices. Installing on a regular GKI device will damage f2fs data and require an ogki kernel thereafter.",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.ogki.package_prefix",
+      "value": "LunarKernel-OGKI",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "release.ogki.public_repo",
+      "value": "Lunation-Studio/lunarkernel_ogki_oss",
+      "origin": "lunar.toml"
+    },
+    {
+      "key": "vendor",
+      "value": [
+        {
+          "id": "lunar",
+          "local": "../../../../lunarkernel_vendor_oss",
+          "url": "git@github.com:Lunation-Studio/lunarkernel_vendor_oss.git"
+        },
+        {
+          "id": "oplus",
+          "local": "../absent/src-oplus",
+          "ref": "refs/heads/lunar/{branch}",
+          "url": "https://git.example.com/src-oplus"
+        },
+        {
+          "id": "qcom",
+          "local": "../absent/src-qcom",
+          "ref": "refs/heads/lunar/{branch}",
+          "url": "https://git.example.com/src-qcom"
+        },
+        {
+          "id": "xiaomi",
+          "local": "../absent/src-xiaomi",
+          "ref": "refs/heads/lunar/{branch}",
+          "url": "https://git.example.com/src-xiaomi"
+        }
+      ],
+      "origin": "lunar.toml"
+    }
+  ]
+}

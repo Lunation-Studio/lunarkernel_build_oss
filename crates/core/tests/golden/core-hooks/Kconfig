@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_CORE_HOOKS
+	bool "LunarKernel vendor hooks"
+	depends on ANDROID_VENDOR_HOOKS
+	help
+	  Define the tracepoints declared in include/trace/hooks/lunar.h so that features can attach handlers to LunarKernel hooks. The hooks do nothing until a handler is registered.
+
+	  If unsure, say N.

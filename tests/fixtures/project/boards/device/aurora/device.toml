@@ -1,0 +1,233 @@
+# Device layer: only what is specific to this device.
+# The layers write their features as tables keyed by ID ({ mode, config, params } each). The
+# initial feature order is every table layer's features in ID order (SoC, OEM, OEM OS version,
+# device, stock and profile merged, later duplicates dropped and exclusions applied), then the
+# features of a profile that writes an array, in written order. Planning then sorts requires +
+# optional + after.
+# module_groups (any layer but a profile) is a table keyed by group ID, each entry
+# { config = { CONFIG_X = "m" } }; a later layer's value of a key wins. A group ID is
+# groups/<vendor>/<directory> of a source repository vendor, as lunar.lock records it: lunar builds
+# a group whose group.toml has [msm], scripts/module-layer the others.
+# Each file in stock/ is a supported stock firmware; its module set is aurora-<file name>.
+
+name = "Xiaomi 14 Ultra"
+# boards/oem/xiaomi/oem.toml
+oem = "xiaomi"
+# boards/soc/qcom/pineapple.toml
+soc = "qcom/pineapple"
+
+[kernel]
+"android14-6.1" = {
+  # overrides asserted values, e.g. { LUNAR_XIAOMI_MM_ZRAM_EXTM_MEMORY_FREEZE = "y" }
+  defconfig = {},
+  exclude = [],
+  # The features of profiles/gki-android14-6.1-xiaomi.toml.
+  features = {
+    "core/hooks" = {},
+    "core/info" = {},
+    "oems/xiaomi/mm/zram/extm" = {},
+  },
+  # Module groups by ID, each with the kernel config values it is built with. The WLAN group of
+  # src_qcom is built from source by lunar and swapped for the stock images; only a profile with
+  # device = "aurora" builds it.
+  module_groups = {
+    "groups/demo/wifi" = {},
+  },
+  # defaults to the branch name; ogki devices name their own source
+  source = "android14-6.1",
+  # supported | bringup | planned
+  status = "supported",
+
+  vendor_slots = {
+    # Module name -> reserved fields it uses, same syntax as a feature's [kmi] slots.
+    # Reserved field used by the stock zram module.
+    zram = ["mem_cgroup.android_oem_data1[0]"],
+  },
+}
+
+# The aurora daily-use 6.18 kernel (the features of profiles/gki-android17-6.18-aurora-walt.toml):
+# the r66 baseline with the built-in module layer, the stopgap port of WALT built in, every
+# mainline backport and the Xiaomi private features as modules. Only the boot images are
+# replaced; the stock 6.1 vendor modules are not rebuilt for it.
+"android17-6.18" = {
+  delivery = "boot-only",
+  features = {
+    "backport/block/block_fixes" = {
+      config = {
+        enable = true,
+      },
+    },
+    "backport/block/cve_fixes" = {
+      config = {
+        enable = true,
+      },
+    },
+    "backport/drivers/cve_fixes" = {},
+    "backport/fs/cve_fixes" = {},
+    "backport/fs/erofs_fixes" = {
+      config = {
+        enable = true,
+      },
+    },
+    "backport/fs/f2fs_fixes" = {
+      config = {
+        enable = true,
+      },
+    },
+    "backport/kernel/cve_fixes" = {},
+    "backport/kernel/lock_fixes" = {
+      config = {
+        enable = true,
+      },
+    },
+    "backport/kernel/sched_fixes" = {
+      config = {
+        enable = true,
+      },
+    },
+    "backport/mm/anon_reuse_no_drain" = {},
+    "backport/mm/classic_lru" = {},
+    "backport/mm/cve_fixes" = {},
+    "backport/mm/large_folio_young" = {},
+    "backport/mm/lru_drain_free_dead" = {},
+    "backport/mm/memcg_fixes" = {},
+    "backport/mm/mglru_reclaim_loop" = {},
+    "backport/mm/mm_fixes" = {},
+    "backport/mm/mmap_miss_hit" = {},
+    "backport/mm/reclaim_fixes" = {},
+    "backport/mm/swap_fixes" = {},
+    "backport/mm/thp_fixes" = {},
+    "backport/mm/uabi_fixes" = {
+      config = {
+        enable = true,
+      },
+    },
+    "backport/mm/zram_fixes" = {},
+    "backport/net/cve_fixes" = {},
+    "core/hooks" = {},
+    "core/info" = {},
+    "core/module_layer" = {},
+    "mm/direct_map_uncached" = {},
+    "oems/xiaomi/block/cpq_two_group" = {
+      mode = "module",
+    },
+    "oems/xiaomi/block/io_stats" = {
+      mode = "module",
+    },
+    "oems/xiaomi/hw/jingshang" = {
+      mode = "module",
+    },
+    "oems/xiaomi/hw/mi_t1" = {
+      mode = "module",
+    },
+    "oems/xiaomi/hw/stmvl53l5" = {
+      mode = "module",
+    },
+    "oems/xiaomi/ipc/binder_prio" = {
+      mode = "module",
+    },
+    "oems/xiaomi/mm/kshrink_slabd" = {
+      config = {
+        policy_affinity = true,
+      },
+      mode = "module",
+    },
+    "oems/xiaomi/mm/lb" = {
+      mode = "module",
+    },
+    "oems/xiaomi/net/miicmpfilter" = {
+      mode = "module",
+    },
+    "oems/xiaomi/net/minet" = {
+      mode = "module",
+    },
+    "oems/xiaomi/net/miwill" = {
+      mode = "module",
+    },
+    "oems/xiaomi/net/sla" = {
+      mode = "module",
+    },
+    "oems/xiaomi/power/millet" = {
+      mode = "module",
+    },
+    "oems/xiaomi/sched/mpam" = {
+      mode = "module",
+    },
+    "oems/xiaomi/sched/proc_exit" = {
+      mode = "module",
+    },
+    "oems/xiaomi/sched/walt_tune" = {},
+    "rust/lunar" = {
+      config = {
+        affinity_snapshot = true,
+        bus_io = true,
+        device_io = true,
+        network = true,
+      },
+    },
+    "sched/proxy_exec_off" = {},
+    "sched/walt" = {
+      config = {
+        legacy_nodes = true,
+      },
+    },
+    "security/fscrypt_legacy_provisioning" = {},
+    "security/selinux_legacy_firmware_load" = {},
+  },
+  # The module groups of the 6.18 module layer, which scripts/module-layer builds. The SoC group
+  # (boards/soc/qcom/pineapple.toml) gets the options of the devices on this board; the other
+  # groups are the techpack units of the same name in tp_build.py.
+  module_groups = {
+    "groups/acme/chip-alpha" = {
+      config = {
+        CONFIG_FINGERPRINT_GOODIX_FOD = "m",
+        CONFIG_INPUT_FINGERPRINT = "y",
+        CONFIG_MAX31760_FAN_CONTROLLER = "m",
+        CONFIG_QCOM_FSA4480_I2C = "m",
+        CONFIG_REGULATOR_QCOM_PM8008 = "m",
+      },
+    },
+    "groups/demo/rf/tap" = {
+      config = {
+        CONFIG_NFC_SE_STM_GPIO = "m",
+        CONFIG_NFC_STM_I2C = "m",
+      },
+    },
+    "groups/example/imaging" = {
+      config = {
+        CONFIG_MIISP = "m",
+        # The camera unit builds with the same value: struct ispv4_v4l2_dev, which both use,
+        # depends on it.
+        CONFIG_MIISP_CHIP = "y",
+      },
+    },
+    # The Kbuild of wl2866d builds both modules unconditionally (obj-m), so these values only
+    # document the selection.
+    "groups/example/power/supply" = {
+      config = {
+        # CONFIG_REGULATOR_DEBUG_CONTROL=m comes from pineapple_GKI.config of MiCode aurora-u-oss;
+        # the Kbuild defines it for the debug-regulator header.
+        CONFIG_REGULATOR_DEBUG_CONTROL = "m",
+        # WL28661D has no published Kconfig; the name follows the same pattern and is an
+        # assumption.
+        CONFIG_REGULATOR_WL28661D = "m",
+        # The MiCode Kconfig name (drivers/regulator/Kconfig of bsp-zorn-v-oss).
+        CONFIG_REGULATOR_WL2866D = "m",
+      },
+    },
+    "groups/example/touch-auth/pad" = {
+      config = {
+        CONFIG_FINGERPRINT_GOODIX_FOD = "m",
+      },
+    },
+  },
+  module_load = {
+    skip = {
+      hung_task_enh = "Reads struct walt_task_struct from the Android task vendor data; the SoC modules are built with CONFIG_SCHED_WALT=n, which makes that data invalid.",
+      thermal_pause = "Its only CPU mitigation is walt_pause_cpus/walt_resume_cpus; with CONFIG_SCHED_WALT=n their stubs return success without pausing CPUs. Excluded rather than advertising ineffective cooling.",
+      zram = "The GKI kernel builds it (CONFIG_ZRAM=m in its gki_defconfig); the SoC tree's copy is not built.",
+      zsmalloc = "The GKI kernel builds it (CONFIG_ZSMALLOC=m in its gki_defconfig); the SoC tree's copy is not built.",
+    },
+  },
+  status = "bringup",
+}

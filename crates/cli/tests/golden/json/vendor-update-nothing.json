@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "updated": [],
+  "added": [],
+  "current": [],
+  "skipped": [
+    {
+      "id": "lunar",
+      "reason": "it has no tag: `lunar vendor lock` locks it at the main of its local clone"
+    }
+  ],
+  "notes": [
+    "nothing to update: no vendor of lunar.toml has a tag"
+  ],
+  "written": [],
+  "next": []
+}

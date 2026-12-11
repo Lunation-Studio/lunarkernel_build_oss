@@ -1,0 +1,55 @@
+arch = "arm64"
+flavor = "gki"
+id = "android14-6.1"
+kernel = "6.1"
+
+[repo]
+kind = "git"
+branch = "android14-6.1"
+tag_glob = "android14-6.1-*"
+url = "https://android.googlesource.com/kernel/common"
+
+[layout]
+constants = {
+  file = "build.config.constants",
+  format = "shell",
+}
+defconfig = "arch/arm64/configs/gki_defconfig"
+kernel_dir = "."
+kmi_generation_file = {
+  file = "build.config.common",
+  format = "shell",
+}
+protected_exports = ["android/abi_gki_protected_exports_aarch64"]
+
+[kmi]
+branch = "android14-6.1"
+generation = 11
+symbol_lists = ["android/abi_gki_aarch64"]
+
+[toolchain]
+clang = "r487747c"
+components = [
+  "clang",
+  "build-tools",
+  "kernel-build-tools",
+  "host-sysroot",
+]
+manifest = {
+  branch = "common-android14-6.1",
+  url = "https://android.googlesource.com/kernel/manifest",
+}
+prebuilts_ref = "main-kernel-build-2023"
+rust = "none"
+
+[expect]
+gendwarfksyms = false
+rust = false
+
+[build]
+image = "arch/arm64/boot/Image"
+make_vars = {
+  LLVM = "1",
+  LLVM_IAS = "1",
+}
+targets = ["Image"]

@@ -1,0 +1,9 @@
+object = [
+  {
+    name = "lunar_info",
+    sources = [
+      "lunar_info.c",
+    ],
+    when = "enable",
+  },
+]

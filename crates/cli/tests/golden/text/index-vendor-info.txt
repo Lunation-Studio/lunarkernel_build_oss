@@ -1,0 +1,17 @@
+vendor:      lunar/lunar-plugins
+url:         https://github.com/lunar-example/plugins
+owners:      someone
+kind:        plugins
+name:        The lunar-plugins vendor
+description: Official lunar plugins
+license:     Apache-2.0
+latest:      v0.2.0
+releases:
+  v0.1.0  222222222222  yanked: publish fails
+  v0.2.0  333333333333
+  v0.3.0  444444444444  needs lunar 999.0
+requires (release v0.2.0): lunar
+plugins (release v0.2.0):
+  publish      host     commands publish  Publishes a release
+  zram-stress  sandbox  hooks plan        Stresses zram in QEMU
+note: hooks act only on vendors that require it

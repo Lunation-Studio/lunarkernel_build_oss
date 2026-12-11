@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "toolchains": [
+    {
+      "component": "build-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-2025",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/build-tools/574765b494f2-linux-x86"
+    },
+    {
+      "component": "build-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-2026",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/build-tools/e25d4821f50a-linux-x86"
+    },
+    {
+      "component": "build-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-build-2023",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/build-tools/4649614b4030-linux-x86"
+    },
+    {
+      "component": "build-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-build-2024",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/build-tools/bfa65e7422cc-linux-x86"
+    },
+    {
+      "component": "clang",
+      "version": "r487747c",
+      "commit": "<commit>",
+      "reference": "main-kernel-build-2023",
+      "subdir": "clang-r487747c",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/clang/382db94fa959-clang-r487747c"
+    },
+    {
+      "component": "clang",
+      "version": "r510928",
+      "commit": "<commit>",
+      "reference": "main-kernel-build-2024",
+      "subdir": "clang-r510928",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/clang/62dc56301735-clang-r510928"
+    },
+    {
+      "component": "clang",
+      "version": "r536225",
+      "commit": "<commit>",
+      "reference": "main-kernel-2025",
+      "subdir": "clang-r536225",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/clang/77c95e8253c2-clang-r536225"
+    },
+    {
+      "component": "clang",
+      "version": "r584948c",
+      "commit": "<commit>",
+      "reference": "main-kernel-2026",
+      "subdir": "clang-r584948c",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/clang/4a7d0a5e443c-clang-r584948c"
+    },
+    {
+      "component": "clang-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-2025",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/clang-tools/c03d5bc91287-linux-x86"
+    },
+    {
+      "component": "clang-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-2026",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/clang-tools/4155cb466dcd-linux-x86"
+    },
+    {
+      "component": "host-sysroot",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-2025",
+      "subdir": ".",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/host-sysroot/81777ac458f7-root"
+    },
+    {
+      "component": "host-sysroot",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-2026",
+      "subdir": ".",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/host-sysroot/b1d5a0acb5df-root"
+    },
+    {
+      "component": "host-sysroot",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-build-2023",
+      "subdir": ".",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/host-sysroot/f6d40532273c-root"
+    },
+    {
+      "component": "host-sysroot",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-build-2024",
+      "subdir": ".",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/host-sysroot/739d8a41b609-root"
+    },
+    {
+      "component": "kernel-build-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-2025",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/kernel-build-tools/811c6e2938d5-linux-x86"
+    },
+    {
+      "component": "kernel-build-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-build-2023",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/kernel-build-tools/e905be252a53-linux-x86"
+    },
+    {
+      "component": "kernel-build-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-build-2024",
+      "subdir": "linux-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/kernel-build-tools/b46264b70e3c-linux-x86"
+    },
+    {
+      "component": "kernel-build-tools",
+      "version": "",
+      "commit": "<commit>",
+      "reference": "main-kernel-2026",
+      "subdir": "linux_musl-x86",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/kernel-build-tools/78af2daf5d9d-linux_musl-x86"
+    },
+    {
+      "component": "rust",
+      "version": "1.82.0.p2",
+      "commit": "<commit>",
+      "reference": "main-kernel-2025",
+      "subdir": "linux-x86/1.82.0.p2",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/rust/5c78b1e636b2-linux-x86_1.82.0.p2"
+    },
+    {
+      "component": "rust-toolchain",
+      "version": "1.91.1.p3",
+      "commit": "<commit>",
+      "reference": "main-kernel-2026",
+      "subdir": "1.91.1.p3",
+      "status": "missing",
+      "disk_bytes": 0,
+      "path": "<home>/cache/toolchains/rust-toolchain/844e1621bcf6-1.91.1.p3"
+    }
+  ]
+}

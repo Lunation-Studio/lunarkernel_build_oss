@@ -1,0 +1,51 @@
+[erofs_stats]
+title = "Demo erofs stats"
+type = "bool"
+depends = {
+  all = [
+    "EROFS_FS=y",
+    "EROFS_FS_ZIP",
+    "ANDROID_VENDOR_HOOKS",
+  ],
+}
+description = """
+Demo filesystem erofs stats option.
+"""
+
+[f2fs_stats]
+title = "Demo f2fs stats"
+type = "bool"
+depends = {
+  all = [
+    "F2FS_FS=y",
+    "F2FS_IOSTAT",
+    "ANDROID_VENDOR_HOOKS",
+  ],
+}
+description = """
+Demo filesystem f2fs stats option.
+"""
+
+[f2fs_prio]
+title = "Demo f2fs prio"
+type = "bool"
+depends = {
+  all = ["F2FS_FS=y"],
+}
+description = """
+Demo filesystem f2fs prio option.
+"""
+
+[f2fs_report]
+title = "Demo f2fs report"
+type = "bool"
+depends = {
+  all = [
+    "F2FS_FS=y",
+    "STACKTRACE",
+    "ANDROID_VENDOR_HOOKS",
+  ],
+}
+description = """
+Demo filesystem f2fs report option.
+"""

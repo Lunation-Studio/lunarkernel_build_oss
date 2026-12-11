@@ -1,0 +1,20 @@
+name = "gki-android16-6.12"
+features = [
+  "core/hooks",
+  "core/info",
+]
+flavor = "gki"
+patches = []
+source = "android16-6.12"
+tag = "android16-6.12-2026-03_r73"
+targets = ["Image"]
+uname = "lunar"
+
+[modules]
+block_lists = ["qcom-debug"]
+
+[package]
+ak3 = {
+  image = "Image",
+  kernel_string = "LunarKernel",
+}

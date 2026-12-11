@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "context.json",
+  "description": "What lunar plugin run tells a plugin's entry, protocol v1, on its stdin and in context.json of the run directory. All paths are absolute. Later versions of lunar may add fields: ignore the ones you do not know.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plugin",
+    "run",
+    "lunar",
+    "build",
+    "runner",
+    "jobs"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Version of the plugin protocol.",
+      "const": 1
+    },
+    "plugin": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "dir"
+      ],
+      "properties": {
+        "name": {
+          "description": "The plugin's name.",
+          "type": "string"
+        },
+        "version": {
+          "description": "version of plugin.toml.",
+          "type": "string"
+        },
+        "dir": {
+          "description": "The plugin directory (read-only in a sandbox).",
+          "type": "string"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "id",
+        "dir",
+        "args"
+      ],
+      "properties": {
+        "id": {
+          "description": "The run's ID, the name of its directory.",
+          "type": "string"
+        },
+        "dir": {
+          "description": "The run directory: the working directory, where result.json goes.",
+          "type": "string"
+        },
+        "args": {
+          "description": "The arguments after -- of lunar plugin run.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lunar": {
+      "type": "object",
+      "required": [
+        "exe",
+        "argv_prefix"
+      ],
+      "properties": {
+        "exe": {
+          "description": "The lunar that runs the plugin.",
+          "type": "string"
+        },
+        "argv_prefix": {
+          "description": "The command line to call lunar back with: exe and the same --home, --project and (when given) --runner. Only a plugin that runs on the host can.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "build": {
+      "description": "The finished build the plugin runs against.",
+      "type": "object",
+      "required": [
+        "id",
+        "dist",
+        "profile",
+        "source",
+        "kernel_release",
+        "version",
+        "features",
+        "image",
+        "config",
+        "build_json"
+      ],
+      "properties": {
+        "id": {
+          "description": "The build ID.",
+          "type": "string"
+        },
+        "dist": {
+          "description": "The build's directory (read-only in a sandbox).",
+          "type": "string"
+        },
+        "profile": {
+          "description": "The profile built, if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "description": "The source ID.",
+          "type": "string"
+        },
+        "kernel_release": {
+          "description": "uname -r of the kernel.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The product version.",
+          "type": "string"
+        },
+        "features": {
+          "description": "The feature IDs of the build.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image": {
+          "description": "The kernel Image, or null when the build has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "config": {
+          "description": "The kernel .config, or null when the build has none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_json": {
+          "description": "The build's build.json.",
+          "type": "string"
+        }
+      }
+    },
+    "runner": {
+      "description": "The runner that service commands such as lunar qemu run use.",
+      "enum": [
+        "host",
+        "container"
+      ]
+    },
+    "jobs": {
+      "description": "The number of parallel jobs (general.jobs, or the caller's --jobs).",
+      "type": "integer",
+      "minimum": 0
+    },
+    "requires": {
+      "description": "The entries of requires of the plugin's plugin.toml, each judged by lunar; absent when it has none. Turn off what an optional entry that is not met enables.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "optional",
+          "met"
+        ],
+        "properties": {
+          "plugin": {
+            "description": "The plugin the entry names.",
+            "type": "string"
+          },
+          "feature": {
+            "description": "The feature the entry names.",
+            "type": "string"
+          },
+          "optional": {
+            "description": "Whether the entry is optional.",
+            "type": "boolean"
+          },
+          "enables": {
+            "description": "What the plugin does only when the optional entry is met.",
+            "type": "string"
+          },
+          "met": {
+            "description": "Whether the entry is met; null when a build decides it and none is at hand.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "why": {
+            "description": "Why the entry is not met or not decided.",
+            "type": "string"
+          },
+          "from": {
+            "description": "Where the plugin that meets a plugin entry comes from: project or vendor:<id>.",
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

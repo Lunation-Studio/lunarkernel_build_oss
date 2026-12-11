@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_BLOCK_DEMO_DISCARD_REQUEST_BATCH
+	bool "Demo request batching"
+	depends on CPUSETS && ANDROID_VENDOR_OEM_DATA
+	help
+	  Enable demo request batching.
+	  The demo can be adjusted at runtime.
+
+config LUNAR_BLOCK_DEMO_DISCARD_DISCARD_MERGE
+	bool "Demo discard merging"
+	depends on BLK_DEV_SD && ANDROID_VENDOR_OEM_DATA
+	help
+	  Enable demo discard merging.
+	  The demo uses the block device driver.

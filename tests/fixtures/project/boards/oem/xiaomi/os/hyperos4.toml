@@ -1,0 +1,5 @@
+# HyperOS 4 layer: what every Xiaomi stock firmware on HyperOS 4 needs,
+# merged after the OEM layer and before the device layer. A stock file
+# selects it with os = "hyperos4".
+
+name = "HyperOS 4"

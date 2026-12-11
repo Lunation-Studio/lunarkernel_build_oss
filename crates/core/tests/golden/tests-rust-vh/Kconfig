@@ -1,0 +1,6 @@
+config LUNAR_TESTS_RUST_VH
+	tristate "Lunar Rust vendor hook samples"
+	help
+	  Rust vendor hook samples on the lunar crate: lunar_vh.ko (normal meminfo hook, unloads) and lunar_rvh.ko (restricted cpuinfo hook, stays loaded)
+
+	  If unsure, say N.

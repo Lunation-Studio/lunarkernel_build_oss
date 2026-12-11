@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "devices": [
+    {
+      "id": "aurora",
+      "name": "Xiaomi 14 Ultra",
+      "soc": "qcom/pineapple",
+      "oem": "xiaomi",
+      "branches": [
+        {
+          "branch": "android14-6.1",
+          "status": "supported",
+          "source": "android14-6.1",
+          "delivery": "full",
+          "module_sets": [
+            "aurora-OS3.0.305.0.WNACNXM"
+          ]
+        },
+        {
+          "branch": "android17-6.18",
+          "status": "bringup",
+          "source": "android17-6.18",
+          "delivery": "boot-only",
+          "module_sets": [
+            "aurora-OS3.0.305.0.WNACNXM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "popsicle",
+      "name": "Xiaomi 17 Pro Max",
+      "soc": "qcom/canoe",
+      "oem": "xiaomi",
+      "branches": [
+        {
+          "branch": "android16-6.12",
+          "status": "supported",
+          "source": "android16-6.12",
+          "delivery": "full",
+          "module_sets": [
+            "popsicle-OS4.0.0.44.XPBCNXM"
+          ]
+        }
+      ]
+    }
+  ]
+}

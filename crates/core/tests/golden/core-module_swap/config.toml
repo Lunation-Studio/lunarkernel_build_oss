@@ -1,0 +1,7 @@
+[enable]
+depends = {
+  all = [
+    "CRYPTO_LIB_SHA256",
+    "ZSTD_DECOMPRESS",
+  ],
+}

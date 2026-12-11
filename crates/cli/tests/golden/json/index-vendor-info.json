@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "indexes": [
+    {
+      "name": "lunar",
+      "url": "https://github.com/Lunation-Studio/lunarkernel_index_oss",
+      "state": "cached",
+      "commit": "<index commit 0>",
+      "fetched": "2026-12-07T00:00:00Z",
+      "entries": 2,
+      "reason": null,
+      "problems": []
+    }
+  ],
+  "index": "lunar",
+  "id": "lunar-plugins",
+  "url": "https://github.com/lunar-example/plugins",
+  "owners": [
+    "someone"
+  ],
+  "also": [],
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "commit": "2222222222222222222222222222222222222222",
+      "yanked": {
+        "index": "lunar",
+        "reason": "publish fails"
+      },
+      "conflict": null,
+      "needs": null,
+      "kind": "plugins",
+      "lunar": "0.1",
+      "available": false
+    },
+    {
+      "tag": "v0.2.0",
+      "commit": "3333333333333333333333333333333333333333",
+      "yanked": null,
+      "conflict": null,
+      "needs": null,
+      "kind": "plugins",
+      "lunar": "0.1",
+      "available": true
+    },
+    {
+      "tag": "v0.3.0",
+      "commit": "4444444444444444444444444444444444444444",
+      "yanked": null,
+      "conflict": null,
+      "needs": "999.0",
+      "kind": "plugins",
+      "lunar": "999.0",
+      "available": false
+    }
+  ],
+  "latest": "v0.2.0",
+  "release": {
+    "tag": "v0.2.0",
+    "commit": "3333333333333333333333333333333333333333",
+    "kind": "plugins",
+    "name": "The lunar-plugins vendor",
+    "description": "Official lunar plugins",
+    "license": "Apache-2.0",
+    "lunar": "0.1",
+    "requires": [
+      "lunar"
+    ],
+    "plugins": [
+      {
+        "name": "publish",
+        "version": "1",
+        "summary": "Publishes a release",
+        "permission": "host",
+        "entry": "cargo",
+        "commands": [
+          "publish"
+        ]
+      },
+      {
+        "name": "zram-stress",
+        "version": "1",
+        "summary": "Stresses zram in QEMU",
+        "permission": "sandbox",
+        "entry": "cargo",
+        "hooks": [
+          "plan"
+        ]
+      }
+    ]
+  },
+  "project": null,
+  "id_taken_by": null
+}

@@ -1,0 +1,47 @@
+# lunar_info.c retains its existing MODULE_DESCRIPTION/AUTHOR/LICENSE; build.toml uses tags.
+
+name = "LunarKernel version information in sysfs"
+aliases = ["lunar_info"]
+authors = ["LunarKernel Developers"]
+
+[license]
+spdx = "GPL-2.0-only"
+
+[origin]
+kind = "original"
+
+[provides]
+build_info = {}
+
+[support]
+branches = ["*"]
+modes = [
+  "builtin",
+  "module",
+]
+
+[preset]
+# A true tristate becomes m in module form.
+enable = true
+
+[abi]
+sysfs = [
+  "/sys/kernel/lunar/version",
+  "/sys/kernel/lunar/flavor",
+  "/sys/kernel/lunar/kmi",
+  "/sys/kernel/lunar/source",
+  "/sys/kernel/lunar/module_blocklist",
+]
+
+[test]
+exists = [
+  "/sys/kernel/lunar/version",
+  "/sys/kernel/lunar/kmi",
+]
+expect = {
+  "/sys/kernel/lunar/flavor" = "flavor",
+  "/sys/kernel/lunar/kmi" = "kmi",
+  "/sys/kernel/lunar/module_blocklist" = "modules_not_loaded",
+  "/sys/kernel/lunar/source" = "source",
+  "/sys/kernel/lunar/version" = "version",
+}

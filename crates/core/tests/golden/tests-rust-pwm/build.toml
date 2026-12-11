@@ -1,0 +1,10 @@
+object = [
+  {
+    name = "lunar_pwm",
+    sources = [
+      "lunar_pwm_main.rs",
+      "lunar_pwm_soft.c",
+    ],
+    when = "enable",
+  },
+]

@@ -1,0 +1,53 @@
+[erofs_stats]
+title = "Demo erofs stats option"
+type = "bool"
+depends = {
+  all = [
+    "EROFS_FS=y",
+    "EROFS_FS_ZIP",
+    "ANDROID_VENDOR_HOOKS",
+  ],
+}
+description = """
+Collect read latency statistics for a file system.
+Statistics can be reset by user space.
+"""
+
+[f2fs_stats]
+title = "Demo f2fs stats option"
+type = "bool"
+depends = {
+  all = [
+    "F2FS_FS=y",
+    "F2FS_IOSTAT",
+    "ANDROID_VENDOR_HOOKS",
+  ],
+}
+description = """
+Collect read and write latency statistics.
+The counters are grouped into time windows.
+"""
+
+[f2fs_prio]
+title = "Demo f2fs prio option"
+type = "bool"
+depends = {
+  all = ["F2FS_FS=y"],
+}
+description = """
+Exercise the f2fs prio option.
+"""
+
+[f2fs_report]
+title = "Demo f2fs report option"
+type = "bool"
+depends = {
+  all = [
+    "F2FS_FS=y",
+    "STACKTRACE",
+    "ANDROID_VENDOR_HOOKS",
+  ],
+}
+description = """
+Exercise the f2fs report option.
+"""

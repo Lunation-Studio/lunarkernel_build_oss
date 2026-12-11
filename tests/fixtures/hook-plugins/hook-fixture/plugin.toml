@@ -1,0 +1,12 @@
+name = "hook-fixture"
+description = "test plugin of the build hooks: answers plan and configure with answers/<stage>.json"
+hooks = [
+  "plan",
+  "configure",
+]
+permission = "sandbox"
+schema = 1
+version = "1.0.0"
+
+[entry]
+exec = ["run.sh"]

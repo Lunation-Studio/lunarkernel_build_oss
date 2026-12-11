@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "container.run_failed",
+    "message": "podman run failed (exit 125); see <home>/logs/runner-check.log\nfirst error, line 1:\n  Error: creating container mount",
+    "at": "<home>/logs/runner-check.log:1",
+    "why": "podman run exited unsuccessfully (exit 125)",
+    "hint": "check podman storage, cgroups and mounts with lunar container status, then retry",
+    "next": [
+      "lunar container status",
+      "lunar doctor"
+    ],
+    "exit_code": 1
+  }
+}

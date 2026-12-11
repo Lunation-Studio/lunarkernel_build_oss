@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "subject": "core/a",
+  "kind": "feature",
+  "definition": {
+    "id": "core/a",
+    "vendor": {
+      "id": "lunar",
+      "namespace": "",
+      "visibility": "private",
+      "visibility_source": "vendor"
+    },
+    "aliases": [],
+    "origin": {
+      "kind": "original",
+      "vendor": null
+    },
+    "branches": [
+      "*"
+    ],
+    "modes": [
+      "builtin"
+    ],
+    "relations": {
+      "requires": [],
+      "optional": [],
+      "corequires": [],
+      "after": [],
+      "conflicts": [],
+      "replaces_modules": []
+    },
+    "required_by": [],
+    "layers": [
+      {
+        "file": "profiles/two-a.toml",
+        "line": 3,
+        "text": "features = [{ name = \"core/a\", mode = \"builtin\" }]"
+      }
+    ],
+    "derived": {
+      "modules": [],
+      "fields": [
+        {
+          "key": "enable.type",
+          "value": "bool",
+          "origin": "derived",
+          "from": {
+            "rule": "support.modes of manifest.toml"
+          }
+        },
+        {
+          "key": "enable.title",
+          "value": "core/a",
+          "origin": "default",
+          "from": {
+            "file": "manifest.toml"
+          }
+        },
+        {
+          "key": "enable.symbol",
+          "value": "LUNAR_CORE_A",
+          "origin": "derived",
+          "from": {
+            "rule": "vendor id and feature ID"
+          }
+        },
+        {
+          "key": "enable.description",
+          "value": "Fixture option for core/a.\n\nIf unsure, say N.",
+          "origin": "derived",
+          "from": {
+            "rule": "first paragraph of README.md"
+          }
+        }
+      ]
+    }
+  },
+  "in_profile": null
+}

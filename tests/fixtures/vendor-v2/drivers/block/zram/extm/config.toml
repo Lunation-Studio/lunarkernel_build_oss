@@ -1,0 +1,152 @@
+[enable]
+title = "Xiaomi ExtM zram (built in)"
+depends = {
+  all = [
+    "BLOCK",
+    "SYSFS",
+    "MMU",
+  ],
+  any = [
+    "CRYPTO_LZO",
+    "CRYPTO_LZ4",
+    "CRYPTO_LZ4HC",
+    "CRYPTO_DEFLATE",
+    "CRYPTO_842",
+    "CRYPTO_ZSTD",
+  ],
+  not = ["ZRAM=y"],
+}
+select = {
+  force = ["ZSMALLOC"],
+}
+
+[default_comp]
+title = "Default ExtM zram compressor"
+type = "enum"
+default = "lz4"
+description = "The compression algorithm of a new zram device."
+values = {
+  lzo = {
+    depends = {
+      all = ["CRYPTO_LZO"],
+    },
+  },
+  "lzo-rle" = {
+    depends = {
+      all = ["CRYPTO_LZO"],
+    },
+  },
+  lz4 = {
+    depends = {
+      all = ["CRYPTO_LZ4"],
+    },
+  },
+  lz4hc = {
+    depends = {
+      all = ["CRYPTO_LZ4HC"],
+    },
+  },
+  deflate = {
+    depends = {
+      all = ["CRYPTO_DEFLATE"],
+    },
+  },
+  "842" = {
+    depends = {
+      all = ["CRYPTO_842"],
+    },
+  },
+  zstd = {
+    depends = {
+      all = ["CRYPTO_ZSTD"],
+    },
+  },
+}
+
+[entropy]
+title = "Store high-entropy pages uncompressed"
+type = "bool"
+depends = {
+  all = ["default_comp=zstd"],
+}
+description = """
+With this feature, entropy will be calculated for each page.
+Pages above LUNAR_DRIVERS_BLOCK_ZRAM_EXTM_ENTROPY_THRESHOLD entropy will be
+stored uncompressed. Use this feature if you need a performance
+boost and a small loss in compression.
+"""
+
+[entropy_threshold]
+type = "int"
+depends = {
+  all = ["entropy"],
+}
+default = 100000
+description = """
+Pages with entropy above this value will be stored uncompressed.
+"""
+
+[writeback]
+title = "ExtM writeback of idle and incompressible pages"
+type = "bool"
+depends = {
+  all = ["MEMCG"],
+}
+description = """
+Write idle or incompressible pages to a backing device. Nothing
+is written until user space sets /sys/block/zramX/backing_dev and
+writes to /sys/block/zramX/writeback. Adds the memory cgroup file
+anno_writeback_control, which keeps a cgroup's pages out of
+writeback (it uses android_oem_data1[0] of struct mem_cgroup, as
+Xiaomi's zram module does).
+"""
+
+[memory_tracking]
+title = "Track ExtM zram block state in debugfs"
+type = "bool"
+depends = {
+  all = ["DEBUG_FS"],
+}
+description = """
+Show the state of every allocated block in
+/sys/kernel/debug/zram/zramX/block_state.
+"""
+
+[multi_comp]
+title = "ExtM zram recompression with secondary algorithms"
+type = "bool"
+depends = {
+  all = ["BROKEN"],
+}
+description = """
+Recompress pages with up to three secondary algorithms
+(recomp_algorithm, recompress). It needs zs_lookup_class_index(),
+which the android14-6.1 zsmalloc does not have, so it cannot be
+enabled without patching mm/zsmalloc.c.
+"""
+
+[stats]
+title = "ExtM zram statistics"
+type = "bool"
+description = """
+Page life, average size and peak statistics in /sys/block/zramX/
+(time_list, pages_life, avg_size, origin_pages_max, wb_pages_max,
+low_compress_ratio).
+"""
+
+[memory_freeze]
+title = "ExtM writeback quota for frozen apps (MemoryFreeze)"
+type = "bool"
+depends = {
+  all = ["writeback"],
+}
+description = """
+Pages of memory cgroups whose anno_writeback_control is 2
+(frozen apps) are tracked separately: mfz_disk_quota reserves
+backing device blocks for them, other pages may only use the
+rest, and "writeback idle <max> <idle_min> 1" writes only them
+(mfz_enable, mfz_disk_quota, mfz_compr_data_size, mfz_idle_stat).
+Xiaomi's aurora firmware does not enable it.
+
+If unsure, say N.
+"""

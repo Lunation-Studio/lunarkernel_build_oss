@@ -1,0 +1,131 @@
+# External git inputs of module groups (a group.toml lists the ids it uses).
+# `lunar external lock` writes the resolved commits into lunar.lock; builds fetch exactly those.
+# `path`: the directory of a repository with several components; builds see only that directory,
+# and externals of one url and ref lock to one commit and are fetched once.
+external = [
+  {
+    id = "qcom-msm-6.1",
+    ref = "refs/tags/KERNEL.PLATFORM.3.0.r1-10100-kernel.0",
+    url = "https://git.codelinaro.org/clo/la/kernel/qcom.git",
+  },
+
+  {
+    id = "qcom-dataipa",
+    ref = "refs/tags/LA.VENDOR.14.3.0.r1-11500-lanai.0",
+    url = "https://git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa.git",
+  },
+
+  {
+    id = "qcom-datarmnet-ext",
+    ref = "refs/tags/LA.VENDOR.14.3.0.r1-11500-lanai.0",
+    url = "https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext.git",
+  },
+]
+
+# Vendor repositories: where each is fetched from. What a vendor holds is in its own vendor.toml
+# (docs/en/spec/vendor.md). `lunar vendor lock` writes the commit of each into lunar.lock: of the
+# source repositories, one commit per KMI branch (`{branch}`), and the module groups there.
+# The clones of the source repositories are never next to the fixture, so that every checkout
+# shows the same state for them; lunar.lock holds what `lunar vendor lock` wrote with them.
+vendor = [
+  {
+    id = "lunar",
+    local = "../../../../lunarkernel_vendor_oss",
+    url = "git@github.com:Lunation-Studio/lunarkernel_vendor_oss.git",
+  },
+
+  {
+    id = "oplus",
+    local = "../absent/src-oplus",
+    ref = "refs/heads/lunar/{branch}",
+    url = "https://git.example.com/src-oplus",
+  },
+
+  {
+    id = "qcom",
+    local = "../absent/src-qcom",
+    ref = "refs/heads/lunar/{branch}",
+    url = "https://git.example.com/src-qcom",
+  },
+
+  {
+    id = "xiaomi",
+    local = "../absent/src-xiaomi",
+    ref = "refs/heads/lunar/{branch}",
+    url = "https://git.example.com/src-xiaomi",
+  },
+]
+
+[general]
+# Generate MODULE_DESCRIPTION/AUTHOR/LICENSE and the feature and origin
+# tags of v2 features from manifest.toml (spec §5.5).
+generate_modinfo = true
+home = ".lunar"
+jobs = "auto"
+runner = "auto"
+
+[container]
+engine = "auto"
+image = "lunar-build-env"
+storage_driver = "overlay"
+
+[ak3]
+ref = "master"
+repo = "https://github.com/osm0sis/AnyKernel3"
+
+[policy]
+# Exempted in allow/build.toml.
+remove_protected_exports = true
+
+[allow]
+# Permanent entries of allow/ reviewed before this date must be reviewed again. Set it to the day
+# of each long-term kernel rebase (a new KMI branch, or a device moving to one).
+review_after = "2026-11-21"
+
+[ccache]
+enabled = true
+max_size = "5G"
+
+[qemu]
+# `lunar build` ends with a QEMU boot check of the new Image (`--no-qemu` skips it once)
+boot_after_build = true
+busybox_sha256 = "c833be48abfa16bc19c4966ec93e289ff1ce5d2f1476cad3a57bd105378cd15c"
+# busybox-static 1:1.37.0-6+b9 (Debian trixie, arm64) from snapshot.debian.org
+busybox_url = "https://snapshot.debian.org/file/6d31276d7d9ae8fd1fd27b9b368bef89e7677d62"
+
+[release]
+# Release channels: `lunar build --channel <name>` (default nightly) renders the channel's `uname`
+# template into the part of `uname -r` after the KMI prefix. Placeholders: {name} {yy} {ww} (ISO
+# week-numbering year and week) {x} (build of the week: a..z, aa, ...) {yymmdd} {n} (build of the
+# day, from the tags of the line's public_repo) {commit}. A channel with `external = true` refuses
+# private features (a feature's own visibility, otherwise its vendor's).
+name = "lunar"
+
+channels = {
+  nightly = {
+    uname = "{name}-nightly-{yy}w{ww}{x}-g{commit}",
+  },
+  nova = {
+    external = true,
+    uname = "{name}-nova-{yymmdd}.{n}-g{commit}",
+  },
+  plena = {
+    external = true,
+    uname = "{name}-plena-{yymmdd}.{n}-g{commit}",
+  },
+  quarta = {
+    external = true,
+    uname = "{name}-quarta-{yymmdd}.{n}-g{commit}",
+  },
+}
+
+gki = {
+  package_prefix = "LunarKernel-GKI",
+  public_repo = "Lunation-Studio/lunarkernel_gki_oss",
+}
+
+ogki = {
+  install_warning = "Only for OnePlus, OPPO, and realme ogki devices. Installing on a regular GKI device will damage f2fs data and require an ogki kernel thereafter.",
+  package_prefix = "LunarKernel-OGKI",
+  public_repo = "Lunation-Studio/lunarkernel_ogki_oss",
+}

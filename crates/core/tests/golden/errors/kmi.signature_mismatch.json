@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "kmi.signature_mismatch",
+    "message": "hook test return type: C Void does not match Rust Int { bytes: 4, signed: true }",
+    "at": "demo/sample",
+    "why": null,
+    "hint": "match the Rust declaration to the C prototype and check the vendor's allow/kmi.toml for a by-value-aggregate pin if a direct call passes a struct by value",
+    "next": [
+      "lunar explain demo/sample"
+    ],
+    "exit_code": 1
+  }
+}

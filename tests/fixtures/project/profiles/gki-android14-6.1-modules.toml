@@ -1,0 +1,24 @@
+# Test/demo profile: core/info is built as an out-of-tree module (modules/lunar_info.ko) instead of into the kernel.
+name = "gki-android14-6.1-modules"
+features = [
+  "core/hooks",
+  {
+    name = "core/info",
+    mode = "module",
+  },
+]
+flavor = "gki"
+patches = []
+source = "android14-6.1"
+tag = "android14-6.1-2025-06_r17"
+targets = ["Image"]
+uname = "lunar"
+
+[modules]
+block_lists = ["qcom-debug"]
+
+[package]
+ak3 = {
+  image = "Image",
+  kernel_string = "LunarKernel",
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "profile": "two-a",
+  "source": "android16-6.12",
+  "branch": "android16-6.12",
+  "device": null,
+  "vendors": [
+    {
+      "id": "lunar",
+      "dir": "",
+      "namespace": "",
+      "visibility": "private",
+      "source": {
+        "repo": "git@github.com:Lunation-Studio/lunarkernel_vendor_oss.git",
+        "commit": null,
+        "dirty": true,
+        "path": "<vendor>",
+        "head": null
+      },
+      "features": 1
+    }
+  ],
+  "features": [
+    {
+      "id": "core/a",
+      "vendor": "lunar",
+      "mode": "builtin",
+      "layer": "profile",
+      "file": "profiles/two-a.toml",
+      "selected_by": [
+        {
+          "layer": "profile",
+          "file": "profiles/two-a.toml"
+        }
+      ]
+    }
+  ],
+  "patches": [],
+  "patch_overlaps": [],
+  "module_groups": [],
+  "embed_hooks": [],
+  "channel": {
+    "name": "nightly",
+    "external": false,
+    "template": "{name}-nightly-{yy}w{ww}{x}-g{commit}",
+    "uname": "lunar-nightly-<week>-g<sha>"
+  },
+  "uname_suffix": "-android16-6-lunar-nightly-<week>-g<sha>",
+  "steps": [
+    {
+      "step": "resolve"
+    },
+    {
+      "step": "toolchain"
+    },
+    {
+      "step": "fetch-source"
+    },
+    {
+      "step": "baseline",
+      "condition": "when LUNAR_HOME has no KMI baseline for the tag and toolchain"
+    },
+    {
+      "step": "prepare-tree"
+    },
+    {
+      "step": "configure"
+    },
+    {
+      "step": "compile"
+    },
+    {
+      "step": "kmi-check"
+    },
+    {
+      "step": "qemu-boot"
+    }
+  ],
+  "preflight": {
+    "findings": [
+      {
+        "code": "N-TOOL-PIN",
+        "level": "note",
+        "class": "note",
+        "downgraded": false,
+        "message": "no lunar is pinned",
+        "at": "lunar.lock: lunar",
+        "why": "without a pin any lunar builds the project with the defaults and templates compiled into it",
+        "hint": "run `lunar lock --tool` with the lunar the project is built with"
+      }
+    ],
+    "unchecked": [
+      "stock module checks not done: the profile names no device"
+    ],
+    "stock": {
+      "status": "unchecked",
+      "reason": "the profile names no device"
+    }
+  },
+  "warnings": [
+    "N-TOOL-PIN note lunar.lock: lunar: no lunar is pinned",
+    "N-UNCHECKED note preflight: stock module checks not done: the profile names no device"
+  ],
+  "suppressed": {}
+}

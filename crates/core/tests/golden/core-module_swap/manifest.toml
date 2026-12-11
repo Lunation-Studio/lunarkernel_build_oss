@@ -1,0 +1,20 @@
+name = "Kernel-side module swap"
+authors = ["LunarKernel Developers"]
+
+[license]
+spdx = "GPL-2.0-only"
+
+[origin]
+kind = "original"
+
+[support]
+branches = ["android14-6.1"]
+modes = ["builtin"]
+
+[integrate]
+headers = {
+  "include/linux/lunar_module_swap.h" = "include/lunar_module_swap.h",
+}
+
+[preset]
+enable = true

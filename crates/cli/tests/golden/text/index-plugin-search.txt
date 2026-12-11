@@ -1,0 +1,3 @@
+publish      host     lunar/lunar-plugins  Publishes a release
+zram-stress  sandbox  lunar/lunar-plugins  Stresses zram in QEMU
+add a vendor with: lunar vendor add lunar-plugins

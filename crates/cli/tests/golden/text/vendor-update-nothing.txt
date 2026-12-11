@@ -1,0 +1,3 @@
+skipped lunar: it has no tag: `lunar vendor lock` locks it at the main of its local clone
+note: nothing to update: no vendor of lunar.toml has a tag
+wrote nothing

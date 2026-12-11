@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "kmi.check_failed",
+    "message": "<home>/dist/b1 has no vmlinux.symvers or Module.symvers (is it a finished build?)",
+    "at": "<home>/dist/b1",
+    "why": null,
+    "hint": "check that the build has readable symbol files and rebuild it if needed",
+    "next": [
+      "lunar build gki-android14-6.1 --project '<project>' --home '<home>'"
+    ],
+    "exit_code": 1
+  }
+}

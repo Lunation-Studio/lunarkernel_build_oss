@@ -1,0 +1,690 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "plugin.toml",
+  "description": "The manifest of a lunar plugin in its directory. lunar also requires that name is the directory's name, that each key of keys is under [unsafe] or under table, that table has a key, and that each key of mcp is one of commands. Only locked vendor plugins provide commands.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "name",
+    "version"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "entry"
+      ]
+    },
+    {
+      "required": [
+        "keys"
+      ]
+    }
+  ],
+  "dependentRequired": {
+    "permission": [
+      "entry"
+    ],
+    "timeout": [
+      "entry"
+    ],
+    "hooks": [
+      "entry"
+    ],
+    "gates": [
+      "hooks"
+    ],
+    "inspect": [
+      "hooks"
+    ],
+    "data": [
+      "hooks"
+    ],
+    "commands": [
+      "entry"
+    ],
+    "reads": [
+      "commands"
+    ],
+    "mcp": [
+      "commands"
+    ]
+  },
+  "if": {
+    "anyOf": [
+      {
+        "required": [
+          "hooks"
+        ],
+        "properties": {
+          "hooks": {
+            "minItems": 1
+          }
+        }
+      },
+      {
+        "required": [
+          "commands"
+        ]
+      }
+    ]
+  },
+  "then": {
+    "properties": {
+      "permission": {
+        "const": "sandbox"
+      }
+    }
+  },
+  "properties": {
+    "schema": {
+      "description": "Format version of this file.",
+      "const": 1
+    },
+    "name": {
+      "description": "The plugin's name, which is also its directory's name.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "version": {
+      "description": "The plugin's version, any text that is not blank.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "description": {
+      "description": "One sentence on what the plugin checks.",
+      "type": "string"
+    },
+    "permission": {
+      "description": "What the entry may do: sandbox (bubblewrap without network), network (the sandbox with the host's network) or host (not isolated).",
+      "enum": [
+        "sandbox",
+        "network",
+        "host"
+      ],
+      "default": "sandbox"
+    },
+    "timeout": {
+      "description": "Seconds the entry may run before lunar kills it and every process it started; `lunar plugin run --timeout` overrides it. Older lunar versions reject this key.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 604800,
+      "default": 3600
+    },
+    "entry": {
+      "description": "What lunar starts: exactly one of bin, exec and cargo.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bin": {
+          "description": "A program looked up next to lunar, then in PATH.",
+          "type": "string",
+          "pattern": "^[^/]+$"
+        },
+        "exec": {
+          "description": "An executable of the plugin directory (a relative path without ..) and its fixed arguments.",
+          "type": "array",
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!(.*/)?\\.\\.(/|$)).+$"
+            }
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "cargo": {
+          "description": "A Cargo package that lunar builds: the plugin directory itself, for a vendor's plugin (Cargo.toml and Cargo.lock there); a project's plugin may not have it.",
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "bin"
+          ]
+        },
+        {
+          "required": [
+            "exec"
+          ]
+        },
+        {
+          "required": [
+            "cargo"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "description": "A top-level profile table that the plugin claims: every key in it is the plugin's. Not one of the tables lunar reads itself.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "not": {
+        "enum": [
+          "cmdline",
+          "config",
+          "defconfig",
+          "device",
+          "exclude",
+          "extends",
+          "features",
+          "flavor",
+          "module_groups",
+          "name",
+          "package",
+          "patches",
+          "plugins",
+          "release",
+          "source",
+          "stock",
+          "tag",
+          "targets",
+          "uname",
+          "unsafe"
+        ]
+      }
+    },
+    "hooks": {
+      "description": "The build hooks the entry answers (protocol v2): plan selects features, configure sets options of planned features and says what the build expects, embed writes the generated files of builtin features of the plugin's vendor, scan reports facts and findings about copies of feature sources (the Rust runtime provider's plugin only; it needs gates.scan), generate renders the files that staging generates from the requests lunar judged (the Rust runtime provider's plugin only), inspect reports facts and findings about copies of the objects a build compiled (the Rust runtime provider's plugin only; it needs gates.inspect and [inspect]). A plugin with hooks has permission sandbox, and only a vendor's plugin has embed, at most one per vendor, scan, generate or inspect.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "plan",
+          "configure",
+          "embed",
+          "scan",
+          "generate",
+          "inspect"
+        ]
+      }
+    },
+    "gates": {
+      "description": "The gates of the gated stages the entry answers, by stage; a stage listed here is in hooks, and a plugin whose hooks list scan or inspect lists its gates. Older lunar versions reject this key.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "scan": {
+          "description": "The gates of scan, in the order the plugin answers them, each once.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "codes",
+              "units"
+            ],
+            "properties": {
+              "id": {
+                "description": "The gate's name.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,31}$"
+              },
+              "codes": {
+                "description": "The codes the gate's findings may carry; empty for a gate that only reports facts.",
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[EWN]-[A-Z0-9-]+$"
+                }
+              },
+              "units": {
+                "description": "What one unit of the gate is.",
+                "enum": [
+                  "feature"
+                ]
+              }
+            }
+          }
+        },
+        "inspect": {
+          "description": "The gates of inspect, in the order the plugin answers them, each once.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "codes",
+              "units"
+            ],
+            "properties": {
+              "id": {
+                "description": "The gate's name.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,31}$"
+              },
+              "codes": {
+                "description": "The codes the gate's findings may carry; empty for a gate that only reports facts.",
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^E-[A-Z0-9-]+$"
+                    },
+                    {
+                      "enum": [
+                        "kmi.kcfi_mismatch",
+                        "kmi.signature_mismatch"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "units": {
+                "description": "What one unit of the gate is.",
+                "enum": [
+                  "built",
+                  "image"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "inspect": {
+      "description": "What lunar looks for in the objects and the image of a build for the plugin that answers inspect; there exactly when hooks lists inspect. lunar also requires that every name is listed once, that the objects' markers list a section or a symbol, and that every prefix of dwarf is one of the objects' symbol markers. Older lunar versions reject this key.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dwarf",
+        "markers"
+      ],
+      "properties": {
+        "dwarf": {
+          "description": "The objects whose DWARF text the signature gate reads: those that define a symbol with one of these prefixes.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "symbols"
+          ],
+          "properties": {
+            "symbols": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.]+$"
+              }
+            }
+          }
+        },
+        "markers": {
+          "description": "The markers of the runtime's ABI: a built unit outside the runtime's scope, or a build without the plugin, that has one is refused.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "objects",
+            "image"
+          ],
+          "properties": {
+            "objects": {
+              "description": "What an object of a built unit holds: section names, matched whole, and prefixes of defined symbols.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sections",
+                "symbols"
+              ],
+              "properties": {
+                "sections": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.]+$"
+                  }
+                },
+                "symbols": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "minItems": 0,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.]+$"
+                  }
+                }
+              }
+            },
+            "image": {
+              "description": "Prefixes of the symbols the linked image defines.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbols"
+              ],
+              "properties": {
+                "symbols": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.]+$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "commands": {
+      "description": "Top-level command names answered by the entry (protocol v2). The plugin has permission sandbox.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,31}$",
+        "not": {
+          "enum": [
+            "ak3",
+            "allow",
+            "baseline",
+            "build",
+            "check",
+            "clean",
+            "config",
+            "container",
+            "dev",
+            "device",
+            "devices",
+            "doctor",
+            "explain",
+            "external",
+            "fetch",
+            "fmt",
+            "help",
+            "index",
+            "init",
+            "kernel",
+            "kmi",
+            "lock",
+            "mcp",
+            "modules",
+            "ota",
+            "package",
+            "plugin",
+            "profile",
+            "qemu",
+            "runner",
+            "schema",
+            "sources",
+            "tool",
+            "toolchain",
+            "trust",
+            "vendor",
+            "verify",
+            "version"
+          ]
+        }
+      }
+    },
+    "reads": {
+      "description": "Read-only source trees the entry sees when it runs a command.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "vendor",
+          "lunar",
+          "plugins"
+        ]
+      }
+    },
+    "mcp": {
+      "description": "The commands that lunar mcp offers as read-only tools, by command name: each is one of commands.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]{0,31}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "description": "What the tool does, for the client that lists it: text that is not blank.",
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1024
+          },
+          "input": {
+            "description": "The JSON Schema file of the tool's input (a JSON object whose type is object, at most 64 KiB), relative to the plugin directory and without ..; without it the tool takes an empty object.",
+            "type": "string",
+            "pattern": "^(?!/)(?!(.*/)?\\.\\.(/|$))(?=(.*/)?(?!\\.(/|$))[^/]).+$"
+          }
+        }
+      }
+    },
+    "data": {
+      "description": "Data directories: <name>/ at the root of each vendor of the plugin's scope holds *.toml files that its hooks read, not features.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+        "not": {
+          "enum": [
+            ".git",
+            "include",
+            "allow"
+          ]
+        }
+      }
+    },
+    "requires": {
+      "description": "The plugins (by name) and features (by ID) the plugin needs, each once. A hard entry must be met for the plugin to run; an optional one says in enables what the plugin does only when it is met, and the plugin turns that off itself. A plugin with hooks or keys names only plugins. A vendor's plugin names only plugins and features of its own vendor and of the vendors it requires.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "plugin"
+            ]
+          },
+          {
+            "required": [
+              "feature"
+            ]
+          }
+        ],
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "optional"
+              ],
+              "properties": {
+                "optional": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "enables"
+              ]
+            }
+          },
+          {
+            "if": {
+              "not": {
+                "required": [
+                  "optional"
+                ],
+                "properties": {
+                  "optional": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "enables"
+                ]
+              }
+            }
+          }
+        ],
+        "properties": {
+          "plugin": {
+            "description": "A plugin, by name.",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+          },
+          "feature": {
+            "description": "A feature, by ID.",
+            "type": "string",
+            "minLength": 1
+          },
+          "optional": {
+            "description": "Whether the plugin also runs when the entry is not met.",
+            "type": "boolean"
+          },
+          "enables": {
+            "description": "One line on what the plugin does only when the optional entry is met.",
+            "type": "string",
+            "pattern": "^[^\\u0000-\\u001f\\u007f]*\\S[^\\u0000-\\u001f\\u007f]*$"
+          }
+        }
+      }
+    },
+    "keys": {
+      "description": "The profile keys the plugin registers, by \"<table>.<name>\": keys of [unsafe] follow the unsafe contract, the others belong to table.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}\\.[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "description",
+          "since"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "bool",
+              "int",
+              "uint",
+              "string",
+              "enum",
+              "list"
+            ]
+          },
+          "items": {
+            "description": "The entries of a list: any text, a name, a module name or a feature ID.",
+            "enum": [
+              "string",
+              "name",
+              "module",
+              "feature"
+            ]
+          },
+          "values": {
+            "description": "The values of an enum.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": {
+            "description": "The value when no profile writes the key."
+          },
+          "merge": {
+            "description": "How the files of an extends chain combine: replace (the last wins) or append (lists only).",
+            "enum": [
+              "replace",
+              "append"
+            ]
+          },
+          "layers": {
+            "description": "The files that may write the key: profile (the default) and the board layers soc and oem; an unsafe key only profile.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "profile",
+                "soc",
+                "oem"
+              ]
+            }
+          },
+          "description": {
+            "description": "One line on what the key does.",
+            "type": "string",
+            "minLength": 1
+          },
+          "selects": {
+            "description": "Features the build selects while the value differs from the default.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "suffix": {
+            "description": "An unsafe key's suffix of the kernel release and the package name.",
+            "type": "string",
+            "pattern": "^[a-z0-9]{1,16}$"
+          },
+          "effects": {
+            "description": "What an unsafe key does to the kernel.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "module_versions_ignored",
+                "module_signatures_invalid"
+              ]
+            }
+          },
+          "banner": {
+            "description": "Lines the installer prints under lunar's warning for an unsafe key.",
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "pattern": "^[ -~]{1,60}$"
+            }
+          },
+          "doc": {
+            "description": "A file of the plugin directory that explains the key.",
+            "type": "string",
+            "pattern": "^(?!/)(?!(.*/)?\\.\\.?(/|$)).+$"
+          },
+          "since": {
+            "description": "The plugin version that added the key (N.N.N), no newer than version: a registered key is renamed or retyped only with a new major version.",
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_FS_DEMO_FSSTATS_EROFS_STATS
+	bool "Demo erofs stats option"
+	depends on EROFS_FS=y && EROFS_FS_ZIP && ANDROID_VENDOR_HOOKS
+	help
+	  Collect read latency statistics for a file system.
+	  Statistics can be reset by user space.
+
+config LUNAR_FS_DEMO_FSSTATS_F2FS_STATS
+	bool "Demo f2fs stats option"
+	depends on F2FS_FS=y && F2FS_IOSTAT && ANDROID_VENDOR_HOOKS
+	help
+	  Collect read and write latency statistics.
+	  The counters are grouped into time windows.
+
+config LUNAR_FS_DEMO_FSSTATS_F2FS_PRIO
+	bool "Demo f2fs prio option"
+	depends on F2FS_FS=y
+	help
+	  Exercise the f2fs prio option.
+
+config LUNAR_FS_DEMO_FSSTATS_F2FS_REPORT
+	bool "Demo f2fs report option"
+	depends on F2FS_FS=y && STACKTRACE && ANDROID_VENDOR_HOOKS
+	help
+	  Exercise the f2fs report option.

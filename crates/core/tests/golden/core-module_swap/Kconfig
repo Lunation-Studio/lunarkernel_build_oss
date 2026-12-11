@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_CORE_MODULE_SWAP
+	bool "Kernel-side module swap"
+	depends on CRYPTO_LIB_SHA256 && ZSTD_DECOMPRESS
+	help
+	  Let load_module() replace the image of a stock module with a module image built into the kernel. Replacements come in groups that are swapped all or nothing: the first member of a group that loads decides it. If its sha256 (without the module signature) is on the allowlist, the group is replaced and every later member must be an allowlisted stock image too, or its load is refused; otherwise the group stays stock and every member loads unchanged. A replacement goes through the signature, ELF and modinfo checks again and must carry the name of the module it replaces.
+
+	  If unsure, say N.

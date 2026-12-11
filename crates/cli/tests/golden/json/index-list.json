@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "indexes": [
+    {
+      "name": "lunar",
+      "url": "https://github.com/Lunation-Studio/lunarkernel_index_oss",
+      "state": "cached",
+      "commit": "<index commit 0>",
+      "fetched": "2026-12-07T00:00:00Z",
+      "entries": 2,
+      "reason": null,
+      "problems": []
+    }
+  ]
+}

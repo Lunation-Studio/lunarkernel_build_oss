@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_CORE_BLOCKLIST
+	bool "Kernel-side module blocklist"
+	help
+	  Let load_module() skip the modules named in CONFIG_LUNAR_CORE_BLOCKLIST_NAMES. A blocked module is not an error: the load call returns 0 and nothing is loaded, so user space that loads every vendor module keeps working. The module_blacklist= boot parameter is not affected.
+
+	  If unsure, say N.
+
+config LUNAR_CORE_BLOCKLIST_NAMES
+	string "Blocked module names (comma separated)"
+	depends on LUNAR_CORE_BLOCKLIST
+	default ""
+	help
+	  Names of the modules to block, separated by commas, with '_'
+	  instead of '-'. The build tool fills this in.

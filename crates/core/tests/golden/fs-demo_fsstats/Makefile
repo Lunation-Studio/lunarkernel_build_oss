@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0
+obj-$(CONFIG_LUNAR_FS_DEMO_FSSTATS_EROFS_STATS) += erofs_stats.o
+obj-$(CONFIG_LUNAR_FS_DEMO_FSSTATS_F2FS_STATS) += f2fs_stats.o
+obj-$(CONFIG_LUNAR_FS_DEMO_FSSTATS_F2FS_PRIO) += f2fs_prio.o
+obj-$(CONFIG_LUNAR_FS_DEMO_FSSTATS_F2FS_REPORT) += f2fs_report.o

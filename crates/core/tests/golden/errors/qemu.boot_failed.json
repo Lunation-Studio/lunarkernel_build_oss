@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "qemu.boot_failed",
+    "message": "QEMU failed to start the kernel (exit 1); last lines of <work>/qemu.log:\nqemu: could not load kernel",
+    "at": "<work>/qemu.log",
+    "why": null,
+    "hint": "read the log and check that the build's Image boots on QEMU's virt machine",
+    "next": [
+      "lunar runner check --runner host"
+    ],
+    "exit_code": 1
+  }
+}

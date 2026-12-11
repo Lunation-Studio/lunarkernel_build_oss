@@ -1,0 +1,32 @@
+profile two-a
+  source: android16-6.12 (branch android16-6.12)
+
+vendors
+  ID     REPOSITORY  DIRECTORY  FEATURES  SOURCE
+  lunar  lunar       (root)     1         <vendor> (working tree)
+
+features
+  ID      MODE     VENDOR  LAYER    FILE
+  core/a  builtin  lunar   profile  profiles/two-a.toml
+
+release
+  channel: nightly
+  uname:   <kernel version>-android16-6-lunar-nightly-<week>-g<sha>
+
+stock modules
+  unchecked: the profile names no device
+
+steps
+  resolve
+  toolchain
+  fetch-source
+  baseline (when LUNAR_HOME has no KMI baseline for the tag and toolchain)
+  prepare-tree
+  configure
+  compile
+  kmi-check
+  qemu-boot
+
+findings
+  N-TOOL-PIN note lunar.lock: lunar: no lunar is pinned
+  N-UNCHECKED note preflight: stock module checks not done: the profile names no device

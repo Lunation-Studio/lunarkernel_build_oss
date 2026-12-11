@@ -1,0 +1,9 @@
+name = "fixture"
+description = "test plugin of `lunar plugin run`: the first argument picks the outcome"
+# host: the protocol tests run without bubblewrap; the sandbox tests copy this plugin.
+permission = "host"
+schema = 1
+version = "1"
+
+[entry]
+exec = ["run.sh"]

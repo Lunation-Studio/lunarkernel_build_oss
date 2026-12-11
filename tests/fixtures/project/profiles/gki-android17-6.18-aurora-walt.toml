@@ -1,0 +1,136 @@
+# Test profile, not a release: the aurora daily-use kernel (r66 baseline, built-in module
+# layer) with the stopgap port of the existing WALT built in and every 6.18 mainline backport.
+# The Xiaomi private features of the module layer are built as modules against this kernel.
+# The module layer directory named by CONFIG_INITRAMFS_SOURCE is assembled outside lunar.
+# Some modules import SoC module exports (debug_symbol, qcom_dma_heaps,
+# the UFS host and hwid), so they are built with the SoC modules, not here.
+name = "gki-android17-6.18-aurora-walt"
+features = [
+  "core/hooks",
+  "core/info",
+  "core/module_layer",
+  "security/fscrypt_legacy_provisioning",
+  "security/selinux_legacy_firmware_load",
+  "sched/proxy_exec_off",
+  "mm/direct_map_uncached",
+  "rust/lunar",
+  "backport/mm/lru_drain_free_dead",
+  "backport/mm/mmap_miss_hit",
+  "backport/mm/anon_reuse_no_drain",
+  "backport/mm/mglru_reclaim_loop",
+  "backport/mm/classic_lru",
+  "backport/mm/reclaim_fixes",
+  "backport/mm/memcg_fixes",
+  "backport/mm/swap_fixes",
+  "backport/mm/zram_fixes",
+  "backport/mm/thp_fixes",
+  "backport/mm/mm_fixes",
+  "backport/mm/uabi_fixes",
+  "backport/mm/large_folio_young",
+  "backport/block/block_fixes",
+  "backport/fs/f2fs_fixes",
+  "backport/fs/erofs_fixes",
+  "backport/kernel/sched_fixes",
+  "backport/kernel/lock_fixes",
+  "backport/net/cve_fixes",
+  "backport/kernel/cve_fixes",
+  "backport/mm/cve_fixes",
+  "backport/fs/cve_fixes",
+  "backport/drivers/cve_fixes",
+  "backport/block/cve_fixes",
+  {
+    name = "oems/xiaomi/mm/kshrink_slabd",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/ipc/binder_prio",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/sched/proc_exit",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/sched/mpam",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/mm/lb",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/block/io_stats",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/block/cpq_two_group",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/net/sla",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/net/minet",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/net/miwill",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/net/miicmpfilter",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/hw/jingshang",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/hw/mi_t1",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/hw/stmvl53l5",
+    mode = "module",
+  },
+  {
+    name = "oems/xiaomi/power/millet",
+    mode = "module",
+  },
+  {
+    name = "sched/walt",
+    mode = "builtin",
+  },
+  {
+    name = "oems/xiaomi/sched/walt_tune",
+    mode = "builtin",
+  },
+]
+flavor = "gki"
+patches = []
+source = "android17-6.18"
+tag = "android17-6.18-2026-06_r66"
+targets = ["Image"]
+uname = "lunar"
+
+[defconfig]
+INITRAMFS_SOURCE = "\"/var/lib/lunar-layer/initramfs-root /var/lib/lunar-layer/initramfs-console.list\""
+INITRAMFS_COMPRESSION_ZSTD = "y"
+LUNAR_RUST_LUNAR_DEVICE_IO = "y"
+LUNAR_SCHED_WALT_LEGACY_NODES = "y"
+LUNAR_RUST_LUNAR_AFFINITY_SNAPSHOT = "y"
+LUNAR_RUST_LUNAR_BUS_IO = "y"
+LUNAR_RUST_LUNAR_NETWORK = "y"
+LUNAR_XIAOMI_MM_KSHRINK_SLABD = "m"
+LUNAR_XIAOMI_MM_KSHRINK_SLABD_POLICY_AFFINITY = "y"
+LUNAR_BACKPORT_MM_UABI_FIXES = "y"
+LUNAR_BACKPORT_BLOCK_BLOCK_FIXES = "y"
+LUNAR_BACKPORT_FS_F2FS_FIXES = "y"
+LUNAR_BACKPORT_FS_EROFS_FIXES = "y"
+LUNAR_BACKPORT_KERNEL_SCHED_FIXES = "y"
+LUNAR_BACKPORT_KERNEL_LOCK_FIXES = "y"
+LUNAR_BACKPORT_BLOCK_CVE_FIXES = "y"
+
+[modules]
+block_lists = []

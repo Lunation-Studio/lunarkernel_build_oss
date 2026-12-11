@@ -1,0 +1,18 @@
+profile layer-relations
+  source: android16-6.12
+  device: fixture (branch android16-6.12)
+
+features
+  ID  MODE     VENDOR  LAYER   FILE
+  b   builtin  lunar   device  boards/device/fixture/device.toml
+  a   builtin  lunar   device  boards/device/fixture/device.toml
+
+config
+  FRAGMENT        LAYER    FILE             LINE
+  lunar-features  feature  b/manifest.toml  CONFIG_LUNAR_B=y
+  lunar-features  feature  a/manifest.toml  CONFIG_LUNAR_A=y
+
+relations
+  FEATURE  RELATION   TARGET  LAYER  FILE
+  a        requires   b       oem    boards/oem/fixture/oem.toml
+  a        conflicts  c       os     boards/oem/fixture/os/os1.toml

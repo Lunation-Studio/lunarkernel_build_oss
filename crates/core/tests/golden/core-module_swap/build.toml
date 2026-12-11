@@ -1,0 +1,27 @@
+object = [
+  {
+    name = "lunar_module_swap",
+    sources = [
+      "lunar_module_swap.c",
+    ],
+    when = "enable",
+  },
+
+  {
+    name = "generated_blobs",
+    modinfo = "none",
+    sources = [
+      "generated_blobs.S",
+    ],
+    when = "enable",
+  },
+]
+
+[flags]
+# generated_table.h, generated_blobs.S and blobs/ are written by the build tool.
+generated = ["generated_blobs.S"]
+kbuild_extra = """
+# -U: GNU C predefines linux and unix, which would expand inside the path.
+AFLAGS_generated_blobs.o := -Ulinux -Uunix -DLUNAR_SWAP_BLOBS=$(srctree)/$(src)/blobs
+$(obj)/generated_blobs.o: $(wildcard $(srctree)/$(src)/blobs/*.ko.zst)
+"""

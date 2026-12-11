@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "cli.argument_invalid",
+    "message": "vendor lunar cannot be removed: every project has the vendor with features",
+    "at": "lunar.toml: vendor",
+    "why": null,
+    "hint": "remove the vendors without features that the project does not need; lunar stays",
+    "next": [
+      "lunar vendor show"
+    ],
+    "exit_code": 4
+  }
+}

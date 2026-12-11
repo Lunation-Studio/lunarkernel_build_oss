@@ -1,0 +1,9 @@
+object = [
+  {
+    name = "request_batch",
+    sources = [
+      "request_batch.c",
+    ],
+    when = "request_batch",
+  },
+]

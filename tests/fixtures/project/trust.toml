@@ -1,0 +1,41 @@
+# The repositories this project trusts: every repository URL that lunar.toml, lunar.lock or the
+# project's own files name, other than lunar's defaults in their own role (docs/en/spec/trust.md in
+# the build repository). `plugins`: the most a plugin from that repository may do: none (default),
+# sandbox, network or host.
+schema = 1
+
+trusted = [
+  {
+    url = "git.codelinaro.org/clo/la/kernel/qcom",
+  },
+
+  {
+    url = "git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa",
+  },
+
+  {
+    url = "git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext",
+  },
+
+  {
+    url = "git.example.com/src-oplus",
+  },
+
+  {
+    url = "git.example.com/src-qcom",
+  },
+
+  {
+    url = "git.example.com/src-xiaomi",
+  },
+
+  {
+    features = true,
+    plugins = "sandbox",
+    url = "github.com/Lunation-Studio/lunarkernel_vendor_oss",
+  },
+
+  {
+    url = "github.com/OnePlusOSS/kernel_manifest",
+  },
+]

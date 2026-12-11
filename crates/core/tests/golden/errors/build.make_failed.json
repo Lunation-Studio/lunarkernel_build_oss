@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "build.make_failed",
+    "message": "configure-defconfig failed (exit 2); see <work>/logs/configure-defconfig.log\nfirst error, line 2:\n    CC      drivers/x/bar.o\n  drivers/x/bar.c:4:5: error: invalid type\n  make: *** [scripts/Makefile.modpost:145: Module.symvers] Error 1",
+    "at": "<work>/logs/configure-defconfig.log:2",
+    "why": "configure-defconfig exited unsuccessfully (exit 2)",
+    "hint": "read the first error in the log, fix the source or configuration it names and build again",
+    "next": [
+      "lunar build demo"
+    ],
+    "exit_code": 1
+  }
+}

@@ -1,0 +1,4 @@
+# The smallest build of this project: the base with one lunar feature.
+name = "gki-android16-6.12-min"
+extends = "base/android16-6.12"
+features = ["core/info"]

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "container.build_failed",
+    "message": "podman build failed (exit 125); see <home>/logs/container-build.log\nfirst error, line 2:\n  STEP 1/2: FROM base\n  Error: registry unavailable",
+    "at": "<home>/logs/container-build.log:2",
+    "why": "podman build exited unsuccessfully (exit 125)",
+    "hint": "read the build log, fix any network, registry or disk problem it names and retry",
+    "next": [
+      "lunar container build",
+      "lunar container status"
+    ],
+    "exit_code": 1
+  }
+}

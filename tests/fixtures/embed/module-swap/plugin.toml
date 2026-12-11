@@ -1,0 +1,17 @@
+# Fixture of the vendor's module-swap plugin, in Python, so that the tests
+# need no Cargo build of the real plugin: plan selects core/module_swap for
+# lunar-built module groups; embed writes every generated file of its
+# features and, in round 2, asks for every module.
+
+name = "module-swap"
+description = "Fixture of the module swap plugin"
+hooks = [
+  "plan",
+  "embed",
+]
+permission = "sandbox"
+schema = 1
+version = "1.0.0"
+
+[entry]
+exec = ["swap.py"]

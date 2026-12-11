@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "indexes": [
+    {
+      "name": "lunar",
+      "url": "https://github.com/Lunation-Studio/lunarkernel_index_oss",
+      "state": "cached",
+      "commit": "<index commit 0>",
+      "fetched": "2026-12-07T00:00:00Z",
+      "entries": 2,
+      "reason": null,
+      "problems": []
+    }
+  ],
+  "vendors": [
+    {
+      "index": "lunar",
+      "id": "lunar",
+      "url": "https://github.com/lunar-example/vendor",
+      "tag": "v0.5.0",
+      "kind": "features",
+      "name": "The lunar vendor",
+      "description": "LunarKernel features",
+      "listed": null,
+      "id_taken_by": null
+    },
+    {
+      "index": "lunar",
+      "id": "lunar-plugins",
+      "url": "https://github.com/lunar-example/plugins",
+      "tag": "v0.2.0",
+      "kind": "plugins",
+      "name": "The lunar-plugins vendor",
+      "description": "Official lunar plugins",
+      "listed": null,
+      "id_taken_by": null
+    }
+  ]
+}

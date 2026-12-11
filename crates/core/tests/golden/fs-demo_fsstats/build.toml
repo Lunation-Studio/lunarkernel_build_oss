@@ -1,0 +1,33 @@
+object = [
+  {
+    name = "erofs_stats",
+    sources = [
+      "erofs_stats.c",
+    ],
+    when = "erofs_stats",
+  },
+
+  {
+    name = "f2fs_stats",
+    sources = [
+      "f2fs_stats.c",
+    ],
+    when = "f2fs_stats",
+  },
+
+  {
+    name = "f2fs_prio",
+    sources = [
+      "f2fs_prio.c",
+    ],
+    when = "f2fs_prio",
+  },
+
+  {
+    name = "f2fs_report",
+    sources = [
+      "f2fs_report.c",
+    ],
+    when = "f2fs_report",
+  },
+]

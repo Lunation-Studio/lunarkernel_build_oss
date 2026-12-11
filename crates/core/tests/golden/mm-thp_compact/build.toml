@@ -1,0 +1,9 @@
+object = [
+  {
+    name = "thp_compact",
+    sources = [
+      "thp_compact.c",
+    ],
+    when = "enable",
+  },
+]

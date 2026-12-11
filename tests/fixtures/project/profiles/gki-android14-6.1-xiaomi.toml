@@ -1,0 +1,22 @@
+# Xiaomi devices on android14-6.1 (aurora, Xiaomi 14 Ultra): Xiaomi ExtM zram built in; the stock zram and zsmalloc modules are blocked.
+name = "gki-android14-6.1-xiaomi"
+features = [
+  "core/hooks",
+  "core/info",
+  "oems/xiaomi/mm/zram/extm",
+]
+flavor = "gki"
+patches = []
+source = "android14-6.1"
+tag = "android14-6.1-2025-06_r17"
+targets = ["Image"]
+uname = "lunar"
+
+[modules]
+block_lists = ["qcom-debug"]
+
+[package]
+ak3 = {
+  image = "Image",
+  kernel_string = "LunarKernel",
+}

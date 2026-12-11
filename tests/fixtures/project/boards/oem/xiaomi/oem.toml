@@ -1,0 +1,33 @@
+# OEM layer: what every Xiaomi device needs on a KMI branch (interfaces the
+# HyperOS userspace reads), merged after the SoC layer and before the
+# HyperOS version and device layers.
+#
+# Board layers combine feature defaults. Every layer writes
+# its features as a table, so the layer no longer decides their order (the
+# merge orders them by ID, then by their relations); they are still listed
+# in boards/device/popsicle/device.toml and move here in a change of their own.
+
+name = "Xiaomi"
+
+[kernel]
+"android14-6.1" = {
+  features = {},
+}
+
+"android16-6.12" = {
+  features = {},
+
+  relations = {
+    # Stock Xiaomi modules, including display and GPU dependencies,
+    # expect WALT to bind the Xiaomi platform stack. Builtin WALT only binds our
+    # builtin providers, so require the full stack rather than orphan stock modules.
+    "oems/xiaomi/sched/walt_tune" = {
+      requires = [
+        "oems/xiaomi/sched/plat_base",
+        "oems/xiaomi/sched/perf_actuator",
+        "oems/xiaomi/sched/group_boost",
+        "oems/xiaomi/sched/prio_boost",
+      ],
+    },
+  },
+}

@@ -1,0 +1,119 @@
+object = [
+  {
+    name = "zsmalloc",
+    sources = [
+      "zsmalloc.c",
+    ],
+    when = "enable",
+  },
+
+  {
+    name = "zram",
+    modinfo_into = "zram_drv.c",
+    sources = [
+      "zcomp.c",
+      "zram_drv.c",
+    ],
+    when = "enable",
+
+    part = [
+      {
+        sources = [
+          "backend/backend_lzorle.c",
+          "backend/backend_lzo.c",
+        ],
+        when = "backend_lzo",
+      },
+
+      {
+        sources = [
+          "backend/backend_lz4.c",
+        ],
+        when = "backend_lz4",
+      },
+
+      {
+        sources = [
+          "backend/lz4_neon.c",
+          "backend/lz4armv8.S",
+        ],
+        when = "lz4_neon",
+      },
+
+      {
+        sources = [
+          "backend/backend_zstd.c",
+        ],
+        when = "backend_zstd",
+      },
+
+      {
+        cflags = [
+          "-O3",
+        ],
+        sources = [
+          "backend/backend_codec_a.c",
+        ],
+        when = "codec_a",
+      },
+
+      {
+        local_include_dirs = [
+          "backend/codec_b/include",
+        ],
+        sources = [
+          "backend/backend_codec_b.c",
+        ],
+        when = "codec_b",
+      },
+
+      {
+        sources = [
+          "page_reuse.c",
+        ],
+        when = "dedup",
+      },
+
+      {
+        sources = [
+          "acme/item_list.c",
+          "acme/pool_group.c",
+          "acme/memctl.c",
+        ],
+        when = "memcg",
+      },
+
+      {
+        sources = [
+          "acme/pool_wb.c",
+        ],
+        when = "memcg_writeback",
+      },
+
+      {
+        sources = [
+          "acme/reclaim_worker.c",
+        ],
+        when = "reclaim_worker",
+      },
+
+      {
+        sources = [
+          "acme/cache_limit.c",
+        ],
+        when = "cache_limit",
+      },
+    ],
+  },
+]
+
+subdir = [
+  {
+    path = "backend/codec_b",
+    when = "codec_b",
+  },
+]
+
+[flags]
+local_include_dirs = ["include"]
+not_built = ["backend/codec_a/lz4.c"]

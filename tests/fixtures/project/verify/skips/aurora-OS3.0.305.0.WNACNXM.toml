@@ -1,0 +1,23 @@
+# Modules that crash the kernel in QEMU (virt machine, 6.1.138 builds, QEMU 10.0.13 and 11.1.2).
+# They need hardware or firmware the emulated machine does not have; they are not loaded and get
+# the conclusion "skipped". Found by `lunar verify qemu <build> --modules aurora-OS3.0.305.0.WNACNXM`.
+
+skip = [
+  {
+    expires = "never",
+    file = "gunyah_qcom.ko",
+    partition = "vendor_boot",
+    permanent_reason = "QEMU virt emulates no EL3 firmware, which the module calls in its init",
+    reason = "init_module executes an SMC (Code d4000003); QEMU virt has no EL3 firmware, so the kernel takes an undefined-instruction Oops in insmod",
+    reviewed = "2026-11-21",
+  },
+
+  {
+    expires = "never",
+    file = "mi_cam.ko",
+    partition = "vendor_dlkm",
+    permanent_reason = "QEMU virt does not emulate the PMU events that msm_perf sets up on the phone",
+    reason = "its CAM_SCHED kthread (kthread_get_cpu_pmu_events) reads PMU event data that msm_perf could not set up (set_event failed, error code -517) and faults on an unmapped address, which panics the kernel a moment after insmod returns",
+    reviewed = "2026-11-21",
+  },
+]

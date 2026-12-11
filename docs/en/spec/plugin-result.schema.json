@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "result.json",
+  "description": "What a plugin's entry writes into its run directory, protocol v1. lunar also requires that plugin and build_id are those of the context and that each artifact is a file or directory of the run directory. lunar ignores fields it does not know.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plugin",
+    "build_id",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Version of the plugin protocol.",
+      "const": 1
+    },
+    "plugin": {
+      "description": "plugin.name of the context.",
+      "type": "string"
+    },
+    "plugin_version": {
+      "description": "plugin.version of the context.",
+      "type": "string"
+    },
+    "build_id": {
+      "description": "build.id of the context.",
+      "type": "string"
+    },
+    "status": {
+      "description": "passed and skipped go with exit code 0, failed with exit code 3. passed has no failed check, failed has at least one.",
+      "enum": [
+        "passed",
+        "failed",
+        "skipped"
+      ]
+    },
+    "summary": {
+      "description": "One line on the outcome.",
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "skip"
+            ]
+          },
+          "expected": {
+            "description": "What the check wanted.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actual": {
+            "description": "What it found.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "description": "Anything else.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "better": {
+            "enum": [
+              "higher",
+              "lower",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "description": "Files and directories of the run directory, relative to it: no absolute path, no `..`, and not at or below run.json, result.json, context.json or run.log. lunar also requires that each exists and is reached without links.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?!/)(?!([\\s\\S]*/)?\\.\\.(/|(?![\\s\\S])))(?!(\\./+)*(run\\.json|result\\.json|context\\.json|run\\.log)(/|(?![\\s\\S])))(?=([\\s\\S]*/)?(?!\\.(/|(?![\\s\\S])))[^/])[\\s\\S]+(?![\\s\\S])"
+      }
+    },
+    "notes": {
+      "description": "Lines lunar shows after the result.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "status": {
+                    "const": "fail"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "checks"
+        ],
+        "properties": {
+          "checks": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "fail"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

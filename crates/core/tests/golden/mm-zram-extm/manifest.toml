@@ -1,0 +1,58 @@
+name = "Compressed RAM Block Device"
+aliases = ["lunar_xiaomi_zram_extm"]
+authors = ["Nitin Gupta <ngupta@vflare.org>"]
+
+[license]
+files = {
+  "zcomp.c" = "GPL-2.0-or-later",
+  "zcomp.h" = "GPL-2.0-or-later",
+}
+# → MODULE_LICENSE("Dual BSD/GPL")
+spdx = "BSD-3-Clause OR GPL-2.0-only"
+
+[origin]
+kind = "reverse"
+basis = ["Public zram sources"]
+vendor = "xiaomi"
+
+[support]
+branches = ["android14-6.1"]
+modes = ["builtin"]
+
+[stock]
+# Add these modules to the kernel's blocklist for builtin builds.
+replaces = [
+  "zram",
+  "zsmalloc",
+]
+
+# These settings match the original feature's configuration.
+[preset]
+enable = true
+default_comp = "lz4"
+writeback = true
+memory_tracking = true
+stats = true
+entropy = false
+multi_comp = false
+memory_freeze = false
+ZSMALLOC = "y"
+ZRAM = "m"
+
+[kmi]
+slots = ["mem_cgroup.android_oem_data1[0]"]
+
+[abi]
+cgroup = [
+  "memory.anno_writeback_control",
+  "memory.anno_writeback_protected",
+]
+sysfs = [
+  "/sys/block/zram<N>/backing_dev",
+  "/sys/block/zram<N>/writeback",
+  "/sys/block/zram<N>/time_list",
+  "/sys/block/zram<N>/low_compress_ratio",
+]
+
+[test]
+exists = ["/sys/block/zram0/backing_dev"]

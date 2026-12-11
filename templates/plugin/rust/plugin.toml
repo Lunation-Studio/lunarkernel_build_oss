@@ -1,0 +1,13 @@
+name = "@NAME@"
+description = "A first plugin in Rust: check that the build has a kernel Image"
+# sandbox: no network; the build and this directory read-only, the run directory and the cache
+# writable. network adds the host's network, host runs unisolated (adb, calling lunar back).
+permission = "sandbox"
+schema = 1
+# Seconds before lunar kills the entry and every process it started (default 3600).
+timeout = 600
+version = "0.1.0"
+
+[entry]
+# Build it first: cargo build --release, in this directory.
+exec = ["target/release/@NAME@"]

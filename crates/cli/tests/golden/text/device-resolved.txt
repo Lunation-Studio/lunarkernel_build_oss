@@ -1,0 +1,15 @@
+device fixture (branch android16-6.12)
+  source:      android16-6.12
+  status:      planned
+  stock:       1.0
+  module sets: fixture-1.0
+
+features
+  FEATURE  LAYER   FILE
+  a        device  boards/device/fixture/device.toml
+  b        device  boards/device/fixture/device.toml
+
+relations
+  FEATURE  RELATION   TARGET  LAYER  FILE
+  a        requires   b       oem    boards/oem/fixture/oem.toml
+  a        conflicts  c       os     boards/oem/fixture/os/os1.toml

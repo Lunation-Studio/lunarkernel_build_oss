@@ -1,0 +1,35 @@
+[component]
+clang = {
+  repo = "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
+  subdir = "clang-{version}",
+}
+
+clang-tools = {
+  repo = "https://android.googlesource.com/platform/prebuilts/clang-tools",
+  subdir = "linux-x86",
+}
+
+rust = {
+  repo = "https://android.googlesource.com/platform/prebuilts/rust",
+  subdir = "linux-x86/{version}",
+}
+
+rust-toolchain = {
+  repo = "https://android.googlesource.com/platform/prebuilts/rust-toolchain/linux-x86",
+  subdir = "{version}",
+}
+
+build-tools = {
+  repo = "https://android.googlesource.com/platform/prebuilts/build-tools",
+  subdir = "linux-x86",
+}
+
+kernel-build-tools = {
+  repo = "https://android.googlesource.com/kernel/prebuilts/build-tools",
+  subdir = "linux-x86",
+}
+
+host-sysroot = {
+  repo = "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8",
+  subdir = ".",
+}

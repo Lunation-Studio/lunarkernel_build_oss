@@ -1,0 +1,21 @@
+name = "gki-android17-6.18"
+features = [
+  "core/hooks",
+  "core/info",
+  "sched/proxy_exec_off",
+]
+flavor = "gki"
+patches = []
+source = "android17-6.18"
+tag = "android17-6.18-2026-06_r66"
+targets = ["Image"]
+# 06_r66, not later: r67 adds an impl block to rust/kernel/error.rs that renames two
+# exported Rust symbols; madrid's Google-built rust_binder.ko imports the old names
+uname = "lunar"
+
+[modules]
+# core/blocklist has no android17-6.18 patch yet
+block_lists = []
+
+# No [package.ak3]: 6.18 AnyKernel3 zips are allowed only with a device
+# allowlist (aurora), and the packager has no device check yet.

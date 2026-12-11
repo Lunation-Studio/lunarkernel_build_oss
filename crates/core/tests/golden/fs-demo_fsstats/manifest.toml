@@ -1,0 +1,22 @@
+name = "Demo fs demo_fsstats"
+authors = ["LunarKernel Developers"]
+
+[license]
+spdx = "GPL-2.0-only"
+
+[origin]
+kind = "reverse"
+basis = ["Fictional reference implementation"]
+vendor = "acme"
+
+[support]
+branches = ["android16-6.12"]
+modes = ["builtin"]
+
+[integrate]
+
+[preset]
+erofs_stats = true
+f2fs_stats = true
+f2fs_prio = true
+f2fs_report = true

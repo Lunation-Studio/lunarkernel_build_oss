@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "kernel": {
+    "exports": [
+      [
+        "kernel_api",
+        "0x0000000a"
+      ]
+    ],
+    "builtin": [],
+    "built": [
+      {
+        "file": "z-first.ko",
+        "name": "z_first",
+        "exports": [
+          [
+            "shared",
+            "0x0000000a"
+          ]
+        ]
+      },
+      {
+        "file": "foo-bar.ko",
+        "name": "foo_bar",
+        "exports": [
+          [
+            "shared",
+            null
+          ]
+        ]
+      }
+    ],
+    "not_loaded": []
+  },
+  "groups": [
+    {
+      "id": "groups/demo/wifi",
+      "name": "wifi",
+      "members": [
+        {
+          "file": "wifi_client.ko",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "wifi_client",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [
+                  "boot_api",
+                  "kernel_api"
+                ],
+                "exports": [],
+                "imports": [
+                  [
+                    "kernel_api",
+                    "0x0000000a"
+                  ],
+                  [
+                    "boot_api",
+                    "0x0000000a"
+                  ],
+                  [
+                    "shared",
+                    "0x0000000a"
+                  ]
+                ],
+                "modinfo": [
+                  [
+                    "name",
+                    "wifi_client"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "wifi_client"
+            }
+          }
+        }
+      ],
+      "crcs": {
+        "anchor": [
+          [
+            "boot_api",
+            "0x0000000a"
+          ]
+        ]
+      },
+      "complete": [
+        "anchor"
+      ],
+      "msm": [
+        [
+          "boot_api",
+          "0x0000000a"
+        ]
+      ]
+    },
+    {
+      "id": "groups/demo/bt",
+      "name": "bt",
+      "members": [
+        {
+          "file": "radio.ko",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "radio",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [],
+                "exports": [
+                  [
+                    "shared",
+                    "0x0000000a"
+                  ]
+                ],
+                "imports": [],
+                "modinfo": [
+                  [
+                    "name",
+                    "radio"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "radio"
+            }
+          }
+        }
+      ],
+      "crcs": {},
+      "complete": [],
+      "msm": [
+        [
+          "boot_api",
+          "0x0000000a"
+        ]
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "name": "set-b",
+      "files": {
+        "vendor_boot/anchor.ko": {
+          "sha256": "edf7bc8591a6b7c4ad55555fcce82b72b399d6dfb9e0c98954077b7440d1fde7",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "anchor",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [],
+                "exports": [
+                  [
+                    "boot_api",
+                    "0x0000000a"
+                  ]
+                ],
+                "imports": [],
+                "modinfo": [
+                  [
+                    "name",
+                    "anchor"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "anchor"
+            }
+          }
+        },
+        "vendor_boot/radio.ko": {
+          "sha256": "1aae47d54f76a163ba79ca47e22126dd08df014f0b000a29a26087a4c9b4e424",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "radio",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [],
+                "exports": [],
+                "imports": [
+                  [
+                    "kernel_api",
+                    "0x0000000b"
+                  ]
+                ],
+                "modinfo": [
+                  [
+                    "name",
+                    "radio"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "radio"
+            }
+          }
+        },
+        "vendor_dlkm/radio.ko": {
+          "sha256": "428eca615dcfac1ecb31b179421d8e792df4a1025b39a319305c2f4ffba52776",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "radio",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [],
+                "exports": [],
+                "imports": [],
+                "modinfo": [
+                  [
+                    "name",
+                    "radio"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "error": "no .gnu.linkonce.this_module section"
+            }
+          }
+        },
+        "vendor_dlkm/wifi-client.ko": {
+          "sha256": "6b945c0c9f92d4f3619db6911765acf5a1cd95f209cde95a8f66b09eb9144f67",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "wifi_client",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [
+                  "boot_api",
+                  "kernel_api"
+                ],
+                "exports": [],
+                "imports": [
+                  [
+                    "kernel_api",
+                    "0x0000000a"
+                  ],
+                  [
+                    "boot_api",
+                    "0x0000000b"
+                  ],
+                  [
+                    "old_api",
+                    "0x0000000a"
+                  ]
+                ],
+                "modinfo": [
+                  [
+                    "name",
+                    "wifi_client"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "wifi_client"
+            }
+          }
+        }
+      },
+      "read": [
+        {
+          "name": "anchor",
+          "file": "vendor_boot/anchor.ko"
+        },
+        {
+          "name": "radio",
+          "file": "vendor_boot/radio.ko"
+        },
+        {
+          "name": "radio",
+          "file": "vendor_dlkm/radio.ko"
+        },
+        {
+          "name": "wifi_client",
+          "file": "vendor_dlkm/wifi-client.ko"
+        }
+      ],
+      "stock": [
+        {
+          "key": "radio",
+          "file": "vendor_boot/radio.ko"
+        },
+        {
+          "key": "radio",
+          "file": "vendor_dlkm/radio.ko"
+        },
+        {
+          "key": "wifi_client",
+          "file": "vendor_dlkm/wifi-client.ko"
+        }
+      ],
+      "scope": {
+        "radio": [
+          "anchor"
+        ],
+        "wifi_client": [
+          "anchor"
+        ]
+      }
+    },
+    {
+      "name": "set-a",
+      "files": {
+        "system_dlkm/radio.ko": {
+          "sha256": "70e41bd4f3430098624762e94c7e04a2af0adc8d9118c24c84649b14bf3c45d6",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "error": "__versions has 1 bytes, which is not a multiple of 64"
+            },
+            "this_module": {
+              "ok": "radio"
+            }
+          }
+        },
+        "vendor_boot/anchor.ko": {
+          "sha256": "edf7bc8591a6b7c4ad55555fcce82b72b399d6dfb9e0c98954077b7440d1fde7",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "anchor",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [],
+                "exports": [
+                  [
+                    "boot_api",
+                    "0x0000000a"
+                  ]
+                ],
+                "imports": [],
+                "modinfo": [
+                  [
+                    "name",
+                    "anchor"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "anchor"
+            }
+          }
+        },
+        "vendor_dlkm/radio.ko": {
+          "sha256": "1f594c56e15a4edde1103d6f7e3b09a8361d2673e1530f4b9f93e9243326a141",
+          "trailer": "ok",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "radio",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [],
+                "exports": [],
+                "imports": [],
+                "modinfo": [
+                  [
+                    "name",
+                    "radio"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": true
+              }
+            },
+            "this_module": {
+              "ok": "radio"
+            }
+          }
+        },
+        "vendor_dlkm/wifi-client.ko": {
+          "sha256": null,
+          "trailer": {
+            "bad": "the module signature has id_type 0, not PKCS#7 (2)"
+          },
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "wifi_client",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [
+                  "boot_api",
+                  "kernel_api"
+                ],
+                "exports": [],
+                "imports": [
+                  [
+                    "kernel_api",
+                    "0x0000000a"
+                  ],
+                  [
+                    "boot_api",
+                    "0x0000000b"
+                  ],
+                  [
+                    "old_api",
+                    "0x0000000a"
+                  ]
+                ],
+                "modinfo": [
+                  [
+                    "name",
+                    "wifi_client"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": true
+              }
+            },
+            "this_module": {
+              "ok": "wifi_client"
+            }
+          }
+        }
+      },
+      "read": [
+        {
+          "name": "anchor",
+          "file": "vendor_boot/anchor.ko"
+        },
+        {
+          "name": "radio",
+          "file": "vendor_dlkm/radio.ko"
+        },
+        {
+          "name": "wifi_client",
+          "file": "vendor_dlkm/wifi-client.ko"
+        }
+      ],
+      "stock": [
+        {
+          "key": "radio",
+          "file": "vendor_dlkm/radio.ko"
+        },
+        {
+          "key": "radio",
+          "file": "system_dlkm/radio.ko"
+        },
+        {
+          "key": "wifi_client",
+          "file": "vendor_dlkm/wifi-client.ko"
+        }
+      ],
+      "scope": {
+        "radio": [
+          "anchor"
+        ],
+        "wifi_client": [
+          "anchor"
+        ]
+      }
+    },
+    {
+      "name": "set-c",
+      "files": {
+        "vendor_boot/anchor.ko": {
+          "sha256": "edf7bc8591a6b7c4ad55555fcce82b72b399d6dfb9e0c98954077b7440d1fde7",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "anchor",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [],
+                "exports": [
+                  [
+                    "boot_api",
+                    "0x0000000a"
+                  ]
+                ],
+                "imports": [],
+                "modinfo": [
+                  [
+                    "name",
+                    "anchor"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "anchor"
+            }
+          }
+        },
+        "vendor_dlkm/radio.ko": {
+          "sha256": "1f594c56e15a4edde1103d6f7e3b09a8361d2673e1530f4b9f93e9243326a141",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "radio",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [],
+                "exports": [],
+                "imports": [],
+                "modinfo": [
+                  [
+                    "name",
+                    "radio"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "radio"
+            }
+          }
+        },
+        "vendor_dlkm/wifi-client.ko": {
+          "sha256": "6b945c0c9f92d4f3619db6911765acf5a1cd95f209cde95a8f66b09eb9144f67",
+          "trailer": "none",
+          "module": {
+            "parse": {
+              "ok": {
+                "name": "wifi_client",
+                "vermagic": "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64",
+                "undefined": [
+                  "boot_api",
+                  "kernel_api"
+                ],
+                "exports": [],
+                "imports": [
+                  [
+                    "kernel_api",
+                    "0x0000000a"
+                  ],
+                  [
+                    "boot_api",
+                    "0x0000000b"
+                  ],
+                  [
+                    "old_api",
+                    "0x0000000a"
+                  ]
+                ],
+                "modinfo": [
+                  [
+                    "name",
+                    "wifi_client"
+                  ],
+                  [
+                    "vermagic",
+                    "6.1.68-android14-11 SMP preempt mod_unload modversions aarch64"
+                  ]
+                ],
+                "signed": false
+              }
+            },
+            "this_module": {
+              "ok": "wifi_client"
+            }
+          }
+        }
+      },
+      "read": [
+        {
+          "name": "anchor",
+          "file": "vendor_boot/anchor.ko"
+        },
+        {
+          "name": "radio",
+          "file": "vendor_dlkm/radio.ko"
+        },
+        {
+          "name": "wifi_client",
+          "file": "vendor_dlkm/wifi-client.ko"
+        }
+      ],
+      "stock": [
+        {
+          "key": "radio",
+          "file": "vendor_dlkm/radio.ko"
+        },
+        {
+          "key": "wifi_client",
+          "file": "vendor_dlkm/wifi-client.ko"
+        }
+      ],
+      "scope": {
+        "radio": [
+          "anchor"
+        ],
+        "wifi_client": [
+          "anchor"
+        ]
+      }
+    }
+  ]
+}

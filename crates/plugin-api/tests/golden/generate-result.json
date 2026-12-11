@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "units": [
+    {
+      "id": "core/x",
+      "files": [
+        {
+          "path": "x_glue.gen.c",
+          "text": "/* x */\n"
+        },
+        {
+          "path": "lunar_bindgen.gen.h",
+          "text": "/* h */\n"
+        }
+      ],
+      "append": [
+        {
+          "path": "x_main.rs",
+          "text": "\nmod __lunar_trace_types {}\n"
+        }
+      ],
+      "members": [
+        {
+          "object": "x",
+          "file": "x_glue.gen.c",
+          "index": 1
+        }
+      ],
+      "flags": {
+        "local_include_dirs": [
+          "."
+        ]
+      }
+    },
+    {
+      "id": "rust/lunar",
+      "files": [],
+      "append": [],
+      "members": [],
+      "flags": {
+        "local_include_dirs": []
+      },
+      "runtime": {
+        "ext_layout_h": "/* h */\n",
+        "ext_layout_rs": "// rs\n"
+      }
+    },
+    {
+      "id": "core/z",
+      "files": [],
+      "append": [],
+      "members": [],
+      "flags": {
+        "local_include_dirs": []
+      },
+      "failure": {
+        "kind": "internal",
+        "chain": [
+          "render core/z",
+          "invalid trace system"
+        ]
+      }
+    }
+  ]
+}

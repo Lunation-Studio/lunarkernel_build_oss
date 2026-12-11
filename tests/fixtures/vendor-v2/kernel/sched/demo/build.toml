@@ -1,0 +1,10 @@
+object = [
+  {
+    name = "sched_demo",
+    sources = [
+      "core.c",
+      "util.c",
+    ],
+    when = "enable",
+  },
+]

@@ -1,0 +1,21 @@
+name = "LunarKernel vendor hooks"
+aliases = ["lunar_hooks"]
+authors = ["LunarKernel Developers"]
+
+[license]
+spdx = "GPL-2.0-only"
+
+[origin]
+kind = "original"
+
+[support]
+branches = ["*"]
+modes = ["builtin"]
+
+[integrate]
+headers = {
+  "include/trace/hooks/lunar.h" = "include/lunar.h",
+}
+
+[preset]
+enable = true

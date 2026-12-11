@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "build.modpost_failed",
+    "message": "configure-defconfig failed (exit 2); see <work>/logs/configure-defconfig.log\nfirst error, line 2:\n    MODPOST Module.symvers\n  ERROR: modpost: \"foo\" [drivers/x/bar.ko] undefined!",
+    "at": "<work>/logs/configure-defconfig.log:2",
+    "why": "configure-defconfig exited unsuccessfully (exit 2)",
+    "hint": "check that vmlinux or another module exports the symbol exactly once and add any missing namespace import",
+    "next": [
+      "lunar explain bar --kind module",
+      "lunar build demo"
+    ],
+    "exit_code": 1
+  }
+}

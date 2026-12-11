@@ -1,0 +1,9 @@
+name = "embed-fixture"
+description = "test plugin of the embed stage: copies answers/round<N>/ into its run directory, then runs answers/after.sh"
+hooks = ["embed"]
+permission = "sandbox"
+schema = 1
+version = "1.0.0"
+
+[entry]
+exec = ["run.sh"]

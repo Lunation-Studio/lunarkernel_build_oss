@@ -1,0 +1,291 @@
+{
+  "schema_version": 2,
+  "units": [
+    {
+      "id": "demo/sample",
+      "gates": [
+        {
+          "gate": "hooks",
+          "findings": [
+            {
+              "code": "kmi.kcfi_mismatch",
+              "object": "sample_main.o",
+              "message": "lunar_hook.x: kCFI mismatch: Rust 0x00000001, C y 0x00000002"
+            }
+          ]
+        },
+        {
+          "gate": "signature",
+          "findings": []
+        },
+        {
+          "gate": "slot-records",
+          "findings": [],
+          "failure": {
+            "kind": "malformed",
+            "chain": [
+              "demo/sample: cannot read the slot records of nested/inner.o",
+              ".rodata.lunar_slots ends in an unterminated record"
+            ]
+          }
+        }
+      ],
+      "facts": {
+        "kcfi": {
+          "status": "complete",
+          "value": {
+            "probes": [
+              "lunar_hook.x"
+            ]
+          }
+        },
+        "slot_records": {
+          "status": "complete",
+          "value": {
+            "objects": [
+              {
+                "object": "sample_main.o",
+                "records": [
+                  "task_struct.android_oem_data1[9]"
+                ]
+              }
+            ]
+          }
+        },
+        "by_value_uses": {
+          "status": "complete",
+          "value": {
+            "objects": [
+              "sample_main.o"
+            ],
+            "uses": [
+              {
+                "call": "direct",
+                "at": "hook sample parameter 2",
+                "c": {
+                  "kind": "struct",
+                  "name": "pair",
+                  "bytes": 8
+                },
+                "rust": {
+                  "kind": "struct",
+                  "name": "sample::Pair",
+                  "bytes": 8
+                },
+                "c_text": "Named { kind: Struct, name: \"pair\", bytes: Some(8) }",
+                "rust_text": "Named { kind: Struct, name: \"sample::Pair\", bytes: Some(8) }"
+              },
+              {
+                "call": "indirect",
+                "at": "hook sample parameter 2",
+                "c": {
+                  "kind": "struct",
+                  "name": "pair",
+                  "bytes": 8
+                },
+                "rust": {
+                  "kind": "struct",
+                  "name": "sample::Pair",
+                  "bytes": 8
+                },
+                "c_text": "Named { kind: Struct, name: \"pair\", bytes: Some(8) }",
+                "rust_text": "Named { kind: Struct, name: \"sample::Pair\", bytes: Some(8) }"
+              }
+            ]
+          }
+        },
+        "export_records": {
+          "status": "complete",
+          "value": {
+            "objects": [
+              "sample_main.o"
+            ],
+            "records": [
+              {
+                "object": "sample_main.o",
+                "name": "sample_get",
+                "gpl": true,
+                "namespace": "LUNAR",
+                "pin": "0x0000abcd",
+                "signature": {
+                  "params": [
+                    {
+                      "c": "struct task_struct *",
+                      "rust": "& Task"
+                    }
+                  ],
+                  "ret": {
+                    "c": null,
+                    "rust": "i32"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "export_markers": {
+          "status": "complete",
+          "value": {
+            "objects": [
+              {
+                "object": "sample",
+                "kind": "native",
+                "file": "sample_exports.gen.o",
+                "names": [
+                  "sample_get"
+                ]
+              },
+              {
+                "object": "sample",
+                "kind": "native",
+                "file": "lunar_traces.gen.o",
+                "names": []
+              },
+              {
+                "object": "glued",
+                "kind": "glue",
+                "file": "glued_glue.gen.o",
+                "names": []
+              }
+            ]
+          }
+        },
+        "glue_kcfi": {
+          "status": "complete",
+          "value": {
+            "owners": [
+              {
+                "owner": "glued",
+                "names": [
+                  "glued_get",
+                  "glued_walk"
+                ],
+                "indirect": [
+                  {
+                    "name": "glued_walk",
+                    "targets": [
+                      "glued_get"
+                    ]
+                  }
+                ],
+                "functions": [
+                  {
+                    "name": "glued_get",
+                    "section": ".text",
+                    "offset": 4,
+                    "prefix_hash": 305419896,
+                    "calls": []
+                  },
+                  {
+                    "name": "glued_walk",
+                    "section": ".text",
+                    "offset": 36,
+                    "prefix_hash": null,
+                    "calls": [
+                      {
+                        "offset": 12,
+                        "hash": 305419896
+                      }
+                    ]
+                  }
+                ],
+                "branches": [
+                  {
+                    "section": ".text",
+                    "offset": 48
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "notes": [
+        {
+          "gate": "hooks",
+          "object": "sample_main.o",
+          "text": "lunar_hook.x: kCFI 0x00000002 = y PASS"
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "gates": [
+        {
+          "gate": "legacy-list",
+          "findings": []
+        }
+      ],
+      "facts": {
+        "legacy": {
+          "status": "complete",
+          "value": {
+            "list": "present",
+            "entries": [
+              {
+                "symbol": "stock_fn",
+                "module": "stock"
+              },
+              {
+                "symbol": "stock_fn",
+                "module": "stock"
+              }
+            ]
+          }
+        }
+      },
+      "notes": []
+    },
+    {
+      "id": "rust/lunar",
+      "gates": [],
+      "facts": {
+        "kcfi": {
+          "status": "unreadable",
+          "chain": [
+            "cannot read units/1/x.o"
+          ]
+        },
+        "slot_records": {
+          "status": "complete",
+          "value": {
+            "objects": []
+          }
+        },
+        "by_value_uses": {
+          "status": "complete",
+          "value": {
+            "objects": [],
+            "uses": []
+          }
+        },
+        "export_records": {
+          "status": "complete",
+          "value": {
+            "objects": [],
+            "records": []
+          }
+        },
+        "export_markers": {
+          "status": "complete",
+          "value": {
+            "objects": []
+          }
+        },
+        "glue_kcfi": {
+          "status": "unreadable",
+          "chain": [
+            "cannot read units/1/x_glue.gen.o"
+          ]
+        },
+        "legacy": {
+          "status": "complete",
+          "value": {
+            "list": "absent"
+          }
+        }
+      },
+      "notes": []
+    }
+  ]
+}

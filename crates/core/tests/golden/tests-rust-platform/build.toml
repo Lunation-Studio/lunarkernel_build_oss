@@ -1,0 +1,10 @@
+object = [
+  {
+    name = "lunar_platform",
+    sources = [
+      "lunar_platform_main.rs",
+      "lunar_platform_soft.c",
+    ],
+    when = "enable",
+  },
+]

@@ -1,0 +1,7 @@
+[enable]
+
+[oem_hooks]
+type = "bool"
+description = """
+Calls into the OEM contribution; selected by it.
+"""

@@ -1,0 +1,6 @@
+# Stock firmware layer: what differs on this firmware of popsicle. The file
+# name is the firmware version; the module set is
+# popsicle-OS4.0.0.44.XPBCNXM.
+
+# boards/oem/xiaomi/os/hyperos4.toml
+os = "hyperos4"

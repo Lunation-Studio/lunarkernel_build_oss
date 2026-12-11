@@ -1,0 +1,12 @@
+object = [
+  {
+    name = "f2fs_prio",
+    sources = [
+      "demo_prio.c",
+    ],
+    when = "enable",
+  },
+]
+
+[flags]
+include_dirs = ["fs/f2fs"]

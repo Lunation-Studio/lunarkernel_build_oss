@@ -1,0 +1,5 @@
+title = "Core infrastructure"
+description = """
+The features other features build on: hooks, version information and the
+kernel-side module blocklist.
+"""

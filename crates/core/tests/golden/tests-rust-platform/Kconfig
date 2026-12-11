@@ -1,0 +1,6 @@
+config LUNAR_TESTS_RUST_PLATFORM
+	tristate "Lunar Rust platform driver sample"
+	help
+	  Rust platform driver on the lunar crate: reads QEMU fw_cfg through lunar::io, requests GIC SPI 100 on a software device through lunar::irq, and shows the drvdata/devres release order
+
+	  If unsure, say N.

@@ -1,0 +1,6 @@
+config LUNAR_TESTS_RUST_SYNC
+	tristate "Lunar Rust synchronization sample"
+	help
+	  Smallest Rust module on the lunar crate: uses lunar::sync (RCU guard, Completion) at load time
+
+	  If unsure, say N.

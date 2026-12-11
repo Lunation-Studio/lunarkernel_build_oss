@@ -1,0 +1,34 @@
+# Test profile for the 6.12 feature set.
+name = "gki-android16-6.12-xiaomi"
+features = [
+  "core/hooks",
+  "core/info",
+  "oems/xiaomi/mm/zram/tiered",
+  "oems/xiaomi/fs/erofs_stats",
+  "oems/xiaomi/fs/f2fs_stats",
+  "oems/xiaomi/fs/f2fs_prio",
+  "oems/xiaomi/fs/f2fs_report",
+  "oems/xiaomi/mm/thp_compact",
+  "oems/xiaomi/block/sfi_tag_limit",
+  "oems/xiaomi/block/fast_discard",
+  "rust/lunar",
+  {
+    name = "mm/mglru_memcg_bypass",
+    mode = "builtin",
+  },
+]
+flavor = "gki"
+patches = []
+source = "android16-6.12"
+tag = "android16-6.12-2026-03_r73"
+targets = ["Image"]
+uname = "lunar"
+
+[modules]
+block_lists = ["qcom-debug"]
+
+[package]
+ak3 = {
+  image = "Image",
+  kernel_string = "LunarKernel",
+}

@@ -1,0 +1,286 @@
+[enable]
+title = "Demo enable"
+depends = {
+  all = [
+    "BLOCK",
+    "SYSFS",
+    "MMU",
+    "SWAP",
+  ],
+  any = [
+    "CRYPTO_LZO",
+    "CRYPTO_LZ4",
+    "CRYPTO_LZ4HC",
+    "CRYPTO_842",
+    "CRYPTO_ZSTD",
+  ],
+  not = [
+    "ZRAM=y",
+    "ZSMALLOC=y",
+    "ZPOOL",
+  ],
+}
+
+[def_comp]
+type = "string"
+default = [
+  {
+    value = "codec_a",
+    if = {
+      all = [
+        "codec_a",
+      ],
+    },
+  },
+  {
+    value = "lzo-rle",
+  },
+]
+
+[backend_lzo]
+type = "bool"
+default = [
+  {
+    value = true,
+    if = {
+      all = [
+        "enable",
+        "CRYPTO_LZO",
+      ],
+    },
+  },
+]
+select = {
+  force = [
+    "LZO_COMPRESS",
+    "LZO_DECOMPRESS",
+  ],
+}
+
+[backend_lz4]
+type = "bool"
+default = [
+  {
+    value = true,
+    if = {
+      all = [
+        "enable",
+        "CRYPTO_LZ4",
+      ],
+    },
+  },
+]
+select = {
+  force = [
+    "LZ4_COMPRESS",
+    "LZ4_DECOMPRESS",
+  ],
+}
+
+[lz4_neon]
+title = "Demo lz4 neon"
+type = "bool"
+depends = {
+  all = [
+    "ARM64",
+    "KERNEL_MODE_NEON",
+  ],
+  any = [
+    "backend_lz4",
+    "codec_a",
+  ],
+}
+select = {
+  force = ["LZ4_DECOMPRESS"],
+}
+description = """
+Demo zram lz4 neon option.
+"""
+
+[backend_zstd]
+type = "bool"
+default = [
+  {
+    value = true,
+    if = {
+      all = [
+        "enable",
+        "CRYPTO_ZSTD",
+      ],
+    },
+  },
+]
+select = {
+  force = [
+    "ZSTD_COMPRESS",
+    "ZSTD_DECOMPRESS",
+  ],
+}
+
+[codec_a]
+title = "Demo codec a"
+type = "bool"
+description = """
+Demo zram codec a option.
+"""
+
+[codec_b]
+title = "Demo codec b"
+type = "bool"
+select = {
+  force = ["XXHASH"],
+}
+description = """
+Demo zram codec b option.
+"""
+
+[writeback]
+title = "Demo writeback"
+type = "bool"
+description = """
+Demo zram writeback option.
+"""
+
+[track_entry_actime]
+title = "Demo track entry actime"
+type = "bool"
+description = """
+Demo zram track entry actime option.
+"""
+
+[memory_tracking]
+title = "Demo memory tracking"
+type = "bool"
+depends = {
+  all = ["DEBUG_FS"],
+}
+select = {
+  force = ["track_entry_actime"],
+}
+description = """
+Demo zram memory tracking option.
+"""
+
+[multi_comp]
+title = "Demo multi comp"
+type = "bool"
+description = """
+Demo zram multi comp option.
+"""
+
+[dedup]
+title = "Demo dedup"
+type = "bool"
+depends = {
+  not = ["qpace"],
+}
+select = {
+  force = ["CRC32"],
+}
+description = """
+Demo zram dedup option.
+"""
+
+[qpace]
+type = "bool"
+default = false
+description = """
+Demo zram qpace option.
+"""
+
+[memcg]
+title = "Demo memcg"
+type = "bool"
+default = true
+depends = {
+  all = [
+    "MEMCG",
+    "ANDROID_VENDOR_HOOKS",
+  ],
+}
+description = """
+Demo zram memcg option.
+"""
+
+[memcg_writeback]
+title = "Demo memcg writeback"
+type = "bool"
+default = true
+depends = {
+  all = [
+    "memcg",
+    "BLK_INLINE_ENCRYPTION",
+    "KEYS",
+  ],
+}
+select = {
+  force = [
+    "CRYPTO_SKCIPHER",
+    "CRYPTO_XTS",
+    "CRYPTO_AES",
+  ],
+}
+description = """
+Demo zram memcg writeback option.
+"""
+
+[memcg_debug]
+title = "Demo memcg debug"
+type = "bool"
+depends = {
+  all = ["memcg"],
+}
+description = """
+Demo zram memcg debug option.
+"""
+
+[reclaim_worker]
+title = "Demo reclaim worker"
+type = "bool"
+default = true
+depends = {
+  all = [
+    "memcg",
+    "MEMORY_HOTPLUG",
+  ],
+}
+description = """
+Demo zram reclaim worker option.
+"""
+
+[cache_limit]
+title = "Demo cache limit"
+type = "bool"
+default = true
+depends = {
+  all = ["memcg"],
+}
+description = """
+Demo zram cache limit option.
+"""
+
+[zsmalloc_stat]
+title = "Demo zsmalloc stat"
+type = "bool"
+depends = {
+  all = ["DEBUG_FS"],
+}
+description = """
+Demo zram zsmalloc stat option.
+"""
+
+[zsmalloc_chain_size]
+title = "Demo zsmalloc chain size"
+type = "int"
+default = 8
+range = [4, 16]
+description = """
+Demo zram zsmalloc chain size option.
+"""
+
+[zsmalloc_no_zone_normal]
+title = "Demo zsmalloc no zone normal"
+type = "bool"
+description = """
+Demo zram zsmalloc no zone normal option.
+"""

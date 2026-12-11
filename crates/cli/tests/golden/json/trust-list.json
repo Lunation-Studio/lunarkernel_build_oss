@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "file": "trust.toml",
+  "exists": true,
+  "sources": [
+    {
+      "kind": "vendor",
+      "id": "lunar",
+      "url": "git@github.com:Lunation-Studio/lunarkernel_vendor_oss.git",
+      "normalized": "github.com/Lunation-Studio/lunarkernel_vendor_oss",
+      "from": "project",
+      "at": "lunar.toml: vendor lunar",
+      "trusted": true,
+      "plugins": "sandbox",
+      "permission": null
+    },
+    {
+      "kind": "vendor",
+      "id": "oplus",
+      "url": "https://git.example.com/src-oplus",
+      "normalized": "git.example.com/src-oplus",
+      "from": "project",
+      "at": "lunar.toml: vendor oplus",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "vendor",
+      "id": "qcom",
+      "url": "https://git.example.com/src-qcom",
+      "normalized": "git.example.com/src-qcom",
+      "from": "project",
+      "at": "lunar.toml: vendor qcom",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "vendor",
+      "id": "xiaomi",
+      "url": "https://git.example.com/src-xiaomi",
+      "normalized": "git.example.com/src-xiaomi",
+      "from": "project",
+      "at": "lunar.toml: vendor xiaomi",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "vendor",
+      "id": "lunar",
+      "url": "git@github.com:Lunation-Studio/lunarkernel_vendor_oss.git",
+      "normalized": "github.com/Lunation-Studio/lunarkernel_vendor_oss",
+      "from": "project",
+      "at": "lunar.lock: vendor lunar",
+      "trusted": true,
+      "plugins": "sandbox",
+      "permission": null
+    },
+    {
+      "kind": "vendor",
+      "id": "oplus",
+      "url": "https://git.example.com/src-oplus",
+      "normalized": "git.example.com/src-oplus",
+      "from": "project",
+      "at": "lunar.lock: vendor oplus",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "vendor",
+      "id": "qcom",
+      "url": "https://git.example.com/src-qcom",
+      "normalized": "git.example.com/src-qcom",
+      "from": "project",
+      "at": "lunar.lock: vendor qcom",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "vendor",
+      "id": "qcom",
+      "url": "https://git.example.com/src-qcom",
+      "normalized": "git.example.com/src-qcom",
+      "from": "project",
+      "at": "lunar.lock: vendor qcom",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "vendor",
+      "id": "xiaomi",
+      "url": "https://git.example.com/src-xiaomi",
+      "normalized": "git.example.com/src-xiaomi",
+      "from": "project",
+      "at": "lunar.lock: vendor xiaomi",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "external",
+      "id": "qcom-msm-6.1",
+      "url": "https://git.codelinaro.org/clo/la/kernel/qcom.git",
+      "normalized": "git.codelinaro.org/clo/la/kernel/qcom",
+      "from": "project",
+      "at": "lunar.toml: external qcom-msm-6.1",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "external",
+      "id": "qcom-dataipa",
+      "url": "https://git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa.git",
+      "normalized": "git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa",
+      "from": "project",
+      "at": "lunar.toml: external qcom-dataipa",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "external",
+      "id": "qcom-datarmnet-ext",
+      "url": "https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext.git",
+      "normalized": "git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext",
+      "from": "project",
+      "at": "lunar.toml: external qcom-datarmnet-ext",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "external",
+      "id": "qcom-dataipa",
+      "url": "https://git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa.git",
+      "normalized": "git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa",
+      "from": "project",
+      "at": "lunar.lock: external qcom-dataipa",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "external",
+      "id": "qcom-datarmnet-ext",
+      "url": "https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext.git",
+      "normalized": "git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext",
+      "from": "project",
+      "at": "lunar.lock: external qcom-datarmnet-ext",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "external",
+      "id": "qcom-msm-6.1",
+      "url": "https://git.codelinaro.org/clo/la/kernel/qcom.git",
+      "normalized": "git.codelinaro.org/clo/la/kernel/qcom",
+      "from": "project",
+      "at": "lunar.lock: external qcom-msm-6.1",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    },
+    {
+      "kind": "source",
+      "id": "oneplus-sm8650-android14-6.1",
+      "url": "https://github.com/OnePlusOSS/kernel_manifest",
+      "normalized": "github.com/OnePlusOSS/kernel_manifest",
+      "from": "project",
+      "at": "sources/oneplus-sm8650-android14-6.1.toml: repo.url",
+      "trusted": true,
+      "plugins": "none",
+      "permission": null
+    }
+  ],
+  "trusted": [
+    {
+      "url": "git.codelinaro.org/clo/la/kernel/qcom",
+      "plugins": "none",
+      "features": false,
+      "used": true
+    },
+    {
+      "url": "git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa",
+      "plugins": "none",
+      "features": false,
+      "used": true
+    },
+    {
+      "url": "git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext",
+      "plugins": "none",
+      "features": false,
+      "used": true
+    },
+    {
+      "url": "git.example.com/src-oplus",
+      "plugins": "none",
+      "features": false,
+      "used": true
+    },
+    {
+      "url": "git.example.com/src-qcom",
+      "plugins": "none",
+      "features": false,
+      "used": true
+    },
+    {
+      "url": "git.example.com/src-xiaomi",
+      "plugins": "none",
+      "features": false,
+      "used": true
+    },
+    {
+      "url": "github.com/Lunation-Studio/lunarkernel_vendor_oss",
+      "plugins": "sandbox",
+      "features": true,
+      "used": true
+    },
+    {
+      "url": "github.com/OnePlusOSS/kernel_manifest",
+      "plugins": "none",
+      "features": false,
+      "used": true
+    }
+  ]
+}

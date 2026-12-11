@@ -1,0 +1,139 @@
+# Fixture of the vendor's lunar-rust plugin at the scan, generate and inspect stages: the same
+# protocol, gates and markers, in Python, so that the tests need no Cargo build of
+# the real plugin. echo.py documents what it answers.
+
+name = "lunar-rust"
+description = "Scan fixture: answers every unit with complete facts, empty or recorded"
+hooks = [
+  "scan",
+  "generate",
+  "inspect",
+]
+permission = "sandbox"
+schema = 1
+version = "1.0.0"
+
+[entry]
+exec = ["echo.py"]
+
+[gates]
+inspect = [
+  {
+    codes = [
+      "kmi.signature_mismatch",
+    ],
+    id = "signature",
+    units = "built",
+  },
+  {
+    codes = [
+      "kmi.kcfi_mismatch",
+    ],
+    id = "hooks",
+    units = "built",
+  },
+  {
+    codes = [],
+    id = "slot-records",
+    units = "built",
+  },
+  {
+    codes = [],
+    id = "legacy-list",
+    units = "image",
+  },
+  {
+    codes = [],
+    id = "export-records",
+    units = "built",
+  },
+]
+scan = [
+  {
+    codes = [],
+    id = "macro-style",
+    units = "feature",
+  },
+
+  {
+    codes = [
+      "E-RUST",
+    ],
+    id = "unsafe",
+    units = "feature",
+  },
+
+  {
+    codes = [
+      "W-CORE-FFI",
+    ],
+    id = "kernel-imports",
+    units = "feature",
+  },
+
+  {
+    codes = [
+      "W-RUST-ORDER",
+    ],
+    id = "rust-order",
+    units = "feature",
+  },
+
+  {
+    codes = [
+      "W-LUNAR-PREFIX",
+    ],
+    id = "lunar-prefix",
+    units = "feature",
+  },
+]
+
+# What lunar looks for in the objects and the image of a build: a unit outside the runtime's
+# scope, or a build without the plugin, that has one of these markers uses the lunar crate's
+# ABI. `dwarf` selects the objects whose DWARF text the signature gate reads.
+[inspect]
+dwarf = {
+  symbols = [
+    "__lunar_rs_",
+    "lunar_rust_export_",
+    "lunar_rust_vh_",
+  ],
+}
+markers = {
+  image = {
+    symbols = [
+      "__lunar_rs_",
+      "__start___lunar_symbol_get_allow",
+      "__stop___lunar_symbol_get_allow",
+      "lunar_rust_vh_",
+    ],
+  },
+  objects = {
+    sections = [
+      ".discard.lunar_data_layout",
+      ".discard.lunar_rwlock_layout",
+      ".lunar_symbol_get_allow",
+      ".rodata..lunar_call_routes",
+      ".rodata..lunar_export",
+      ".rodata..lunar_external_indirect",
+      ".rodata..lunar_indirect",
+      ".rodata..lunar_kcfi",
+      ".rodata..lunar_local_indirect",
+      ".rodata.lunar_slots",
+    ],
+    symbols = [
+      "__lunar_ext_claim_",
+      "__lunar_rs_",
+      "lunar_call_route.",
+      "lunar_callback.",
+      "lunar_ext_",
+      "lunar_hook.",
+      "lunar_indirect.",
+      "lunar_indirect_record.",
+      "lunar_param.",
+      "lunar_rust_export_",
+      "lunar_rust_vh_",
+      "rust_do_trace_",
+    ],
+  },
+}

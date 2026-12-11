@@ -1,0 +1,33 @@
+[package]
+name = "lunar-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "lunar"
+path = "src/main.rs"
+
+[dependencies]
+anstream.workspace = true
+anstyle.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+lunar-core.workspace = true
+lunar-mcp = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+terminal_size.workspace = true
+
+[features]
+default = ["mcp"]
+# `lunar mcp`, the MCP server (Linux hosts only).
+mcp = ["dep:lunar-mcp"]
+
+[dev-dependencies]
+lunar-plugin-api.workspace = true
+
+[lints]
+workspace = true

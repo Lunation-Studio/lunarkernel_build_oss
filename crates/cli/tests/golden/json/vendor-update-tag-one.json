@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "cli.argument_invalid",
+    "message": "--tag names the release of one vendor, but 2 vendors are named",
+    "at": null,
+    "why": null,
+    "hint": "update one vendor with --tag at a time",
+    "next": [
+      "lunar vendor update lunar --tag v1"
+    ],
+    "exit_code": 4
+  }
+}

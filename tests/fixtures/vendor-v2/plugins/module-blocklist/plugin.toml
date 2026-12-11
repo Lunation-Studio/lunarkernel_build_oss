@@ -1,0 +1,40 @@
+# Fixture of the vendor's module blocklist plugin: the same behaviour, in
+# Python, so that the tests need no Cargo build of the real plugin.
+
+name = "module-blocklist"
+data = ["blocklists"]
+description = "Kernel module blocklist: selects core/blocklist and fills its names option"
+hooks = [
+  "plan",
+  "configure",
+]
+permission = "sandbox"
+schema = 1
+table = "modules"
+version = "1.0.0"
+
+[entry]
+exec = ["blocklist.py"]
+
+[keys]
+"modules.block" = {
+  description = "Modules the kernel blocklist keeps from loading.",
+  items = "module",
+  layers = ["profile"],
+  merge = "append",
+  since = "1.0.0",
+  type = "list",
+}
+
+"modules.block_lists" = {
+  description = "Block lists (blocklists/<name>.toml of the vendors) whose modules the kernel blocklist keeps from loading.",
+  items = "name",
+  layers = [
+    "profile",
+    "soc",
+    "oem",
+  ],
+  merge = "append",
+  since = "1.0.0",
+  type = "list",
+}

@@ -1,0 +1,15 @@
+name = "Scheduler demo host"
+authors = ["LunarKernel Developers"]
+
+[origin]
+kind = "original"
+
+[support]
+branches = ["*"]
+modes = [
+  "builtin",
+  "module",
+]
+
+[preset]
+enable = true

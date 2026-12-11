@@ -1,0 +1,27 @@
+[request_batch]
+title = "Demo request batching"
+type = "bool"
+depends = {
+  all = [
+    "CPUSETS",
+    "ANDROID_VENDOR_OEM_DATA",
+  ],
+}
+description = """
+Enable demo request batching.
+The demo can be adjusted at runtime.
+"""
+
+[discard_merge]
+title = "Demo discard merging"
+type = "bool"
+depends = {
+  all = [
+    "BLK_DEV_SD",
+    "ANDROID_VENDOR_OEM_DATA",
+  ],
+}
+description = """
+Enable demo discard merging.
+The demo uses the block device driver.
+"""

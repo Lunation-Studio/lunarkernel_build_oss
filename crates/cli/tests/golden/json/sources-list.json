@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "android12-5.10",
+      "flavor": "gki",
+      "kind": "git",
+      "kernel": "5.10",
+      "kmi_branch": "android12-5.10",
+      "kmi_generation": 9,
+      "file": "sources/android12-5.10.toml"
+    },
+    {
+      "id": "android13-5.15",
+      "flavor": "gki",
+      "kind": "git",
+      "kernel": "5.15",
+      "kmi_branch": "android13-5.15",
+      "kmi_generation": 8,
+      "file": "sources/android13-5.15.toml"
+    },
+    {
+      "id": "android14-6.1",
+      "flavor": "gki",
+      "kind": "git",
+      "kernel": "6.1",
+      "kmi_branch": "android14-6.1",
+      "kmi_generation": 11,
+      "file": "sources/android14-6.1.toml"
+    },
+    {
+      "id": "android15-6.6",
+      "flavor": "gki",
+      "kind": "git",
+      "kernel": "6.6",
+      "kmi_branch": "android15-6.6",
+      "kmi_generation": 8,
+      "file": "sources/android15-6.6.toml"
+    },
+    {
+      "id": "android16-6.12",
+      "flavor": "gki",
+      "kind": "git",
+      "kernel": "6.12",
+      "kmi_branch": "android16-6.12",
+      "kmi_generation": 6,
+      "file": "sources/android16-6.12.toml"
+    },
+    {
+      "id": "android17-6.18",
+      "flavor": "gki",
+      "kind": "git",
+      "kernel": "6.18",
+      "kmi_branch": "android17-6.18",
+      "kmi_generation": 5,
+      "file": "sources/android17-6.18.toml"
+    },
+    {
+      "id": "oneplus-sm8650-android14-6.1",
+      "flavor": "ogki",
+      "kind": "manifest",
+      "kernel": "6.1",
+      "kmi_branch": "android14-6.1",
+      "kmi_generation": 11,
+      "file": "sources/oneplus-sm8650-android14-6.1.toml"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Formatter settings for every TOML file in this repository: TOML 1.1,
+# one space around equals signs (no alignment), width 100, no space inside
+# single-line array brackets. Key order, expanded inline tables, top-level tables as
+# sections, no [[x]], sub-table headers or dotted keys, comments on their own line, quotes
+# and lower-case hex are checked by lunar-style (crates/style), not by tombi.
+toml-version = "v1.1.0"
+
+# The TOML files that neither tombi nor lunar-style formats. lunar-style and the format
+# scripts read this list too; it is the only one.
+[files]
+exclude = [
+  "**/Cargo.toml",
+  "target/**",
+]
+
+[format]
+rules = {
+  array-bracket-space-width = 0,
+  key-value-equals-sign-alignment = false,
+  line-width = 100,
+}

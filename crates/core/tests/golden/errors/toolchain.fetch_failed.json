@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "toolchain.fetch_failed",
+    "message": "git -C fetch -q failed (exit status: 128): fatal: '<work>/not-a-repository' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.",
+    "at": "toolchains.toml: clang",
+    "why": null,
+    "hint": "retry the fetch and check the local disk if the download is interrupted or fails to unpack again",
+    "next": [
+      "lunar toolchain fetch --all"
+    ],
+    "exit_code": 1
+  }
+}

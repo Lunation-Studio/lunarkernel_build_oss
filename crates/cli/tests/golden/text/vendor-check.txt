@@ -1,0 +1,6 @@
+N-UNCHECKED note lunar.toml vendor oplus: the local clone <project>/../absent/src-oplus does not exist; its locked commits are not checked
+N-UNCHECKED note lunar.toml vendor qcom: the local clone <project>/../absent/src-qcom does not exist; its locked commits are not checked
+N-UNCHECKED note lunar.toml vendor xiaomi: the local clone <project>/../absent/src-xiaomi does not exist; its locked commits are not checked
+E-REF error core/a/manifest.toml:10 [preset] colour is not a key of config.toml
+  10 | colour = "blue"
+2 features: 1 error, 0 warnings, 3 notes

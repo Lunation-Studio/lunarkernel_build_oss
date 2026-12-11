@@ -1,0 +1,13 @@
+# Exemptions of the build repository's own checks. Entry format: docs/en/spec/allow.md.
+
+allow = [
+  {
+    check = "protected-exports",
+    expires = "never",
+    item = "remove_protected_exports",
+    permanent_reason = "stock vendor modules export symbols that the GKI list protects, and they are not rebuilt",
+    reason = "builds delete the GKI protected exports list so that vendor modules can export the symbols it protects; Wi-Fi drivers stop working without this",
+    reviewed = "2026-11-21",
+    scope = "lunar.toml",
+  },
+]

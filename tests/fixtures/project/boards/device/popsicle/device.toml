@@ -1,0 +1,36 @@
+# Device layer: only what is specific to this device.
+# The layers write their features as tables keyed by ID ({ mode, config, params } each). The
+# initial feature order is every table layer's features in ID order (SoC, OEM, OEM OS version,
+# device, stock and profile merged, later duplicates dropped and exclusions applied), then the
+# features of a profile that writes an array, in written order. Planning then sorts requires +
+# optional + after.
+# Each file in stock/ is a supported stock firmware; its module set is popsicle-<file name>.
+
+name = "Xiaomi 17 Pro Max"
+# boards/oem/xiaomi/oem.toml
+oem = "xiaomi"
+# boards/soc/qcom/canoe.toml
+soc = "qcom/canoe"
+
+[kernel]
+"android16-6.12" = {
+  # The features of profiles/gki-android16-6.12-xiaomi.toml. The fs/, mm/ and
+  # block features are OEM features still listed here (see
+  # boards/oem/xiaomi/oem.toml).
+  features = {
+    "core/hooks" = {},
+    "core/info" = {},
+    # Keep selected memory groups out of global reclaim.
+    "mm/mglru_memcg_bypass" = {},
+    "oems/xiaomi/block/fast_discard" = {},
+    "oems/xiaomi/block/sfi_tag_limit" = {},
+    "oems/xiaomi/fs/erofs_stats" = {},
+    "oems/xiaomi/fs/f2fs_prio" = {},
+    "oems/xiaomi/fs/f2fs_report" = {},
+    "oems/xiaomi/fs/f2fs_stats" = {},
+    "oems/xiaomi/mm/thp_compact" = {},
+    "oems/xiaomi/mm/zram/tiered" = {},
+    "rust/lunar" = {},
+  },
+  status = "supported",
+}

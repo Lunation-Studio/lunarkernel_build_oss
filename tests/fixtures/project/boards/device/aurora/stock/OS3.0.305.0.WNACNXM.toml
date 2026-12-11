@@ -1,0 +1,17 @@
+# Stock firmware layer: what differs on this firmware of aurora. The file
+# name is the firmware version; the module set is
+# aurora-OS3.0.305.0.WNACNXM.
+
+# boards/oem/xiaomi/os/hyperos3.toml
+os = "hyperos3"
+
+[kernel]
+"android17-6.18" = {
+  # The stock 6.1 vendor_boot command line does not give it; without it the 6.18 kernel with
+  # WALT built in hits an Oops 42 seconds into boot. A build writes it to
+  # dist/<id>/cmdline.txt but not into the boot image: put that line on the command line of
+  # the boot image header, or the phone boots without it.
+  cmdline = {
+    android_arch_task_struct_size = "1024",
+  },
+}

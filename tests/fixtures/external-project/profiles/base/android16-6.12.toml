@@ -1,0 +1,7 @@
+# The base the profiles of this project extend: the android16-6.12 GKI tag that lunar.lock
+# pins (without a tag a build would fetch the newest one and add it to the lock), the Image
+# only.
+name = "base/android16-6.12"
+source = "android16-6.12"
+tag = "android16-6.12-2026-03_r73"
+targets = ["Image"]

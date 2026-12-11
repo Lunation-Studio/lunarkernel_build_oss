@@ -1,0 +1,4 @@
+[enable]
+depends = {
+  all = ["ANDROID_VENDOR_HOOKS"],
+}

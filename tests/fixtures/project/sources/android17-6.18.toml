@@ -1,0 +1,62 @@
+arch = "arm64"
+flavor = "gki"
+id = "android17-6.18"
+kernel = "6.18"
+
+[repo]
+kind = "git"
+branch = "android17-6.18"
+tag_glob = "android17-6.18-*"
+url = "https://android.googlesource.com/kernel/common"
+
+[layout]
+constants = {
+  file = "bazel/constants.scl",
+  format = "starlark",
+}
+defconfig = "arch/arm64/configs/gki_defconfig"
+kernel_dir = "."
+
+[kmi]
+branch = "android17-6.18"
+generation = 5
+stg = "gki/aarch64/abi.stg"
+symbol_lists = ["gki/aarch64/symbols"]
+
+[toolchain]
+clang = "r584948c"
+components = [
+  "clang",
+  "clang-tools",
+  "rust-toolchain",
+  "build-tools",
+  "kernel-build-tools",
+  "host-sysroot",
+]
+manifest = {
+  branch = "common-android17-6.18",
+  url = "https://android.googlesource.com/kernel/manifest",
+}
+prebuilts_ref = "main-kernel-2026"
+rust = "1.91.1.p3"
+# main-kernel-2026 dropped kernel/prebuilts/build-tools/linux-x86; the host tools (pahole, libelf, openssl headers) are only built for musl now
+subdirs = {
+  kernel-build-tools = "linux_musl-x86",
+}
+
+[expect]
+gendwarfksyms = true
+rust = true
+
+[build]
+image = "arch/arm64/boot/Image"
+# CLANG_AUTOFDO_PROFILE: Kleaf builds kernel_aarch64 with clang_autofdo_profile (BUILD.bazel); make expands $(srctree)
+make_vars = {
+  CLANG_AUTOFDO_PROFILE = "$(srctree)/gki/aarch64/afdo/kernel.afdo",
+  KBUILD_GENDWARFKSYMS_STABLE = "1",
+  LLVM = "1",
+  LLVM_IAS = "1",
+  RUSTC_FORCE_RUSTC_VERSION = "rustc-android",
+}
+signing_key = "module_signing-android17-6.18"
+targets = ["Image"]

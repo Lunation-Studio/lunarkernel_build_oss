@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "stage": "scan",
+  "plugin": {
+    "name": "lunar-rust",
+    "version": "1",
+    "dir": "/lunar/plugin",
+    "vendor": "lunar"
+  },
+  "run": {
+    "dir": "/lunar/run"
+  },
+  "view": "full",
+  "runtime": {
+    "feature": "rust/lunar",
+    "crates": [
+      "lunar",
+      "lunar_core"
+    ]
+  },
+  "gates": [
+    "macro-style",
+    "unsafe",
+    "kernel-imports",
+    "rust-order",
+    "lunar-prefix"
+  ],
+  "units": [
+    {
+      "id": "core/x",
+      "vendor": "lunar",
+      "dir": "src/core/x",
+      "real": "/work/vendor/core/x",
+      "files": [
+        "build.toml",
+        "ffi/mod.rs",
+        "lib.rs",
+        "x.c",
+        "x.h",
+        "y/build.toml",
+        "y/lib.rs"
+      ],
+      "unread": [
+        "x.h"
+      ],
+      "boundaries": {
+        "dirs": [
+          "ffi"
+        ],
+        "bindgen": "ffi"
+      },
+      "rust_roots": [
+        {
+          "path": "lib.rs",
+          "glue": true
+        }
+      ],
+      "bindgen_types": [
+        "cpumask"
+      ],
+      "kernel_types": [
+        "cpumask"
+      ]
+    },
+    {
+      "id": "core/x/y",
+      "vendor": "lunar",
+      "dir": "src/core/x/y",
+      "real": "/work/vendor/core/x/y",
+      "files": [
+        "build.toml",
+        "lib.rs"
+      ],
+      "unread": [],
+      "boundaries": null,
+      "rust_roots": [
+        {
+          "path": "lib.rs",
+          "glue": false
+        }
+      ],
+      "bindgen_types": [],
+      "kernel_types": [
+        "rq"
+      ]
+    }
+  ]
+}

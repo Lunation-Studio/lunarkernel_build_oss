@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Only the C helpers are built here. The Rust sources are built by
+# rust/Makefile (patches/<branch>/0001-rust-build-the-lunar-crate.patch), next
+# to the kernel crate. android16-6.12 uses csrc/v6_12.c, android17-6.18
+# csrc/v6_18.c.
+#
+# Every global symbol of the helpers object must carry the lunar_rust_helper_
+# prefix, so that it can never clash with a rust_helper_* of the kernel crate
+# or with a C function of the kernel. __llvm_fs_discriminator__ is a weak marker
+# that clang puts into every object built with the AutoFDO profile.
+
+object = [
+  {
+    name = "csrc/v6_12",
+    branches = [
+      "android16-6.12",
+    ],
+    modinfo = "none",
+    sources = [
+      "csrc/v6_12.c",
+    ],
+    symbol_prefix = "lunar_rust_helper_",
+    when = "enable",
+  },
+
+  {
+    name = "csrc/v6_18",
+    branches = [
+      "android17-6.18",
+    ],
+    modinfo = "none",
+    sources = [
+      "csrc/v6_18.c",
+    ],
+    symbol_prefix = "lunar_rust_helper_",
+    when = "enable",
+  },
+]

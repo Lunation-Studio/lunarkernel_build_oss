@@ -1,0 +1,12 @@
+# The repositories this project trusts: every repository URL that lunar.toml, lunar.lock or the
+# project's own files name, other than lunar's defaults in their own role (docs/en/spec/trust.md in
+# the build repository). `plugins`: the most a plugin from that repository may do: none (default),
+# sandbox, network or host.
+schema = 1
+
+trusted = [
+  {
+    features = true,
+    url = "github.com/Lunation-Studio/lunarkernel_vendor_oss",
+  },
+]

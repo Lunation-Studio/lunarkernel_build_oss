@@ -1,0 +1,9 @@
+object = [
+  {
+    name = "lunar_hooks",
+    sources = [
+      "lunar_hooks.c",
+    ],
+    when = "enable",
+  },
+]

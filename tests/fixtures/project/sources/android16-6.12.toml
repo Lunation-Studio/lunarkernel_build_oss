@@ -1,0 +1,58 @@
+arch = "arm64"
+flavor = "gki"
+id = "android16-6.12"
+kernel = "6.12"
+
+[repo]
+kind = "git"
+branch = "android16-6.12"
+tag_glob = "android16-6.12-*"
+url = "https://android.googlesource.com/kernel/common"
+
+[layout]
+constants = {
+  file = "build.config.constants",
+  format = "shell",
+}
+defconfig = "arch/arm64/configs/gki_defconfig"
+kernel_dir = "."
+
+[kmi]
+branch = "android16-6.12"
+generation = 6
+stg = "gki/aarch64/abi.stg"
+symbol_lists = ["gki/aarch64/symbols"]
+
+[toolchain]
+clang = "r536225"
+components = [
+  "clang",
+  "clang-tools",
+  "rust",
+  "build-tools",
+  "kernel-build-tools",
+  "host-sysroot",
+]
+manifest = {
+  branch = "common-android16-6.12",
+  url = "https://android.googlesource.com/kernel/manifest",
+}
+prebuilts_ref = "main-kernel-2025"
+rust = "1.82.0.p2"
+
+[expect]
+gendwarfksyms = true
+rust = true
+
+[build]
+image = "arch/arm64/boot/Image"
+# CLANG_AUTOFDO_PROFILE: Kleaf builds kernel_aarch64 with clang_autofdo_profile (BUILD.bazel); make expands $(srctree)
+make_vars = {
+  CLANG_AUTOFDO_PROFILE = "$(srctree)/gki/aarch64/afdo/kernel.afdo",
+  KBUILD_GENDWARFKSYMS_STABLE = "1",
+  LLVM = "1",
+  LLVM_IAS = "1",
+  RUSTC_FORCE_RUSTC_VERSION = "rustc-android",
+}
+signing_key = "module_signing-android16-6.12"
+targets = ["Image"]

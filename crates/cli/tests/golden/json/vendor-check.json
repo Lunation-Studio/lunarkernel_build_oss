@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "features": [
+    {
+      "id": "",
+      "vendor": null,
+      "problems": [
+        {
+          "code": "N-UNCHECKED",
+          "level": "note",
+          "class": "note",
+          "downgraded": false,
+          "file": "lunar.toml",
+          "message": "vendor oplus: the local clone <project>/../absent/src-oplus does not exist; its locked commits are not checked"
+        },
+        {
+          "code": "N-UNCHECKED",
+          "level": "note",
+          "class": "note",
+          "downgraded": false,
+          "file": "lunar.toml",
+          "message": "vendor qcom: the local clone <project>/../absent/src-qcom does not exist; its locked commits are not checked"
+        },
+        {
+          "code": "N-UNCHECKED",
+          "level": "note",
+          "class": "note",
+          "downgraded": false,
+          "file": "lunar.toml",
+          "message": "vendor xiaomi: the local clone <project>/../absent/src-xiaomi does not exist; its locked commits are not checked"
+        }
+      ]
+    },
+    {
+      "id": "core/a",
+      "vendor": "lunar",
+      "problems": []
+    },
+    {
+      "id": "oems/x/b",
+      "vendor": "lunar-x",
+      "problems": []
+    }
+  ],
+  "suppressed": {}
+}

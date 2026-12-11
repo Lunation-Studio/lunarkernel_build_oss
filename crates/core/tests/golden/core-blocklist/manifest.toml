@@ -1,0 +1,31 @@
+# The vendor's module blocklist plugin fills the names option at its
+# configure hook, so the preset does not set names.
+
+name = "Kernel-side module blocklist"
+aliases = ["lunar_module_blocklist"]
+authors = ["LunarKernel Developers"]
+
+[license]
+spdx = "GPL-2.0-only"
+
+[origin]
+kind = "original"
+
+[support]
+branches = [
+  "android14-6.1",
+  "android15-6.6",
+  "android16-6.12",
+]
+modes = ["builtin"]
+
+[integrate]
+headers = {
+  "include/linux/lunar_module_blocklist.h" = "include/lunar_module_blocklist.h",
+}
+
+[preset]
+enable = true
+
+[abi]
+sysfs = []

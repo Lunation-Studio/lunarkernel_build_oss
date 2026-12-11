@@ -1,0 +1,19 @@
+object = [
+  {
+    name = "lunar_vh",
+    sources = [
+      "lunar_vh_main.rs",
+      "lunar_vh_shim.c",
+    ],
+    when = "enable",
+  },
+
+  {
+    name = "lunar_rvh",
+    sources = [
+      "lunar_rvh_main.rs",
+      "lunar_rvh_shim.c",
+    ],
+    when = "enable",
+  },
+]

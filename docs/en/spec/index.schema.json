@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "index.toml",
+  "description": "What a LunarKernel index repository allows (schema 1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema"
+  ],
+  "properties": {
+    "schema": {
+      "description": "Format version of this file.",
+      "const": 1
+    },
+    "hosts": {
+      "description": "The hosts that entry URLs may name (host or host:port); every host when the key is absent.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:[0-9]{1,5})?$"
+      }
+    },
+    "reserved": {
+      "description": "IDs that only URLs below a prefix may take: an entry whose ID is prefix or starts with <prefix>- must have a URL that starts with url.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "prefix",
+          "url"
+        ],
+        "properties": {
+          "prefix": {
+            "description": "A vendor ID.",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "url": {
+            "description": "An https:// URL that ends with '/'.",
+            "type": "string",
+            "pattern": "^https://[!-~]*/$"
+          }
+        }
+      }
+    }
+  }
+}

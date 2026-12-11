@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "stage": "inspect",
+  "plugin": {
+    "name": "lunar-rust",
+    "version": "1.0.0",
+    "dir": "/lunar/plugin",
+    "vendor": "lunar"
+  },
+  "run": {
+    "dir": "/lunar/run"
+  },
+  "runtime": {
+    "feature": "rust/lunar",
+    "crates": [
+      "lunar",
+      "lunar_core"
+    ]
+  },
+  "mode": "builtin",
+  "gates": [
+    "hooks",
+    "signature",
+    "slot-records",
+    "legacy-list",
+    "export-records"
+  ],
+  "vmlinux": "kernel/vmlinux",
+  "units": [
+    {
+      "id": "demo/sample",
+      "kind": "built",
+      "dir": "units/0",
+      "objects": [
+        "sample.o",
+        "sample_exports.gen.o",
+        "sample_main.o",
+        "nested/inner.o"
+      ],
+      "build": {
+        "objects": [
+          {
+            "name": "sample",
+            "sources": [
+              "sample.c",
+              "sample_main.rs"
+            ],
+            "generated": [
+              "sample_exports.gen.c",
+              "lunar_traces.gen.c"
+            ],
+            "glue": false,
+            "exports": true,
+            "derived_glue": null,
+            "params": []
+          },
+          {
+            "name": "glued",
+            "sources": [
+              "glued.rs"
+            ],
+            "generated": [
+              "glued_glue.gen.c"
+            ],
+            "glue": true,
+            "exports": false,
+            "derived_glue": {
+              "entries": [
+                {
+                  "entry": {
+                    "kind": "export",
+                    "prototype": "int glued_get(int level)",
+                    "gpl": true,
+                    "namespace": ""
+                  },
+                  "header": "include/glued.h",
+                  "target_header": null
+                }
+              ],
+              "helpers": []
+            },
+            "params": [
+              {
+                "name": "level",
+                "kind": "int",
+                "perm": 420,
+                "perm_unread": null,
+                "default": {
+                  "type": "integer",
+                  "value": 3
+                },
+                "descriptions": [
+                  "the level"
+                ],
+                "written": "int",
+                "line": 7,
+                "prefix": "glued",
+                "symbol": null,
+                "conditional": false
+              }
+            ]
+          }
+        ]
+      },
+      "provider": false,
+      "dwarf": [
+        {
+          "object": "sample_main.o",
+          "text": "dwarf/0/sample_main.o.txt"
+        }
+      ]
+    },
+    {
+      "id": "rust/lunar",
+      "kind": "built",
+      "dir": "units/1",
+      "objects": [],
+      "build": {
+        "objects": []
+      },
+      "provider": true,
+      "dwarf": []
+    },
+    {
+      "id": "image",
+      "kind": "image",
+      "dir": "",
+      "objects": [],
+      "build": null,
+      "provider": false,
+      "dwarf": []
+    }
+  ]
+}

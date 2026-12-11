@@ -1,0 +1,26 @@
+name = "Kernel-side module blocklist"
+aliases = ["lunar_module_blocklist"]
+authors = ["LunarKernel Developers"]
+plugin = "module-blocklist"
+
+[origin]
+kind = "original"
+
+[support]
+branches = [
+  "android14-6.1",
+  "android15-6.6",
+  "android16-6.12",
+]
+modes = ["builtin"]
+
+[integrate]
+headers = {
+  "include/linux/lunar_module_blocklist.h" = "include/lunar_module_blocklist.h",
+}
+
+[preset]
+enable = true
+
+[abi]
+sysfs = []

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "vendors": [
+    {
+      "id": "lunar",
+      "url": "git@github.com:Lunation-Studio/lunarkernel_vendor_oss.git",
+      "local": "<project>/../vendor-repo",
+      "local_exists": true,
+      "locked_url": "git@github.com:Lunation-Studio/lunarkernel_vendor_oss.git",
+      "locked_commit": "<commit>",
+      "locked_commit_present": false,
+      "local_head": "<commit>",
+      "local_main": "<commit>",
+      "dirty": false,
+      "state": "locked commit is not in the local clone (git fetch)",
+      "manifest": {
+        "name": "Test vendor",
+        "features": true,
+        "plugins": [],
+        "namespace": "",
+        "visibility": "public",
+        "branches": [
+          "*"
+        ],
+        "requires": [],
+        "members": [
+          {
+            "dir": "oems/acme",
+            "id": "lunar-acme",
+            "name": "Acme features",
+            "namespace": "oems/acme",
+            "visibility": "private",
+            "branches": [
+              "android14-6.1",
+              "android16-6.12"
+            ],
+            "requires": [
+              "lunar"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "oplus",
+      "url": "https://git.example.com/src-oplus",
+      "local": "<project>/../absent/src-oplus",
+      "local_exists": false,
+      "locked_url": null,
+      "locked_commit": null,
+      "locked_commit_present": false,
+      "local_head": null,
+      "local_main": null,
+      "dirty": false,
+      "state": "local clone missing",
+      "manifest": null,
+      "ref": "refs/heads/lunar/{branch}",
+      "branches": [
+        {
+          "branch": "android17-6.18",
+          "ref": "refs/heads/lunar/android17-6.18",
+          "locked_commit": "<commit>",
+          "local_commit": null,
+          "locked_commit_present": false,
+          "groups": [
+            "groups/acme/chip-alpha"
+          ],
+          "state": "local clone missing"
+        }
+      ]
+    },
+    {
+      "id": "qcom",
+      "url": "https://git.example.com/src-qcom",
+      "local": "<project>/../absent/src-qcom",
+      "local_exists": false,
+      "locked_url": null,
+      "locked_commit": null,
+      "locked_commit_present": false,
+      "local_head": null,
+      "local_main": null,
+      "dirty": false,
+      "state": "local clone missing",
+      "manifest": null,
+      "ref": "refs/heads/lunar/{branch}",
+      "branches": [
+        {
+          "branch": "android14-6.1",
+          "ref": "refs/heads/lunar/android14-6.1",
+          "locked_commit": "<commit>",
+          "local_commit": null,
+          "locked_commit_present": false,
+          "groups": [
+            "groups/demo/wifi"
+          ],
+          "state": "local clone missing"
+        },
+        {
+          "branch": "android17-6.18",
+          "ref": "refs/heads/lunar/android17-6.18",
+          "locked_commit": "<commit>",
+          "local_commit": null,
+          "locked_commit_present": false,
+          "groups": [
+            "groups/demo/rf/tap"
+          ],
+          "state": "local clone missing"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi",
+      "url": "https://git.example.com/src-xiaomi",
+      "local": "<project>/../absent/src-xiaomi",
+      "local_exists": false,
+      "locked_url": null,
+      "locked_commit": null,
+      "locked_commit_present": false,
+      "local_head": null,
+      "local_main": null,
+      "dirty": false,
+      "state": "local clone missing",
+      "manifest": null,
+      "ref": "refs/heads/lunar/{branch}",
+      "branches": [
+        {
+          "branch": "android17-6.18",
+          "ref": "refs/heads/lunar/android17-6.18",
+          "locked_commit": "<commit>",
+          "local_commit": null,
+          "locked_commit_present": false,
+          "groups": [
+            "groups/example/imaging",
+            "groups/example/power/supply",
+            "groups/example/touch-auth/pad"
+          ],
+          "state": "local clone missing"
+        }
+      ]
+    }
+  ]
+}

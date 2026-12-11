@@ -1,0 +1,9 @@
+object = [
+  {
+    name = "lunar_dbg",
+    sources = [
+      "lunar_dbg.rs",
+    ],
+    when = "enable",
+  },
+]

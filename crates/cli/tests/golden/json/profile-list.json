@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "name": "aurora-android17-6.18",
+      "source": "android17-6.18",
+      "device": "aurora",
+      "extends": null
+    },
+    {
+      "name": "gki-android14-6.1",
+      "source": "android14-6.1",
+      "device": null,
+      "extends": null
+    },
+    {
+      "name": "gki-android14-6.1-forceload",
+      "source": "android14-6.1",
+      "device": null,
+      "extends": null
+    },
+    {
+      "name": "gki-android14-6.1-modules",
+      "source": "android14-6.1",
+      "device": null,
+      "extends": null
+    },
+    {
+      "name": "gki-android14-6.1-xiaomi",
+      "source": "android14-6.1",
+      "device": null,
+      "extends": null
+    },
+    {
+      "name": "gki-android16-6.12",
+      "source": "android16-6.12",
+      "device": null,
+      "extends": null
+    },
+    {
+      "name": "gki-android16-6.12-xiaomi",
+      "source": "android16-6.12",
+      "device": null,
+      "extends": null
+    },
+    {
+      "name": "gki-android17-6.18",
+      "source": "android17-6.18",
+      "device": null,
+      "extends": null
+    },
+    {
+      "name": "gki-android17-6.18-aurora-debugext",
+      "source": "android17-6.18",
+      "device": null,
+      "extends": null
+    },
+    {
+      "name": "gki-android17-6.18-aurora-walt",
+      "source": "android17-6.18",
+      "device": null,
+      "extends": null
+    }
+  ]
+}

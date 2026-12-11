@@ -1,0 +1,16 @@
+# Test profile, not a release: the aurora daily-use 6.18 kernel from the board files
+# (boards/device/aurora/device.toml, branch android17-6.18). It builds the features and
+# config values of gki-android17-6.18-aurora-walt, without the local initramfs paths of
+# that profile. Unlike that profile, its kernel blocklist also holds the SoC's qcom-debug
+# list: the block_lists of boards/soc/qcom/pineapple.toml apply to every branch.
+# The stock file's cmdline (android_arch_task_struct_size=1024, which WALT needs) goes into
+# dist/<id>/cmdline.txt of a build, not into the boot image: without that line on the
+# command line of the boot image header this kernel boots with the stock command line,
+# which lacks it.
+name = "aurora-android17-6.18"
+device = "aurora"
+source = "android17-6.18"
+stock = "OS3.0.305.0.WNACNXM"
+tag = "android17-6.18-2026-06_r66"
+targets = ["Image"]
+uname = "lunar"

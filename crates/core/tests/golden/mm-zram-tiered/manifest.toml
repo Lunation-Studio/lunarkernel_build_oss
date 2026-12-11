@@ -1,0 +1,86 @@
+name = "Demo mm zram tiered"
+aliases = ["demo_mm_zram_tiered"]
+authors = ["LunarKernel Developers"]
+
+[license]
+files = {
+  "backend/backend_lzo.c" = "GPL-2.0-or-later",
+  "backend/backend_lzorle.c" = "GPL-2.0-or-later",
+  "backend/backend_zstd.c" = "GPL-2.0-or-later",
+  "backend/codec_a/lz4.c" = "BSD-2-Clause",
+  "backend/codec_a/lz4.h" = "BSD-2-Clause",
+  "backend/codec_b/" = "GPL-2.0-or-later OR BSD-3-Clause",
+  "backend/codec_b/codec_b_private.c" = "GPL-2.0-only",
+  "backend/codec_b/codec_b_private.h" = "GPL-2.0-only",
+  "backend/codec_b/include/codec_b/namespace.h" = "GPL-2.0-only",
+  "include/backend_lz4.h" = "GPL-2.0-or-later",
+  "include/backend_lzo.h" = "GPL-2.0-or-later",
+  "include/backend_lzorle.h" = "GPL-2.0-or-later",
+  "include/backend_zstd.h" = "GPL-2.0-or-later",
+  "include/zcomp.h" = "GPL-2.0-or-later",
+  "include/zram_drv.h" = "BSD-3-Clause OR GPL-2.0-only",
+  "include/zsmalloc.h" = "BSD-3-Clause OR GPL-2.0-only",
+  "page_reuse.c" = "GPL-2.0-or-later",
+  "zcomp.c" = "GPL-2.0-or-later",
+  "zram_drv.c" = "BSD-3-Clause OR GPL-2.0-only",
+}
+spdx = "GPL-2.0-only"
+
+[origin]
+kind = "reverse"
+basis = ["Fictional reference implementation"]
+vendor = "acme"
+
+[support]
+branches = ["android16-6.12"]
+modes = ["builtin"]
+
+[stock]
+replaces = [
+  "zram",
+  "zsmalloc",
+]
+
+[preset]
+enable = true
+memcg = true
+memcg_writeback = true
+memcg_debug = false
+reclaim_worker = true
+cache_limit = true
+qpace = false
+zsmalloc_stat = false
+zsmalloc_no_zone_normal = false
+writeback = false
+track_entry_actime = false
+memory_tracking = false
+multi_comp = false
+lz4_neon = true
+dedup = true
+codec_a = true
+codec_b = true
+
+[kmi]
+crc_overrides = {
+  zs_malloc = {
+    crc = "0x1234abcd",
+    expires = "never",
+    permanent_reason = "The demo zs_malloc takes a pool argument first, so its CRC differs from the GKI one",
+    reason = "The demo zs_malloc takes a pool argument first, so its CRC differs from the GKI one",
+    reviewed = "2026-11-21",
+  },
+}
+slots = ["mem_cgroup.android_oem_data1[0]"]
+
+[abi]
+cgroup = [
+  "memctl.*",
+  "reclaim_worker.*",
+]
+sysfs = [
+  "/sys/block/zram<N>/pool_group_enable",
+  "/sys/block/zram<N>/use_page_reuse",
+  "/sys/kernel/mm/reclaim_worker",
+  "/sys/module/zram/parameters/lz4_neon",
+  "/sys/module/zram/parameters/codec_b_level",
+]

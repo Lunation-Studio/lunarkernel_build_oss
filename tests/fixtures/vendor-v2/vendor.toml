@@ -1,0 +1,11 @@
+name = "Test vendor"
+branches = ["*"]
+description = "Fixture vendor of the lunar tests"
+id = "lunar"
+namespace = ""
+plugins = ["plugins/module-blocklist"]
+schema = 1
+visibility = "private"
+
+[license]
+spdx = "GPL-2.0-only"

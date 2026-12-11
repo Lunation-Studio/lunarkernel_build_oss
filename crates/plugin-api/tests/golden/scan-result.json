@@ -1,0 +1,1182 @@
+{
+  "schema_version": 2,
+  "units": [
+    {
+      "id": "core/x",
+      "gates": [
+        {
+          "gate": "macro-style",
+          "findings": []
+        },
+        {
+          "gate": "unsafe",
+          "findings": [
+            {
+              "code": "E-RUST",
+              "file": "lib.rs",
+              "line": null,
+              "message": "/work/vendor/core/x/lib.rs:3: include! must use a single Rust string literal"
+            }
+          ]
+        },
+        {
+          "gate": "kernel-imports",
+          "findings": [
+            {
+              "code": "W-CORE-FFI",
+              "file": "ffi/mod.rs",
+              "line": 2,
+              "message": "ffi/mod.rs: use core::ffi::c_int instead"
+            }
+          ]
+        },
+        {
+          "gate": "rust-order",
+          "findings": []
+        },
+        {
+          "gate": "lunar-prefix",
+          "findings": [],
+          "failure": {
+            "kind": "internal",
+            "chain": [
+              "lunar-prefix",
+              "index out of range"
+            ]
+          }
+        }
+      ],
+      "facts": {
+        "unsafe_sites": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "sites": [
+                  {
+                    "line": 4,
+                    "token": "unsafe"
+                  },
+                  {
+                    "line": 7,
+                    "token": "no_mangle"
+                  }
+                ],
+                "undocumented": [
+                  4
+                ]
+              },
+              {
+                "path": "lib.rs",
+                "sites": [],
+                "undocumented": []
+              }
+            ],
+            "stopped": "lib.rs"
+          }
+        },
+        "macro_style": {
+          "status": "complete",
+          "value": {
+            "violations": [
+              {
+                "path": "lib.rs",
+                "line": 9,
+                "message": "write lunar macros with a path"
+              }
+            ]
+          }
+        },
+        "raw_sites": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "sites": [
+                  {
+                    "line": 2,
+                    "path": "bindings::x"
+                  }
+                ]
+              },
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "kernel_paths": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "sites": []
+              },
+              {
+                "path": "lib.rs",
+                "sites": [
+                  {
+                    "line": 5,
+                    "path": "kernel::sync::Arc"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "public_kernel_paths": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "sites": []
+              },
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "unstable_paths": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "sites": []
+              },
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "core_ffi_paths": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "sites": [
+                  {
+                    "line": 2,
+                    "path": "core::ffi::c_int"
+                  }
+                ]
+              },
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "native_exports": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "items": [],
+                "bridges": [],
+                "vars": [
+                  {
+                    "line": 4,
+                    "var": {
+                      "status": "ok",
+                      "value": {
+                        "symbol": "x_ready",
+                        "rust": "i32",
+                        "c": "int",
+                        "gpl": true,
+                        "namespace": "",
+                        "pin": "0x00000002",
+                        "default": "-1"
+                      }
+                    }
+                  },
+                  {
+                    "line": 9,
+                    "var": {
+                      "status": "error",
+                      "message": "X_BAD: export_var! takes bool, i32, u32, isize or usize"
+                    }
+                  }
+                ]
+              },
+              {
+                "path": "lib.rs",
+                "items": [
+                  {
+                    "form": "native",
+                    "declared": {
+                      "status": "ok",
+                      "value": {
+                        "name": "demo",
+                        "gpl": true,
+                        "namespace": "",
+                        "pin": "0x00000001",
+                        "signature": {
+                          "params": [
+                            {
+                              "c": "u32",
+                              "rust": "u32"
+                            }
+                          ],
+                          "ret": {
+                            "c": null,
+                            "rust": ""
+                          }
+                        },
+                        "args": [
+                          "q"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "form": "bridge",
+                    "invalid": null,
+                    "name": {
+                      "status": "ok",
+                      "value": {
+                        "name": "bridge",
+                        "alias": "c_bridge"
+                      }
+                    },
+                    "signature": {
+                      "status": "ok",
+                      "value": {
+                        "params": [
+                          "i32"
+                        ],
+                        "ret": "()"
+                      }
+                    }
+                  }
+                ],
+                "bridges": [
+                  {
+                    "status": "ok",
+                    "value": {
+                      "symbol": "lunar_rust_vh_x",
+                      "hook": "android_vh_x"
+                    }
+                  },
+                  {
+                    "status": "error",
+                    "message": "#[lunar::hook]: malformed"
+                  }
+                ]
+              }
+            ],
+            "roots": [
+              {
+                "root": "lib.rs",
+                "names": {
+                  "structs": [
+                    "task"
+                  ],
+                  "aliases": {
+                    "Id": [
+                      [
+                        "u32"
+                      ]
+                    ]
+                  },
+                  "uses": {
+                    "Task": [
+                      [
+                        "lunar",
+                        "Task"
+                      ]
+                    ]
+                  }
+                },
+                "exports": [
+                  {
+                    "name": "demo",
+                    "export": {
+                      "status": "ok",
+                      "value": {
+                        "name": "demo",
+                        "gpl": true,
+                        "namespace": "",
+                        "pin": "0x00000001",
+                        "signature": {
+                          "params": [
+                            {
+                              "c": "u32",
+                              "rust": "u32"
+                            }
+                          ],
+                          "ret": {
+                            "c": null,
+                            "rust": ""
+                          }
+                        },
+                        "ret": "void",
+                        "params": [
+                          "u32"
+                        ],
+                        "rust_args": [
+                          "u32"
+                        ],
+                        "rust_ret": "()"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "header_refs": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "lists": {
+                  "status": "error",
+                  "message": "empty lunar::export_headers!"
+                }
+              },
+              {
+                "path": "lib.rs",
+                "lists": {
+                  "status": "ok",
+                  "value": [
+                    [
+                      {
+                        "header": "x.h",
+                        "line": 3
+                      },
+                      {
+                        "header": "raw.h",
+                        "line": null
+                      }
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "c_data_sites": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "x.c",
+                "sites": [
+                  {
+                    "name": "level",
+                    "ty": "int",
+                    "size": 4,
+                    "line": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "imports": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "bare_externs": [
+                  8
+                ],
+                "imports": []
+              },
+              {
+                "path": "lib.rs",
+                "bare_externs": [],
+                "imports": [
+                  {
+                    "line": 1,
+                    "import": {
+                      "status": "ok",
+                      "value": {
+                        "provider": "core/p",
+                        "stock": false,
+                        "items": [
+                          {
+                            "name": "get",
+                            "links": [
+                              "p_get"
+                            ],
+                            "signature": {
+                              "params": [],
+                              "ret": "u32"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "line": 6,
+                    "import": {
+                      "status": "error",
+                      "message": "use the full path lunar::import!"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "provider_index": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "defined": [],
+                "exports": []
+              },
+              {
+                "path": "lib.rs",
+                "defined": [
+                  {
+                    "name": "level",
+                    "kind": "data"
+                  },
+                  {
+                    "name": "run",
+                    "kind": "function"
+                  }
+                ],
+                "exports": [
+                  {
+                    "name": "bridge",
+                    "alias": "c_bridge",
+                    "signature": {
+                      "status": "ok",
+                      "value": {
+                        "params": [
+                          "i32"
+                        ],
+                        "ret": "()"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "bindgen_uses": {
+          "status": "complete",
+          "value": {
+            "names": {
+              "cpumask_weight": true
+            },
+            "types": [
+              "cpumask"
+            ],
+            "defined": [
+              "helper"
+            ],
+            "modules": [
+              "bindings"
+            ]
+          }
+        },
+        "kernel_type_roots": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "types": [
+                  "task_struct"
+                ],
+                "any": [
+                  "task_struct"
+                ],
+                "import_only": [],
+                "glob": {
+                  "any": [
+                    "rq"
+                  ],
+                  "types": [
+                    "rq"
+                  ]
+                }
+              },
+              {
+                "path": "lib.rs",
+                "types": [],
+                "any": [],
+                "import_only": [],
+                "glob": null
+              }
+            ],
+            "rust_values": [
+              "LEVEL"
+            ],
+            "rust_types": [
+              "Level"
+            ],
+            "include_modules": [
+              "ffi"
+            ],
+            "scope": [
+              "helper"
+            ],
+            "prefixes": [
+              "TASK"
+            ],
+            "paths": [
+              {
+                "parent": "bindings",
+                "leaf": "rq"
+              }
+            ]
+          }
+        },
+        "modules": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "lunar_name": {
+                  "name": "x",
+                  "line": 2
+                },
+                "stated": {
+                  "name": {
+                    "value": "x",
+                    "file": "lib.rs",
+                    "line": 2
+                  },
+                  "license": null,
+                  "authors": {
+                    "value": [
+                      "A"
+                    ],
+                    "file": "lib.rs",
+                    "line": 3
+                  },
+                  "description": {
+                    "value": null,
+                    "file": "lib.rs",
+                    "line": 4
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "params": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "blocks": [
+                  10
+                ],
+                "nul_descriptions": [],
+                "declared": [
+                  {
+                    "name": "level",
+                    "kind": "int",
+                    "perm": 420,
+                    "perm_unread": null,
+                    "default": {
+                      "type": "integer",
+                      "value": 3
+                    },
+                    "descriptions": [
+                      "The level."
+                    ],
+                    "written": "i32",
+                    "line": 11,
+                    "prefix": null,
+                    "symbol": "x_level",
+                    "conditional": false
+                  },
+                  {
+                    "name": "name",
+                    "kind": null,
+                    "perm": null,
+                    "perm_unread": "S_IRUGO",
+                    "default": {
+                      "type": "string",
+                      "value": "n"
+                    },
+                    "descriptions": [],
+                    "written": "charp",
+                    "line": 12,
+                    "prefix": "x",
+                    "symbol": null,
+                    "conditional": true
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "crates": {
+          "status": "complete",
+          "value": {
+            "roots": [
+              {
+                "root": "lib.rs",
+                "files": [
+                  "lib.rs",
+                  "ffi/mod.rs"
+                ]
+              }
+            ]
+          }
+        },
+        "glue": {
+          "status": "complete",
+          "value": {
+            "roots": [
+              {
+                "root": "lib.rs",
+                "definitions": {
+                  "x_data": [
+                    {
+                      "file": "lib.rs",
+                      "line": 20
+                    }
+                  ]
+                },
+                "bridges": [
+                  {
+                    "id": "x",
+                    "name": "on_x",
+                    "hook": "android_vh_x",
+                    "site": {
+                      "file": "lib.rs",
+                      "line": 21
+                    }
+                  }
+                ],
+                "callbacks": [
+                  {
+                    "c_name": "x_cb",
+                    "target": "on_cb",
+                    "site": {
+                      "file": "lib.rs",
+                      "line": 22
+                    }
+                  }
+                ],
+                "indirect": [
+                  {
+                    "name": "x_call",
+                    "args": [
+                      "level",
+                      1
+                    ],
+                    "targets": [
+                      "on_x"
+                    ],
+                    "site": {
+                      "file": "ffi/mod.rs",
+                      "line": 3
+                    }
+                  }
+                ],
+                "storage": [
+                  {
+                    "kind": "percpu_rwlock",
+                    "name": "x_lock",
+                    "site": {
+                      "file": "lib.rs",
+                      "line": 23
+                    }
+                  }
+                ],
+                "traces": {
+                  "x_event": [
+                    {
+                      "file": "lib.rs",
+                      "line": 24
+                    }
+                  ]
+                },
+                "problems": [
+                  {
+                    "file": "lib.rs",
+                    "line": 25,
+                    "message": "a malformed glue macro"
+                  }
+                ]
+              }
+            ],
+            "unqualified": [
+              {
+                "path": "ffi/mod.rs",
+                "problems": [
+                  {
+                    "file": "ffi/mod.rs",
+                    "line": null,
+                    "message": "write the glue macro with its path"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "hook_sites": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "sites": [
+                  {
+                    "line": 30,
+                    "hook": "android_rvh_x",
+                    "symbol": "x_rvh",
+                    "abi": true,
+                    "bridge": false
+                  }
+                ]
+              },
+              {
+                "path": "x.c",
+                "sites": [
+                  {
+                    "line": 5,
+                    "hook": "android_vh_x",
+                    "symbol": null,
+                    "abi": false,
+                    "bridge": true
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "abi": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "nodes": [
+                  {
+                    "line": 40,
+                    "node": {
+                      "kind": "sysfs",
+                      "path": "x/level",
+                      "mode": "0644"
+                    }
+                  }
+                ],
+                "ioctl_handler": 41,
+                "patterns": [
+                  {
+                    "key": "sysfs",
+                    "pattern": "sysfs!",
+                    "line": 40
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "path_attrs": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "attrs": [
+                  {
+                    "line": 50,
+                    "target": "ffi/mod.rs",
+                    "module": "ffi"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "trace_decls": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "ffi/mod.rs",
+                "parsed": {
+                  "status": "error",
+                  "chain": [
+                    "trace event at line 7",
+                    "unknown type"
+                  ]
+                }
+              },
+              {
+                "path": "lib.rs",
+                "parsed": {
+                  "status": "system",
+                  "system": {
+                    "name": "x",
+                    "headers": [
+                      "linux/sched.h"
+                    ],
+                    "events": [
+                      {
+                        "name": "tick",
+                        "args": [
+                          {
+                            "name": "cpu",
+                            "rust": "i32",
+                            "c": "int",
+                            "raw": "cpu: i32",
+                            "readers": []
+                          }
+                        ],
+                        "fields": [
+                          {
+                            "name": "cpu",
+                            "source": "cpu",
+                            "kind": {
+                              "kind": "scalar",
+                              "ty": "int"
+                            }
+                          },
+                          {
+                            "name": "comm",
+                            "source": "comm",
+                            "kind": {
+                              "kind": "array",
+                              "ty": "char",
+                              "len": 16
+                            }
+                          },
+                          {
+                            "name": "label",
+                            "source": "label",
+                            "kind": {
+                              "kind": "string"
+                            }
+                          }
+                        ],
+                        "print": "\"cpu=%d\", __entry->cpu"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "facade_uses": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "reach": [],
+                "uses": [
+                  {
+                    "line": 60,
+                    "krate": "lunar_core",
+                    "item": "stats",
+                    "gates": [
+                      "CONFIG_LUNAR_CORE_STATS"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "facade_table": {
+          "status": "complete",
+          "value": {
+            "items": [
+              {
+                "krate": "lunar_core",
+                "name": "counters",
+                "kind": "macro",
+                "cfg": "CONFIG_LUNAR_CORE_STATS",
+                "file": "lib.rs",
+                "line": 70
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "core/x/y",
+      "gates": [
+        {
+          "gate": "macro-style",
+          "findings": []
+        },
+        {
+          "gate": "unsafe",
+          "findings": []
+        },
+        {
+          "gate": "kernel-imports",
+          "findings": []
+        },
+        {
+          "gate": "rust-order",
+          "findings": []
+        },
+        {
+          "gate": "lunar-prefix",
+          "findings": []
+        }
+      ],
+      "facts": {
+        "unsafe_sites": {
+          "status": "unreadable",
+          "chain": [
+            "read /work/vendor/core/x/y/lib.rs",
+            "Permission denied (os error 13)"
+          ]
+        },
+        "macro_style": {
+          "status": "complete",
+          "value": {
+            "violations": []
+          }
+        },
+        "raw_sites": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "kernel_paths": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "public_kernel_paths": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "unstable_paths": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "core_ffi_paths": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "sites": []
+              }
+            ]
+          }
+        },
+        "native_exports": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "items": [],
+                "bridges": []
+              }
+            ],
+            "roots": [
+              {
+                "root": "lib.rs",
+                "names": {
+                  "structs": [],
+                  "aliases": {},
+                  "uses": {}
+                },
+                "exports": []
+              }
+            ]
+          }
+        },
+        "header_refs": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "lists": {
+                  "status": "ok",
+                  "value": []
+                }
+              }
+            ]
+          }
+        },
+        "c_data_sites": {
+          "status": "complete",
+          "value": {
+            "files": []
+          }
+        },
+        "imports": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "bare_externs": [],
+                "imports": []
+              }
+            ]
+          }
+        },
+        "provider_index": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "defined": [],
+                "exports": []
+              }
+            ]
+          }
+        },
+        "bindgen_uses": {
+          "status": "complete",
+          "value": {
+            "names": {},
+            "types": [],
+            "defined": [],
+            "modules": []
+          }
+        },
+        "kernel_type_roots": {
+          "status": "complete",
+          "value": {
+            "files": [
+              {
+                "path": "lib.rs",
+                "types": [],
+                "any": [],
+                "import_only": [],
+                "glob": null
+              }
+            ],
+            "rust_values": [],
+            "rust_types": [],
+            "include_modules": [],
+            "scope": [],
+            "prefixes": [],
+            "paths": []
+          }
+        },
+        "modules": {
+          "status": "complete",
+          "value": {
+            "files": []
+          }
+        },
+        "params": {
+          "status": "complete",
+          "value": {
+            "files": []
+          }
+        },
+        "crates": {
+          "status": "complete",
+          "value": {
+            "roots": [
+              {
+                "root": "lib.rs",
+                "files": []
+              }
+            ]
+          }
+        },
+        "glue": {
+          "status": "complete",
+          "value": {
+            "roots": [],
+            "unqualified": []
+          }
+        },
+        "hook_sites": {
+          "status": "complete",
+          "value": {
+            "files": []
+          }
+        },
+        "abi": {
+          "status": "complete",
+          "value": {
+            "files": []
+          }
+        },
+        "path_attrs": {
+          "status": "complete",
+          "value": {
+            "files": []
+          }
+        },
+        "trace_decls": {
+          "status": "complete",
+          "value": {
+            "files": []
+          }
+        },
+        "facade_uses": {
+          "status": "complete",
+          "value": {
+            "files": []
+          }
+        },
+        "facade_table": {
+          "status": "complete",
+          "value": {
+            "items": []
+          }
+        }
+      }
+    }
+  ]
+}

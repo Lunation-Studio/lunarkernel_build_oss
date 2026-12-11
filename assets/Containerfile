@@ -1,0 +1,34 @@
+FROM docker.io/library/debian:trixie-slim@sha256:a717a33469731894e77e912ea7d714e27c2dc38ee6554fd1a3102e92999cfc66
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash \
+        bc \
+        bison \
+        ca-certificates \
+        ccache \
+        cpio \
+        e2fsprogs \
+        erofs-utils \
+        flex \
+        git \
+        gzip \
+        kmod \
+        libc6-dev \
+        libdw-dev \
+        libelf-dev \
+        libgcc-14-dev \
+        libssl-dev \
+        lz4 \
+        make \
+        openssl \
+        perl \
+        python3 \
+        qemu-system-arm \
+        rsync \
+        xz-utils \
+        zstd \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*

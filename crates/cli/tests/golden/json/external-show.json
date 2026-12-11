@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "externals": [
+    {
+      "id": "qcom-msm-6.1",
+      "url": "https://git.codelinaro.org/clo/la/kernel/qcom.git",
+      "ref": "refs/tags/KERNEL.PLATFORM.3.0.r1-10100-kernel.0",
+      "commit": "<commit>",
+      "fetched": false,
+      "path": "<home>/cache/external/qcom-msm-6.1"
+    },
+    {
+      "id": "qcom-dataipa",
+      "url": "https://git.codelinaro.org/clo/la/platform/vendor/opensource/dataipa.git",
+      "ref": "refs/tags/LA.VENDOR.14.3.0.r1-11500-lanai.0",
+      "commit": "<commit>",
+      "fetched": false,
+      "path": "<home>/cache/external/qcom-dataipa"
+    },
+    {
+      "id": "qcom-datarmnet-ext",
+      "url": "https://git.codelinaro.org/clo/la/platform/vendor/qcom/opensource/datarmnet-ext.git",
+      "ref": "refs/tags/LA.VENDOR.14.3.0.r1-11500-lanai.0",
+      "commit": "<commit>",
+      "fetched": false,
+      "path": "<home>/cache/external/qcom-datarmnet-ext"
+    }
+  ]
+}

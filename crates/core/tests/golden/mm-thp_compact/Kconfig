@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LUNAR_MM_THP_COMPACT
+	bool "Demo mm thp_compact"
+	depends on COMPACTION
+	help
+	  Run the demo compaction routine. Its controls can be adjusted at runtime.
+
+	  If unsure, say N.
