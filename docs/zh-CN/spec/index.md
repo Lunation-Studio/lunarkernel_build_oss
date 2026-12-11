@@ -5,7 +5,7 @@
 
 *索引仓库*是一个 git 仓库，列出 vendor 和它们的发布，让项目找到 vendor 和每个发布的提交。它只是数据。项目信任什么、插件能做什么，都从锁定的提交本身读（[trust.md](trust.md)、[vendor.md](vendor.md)），从不读索引。
 
-`lunar index check` 和 `lunar index bless` 作用在索引仓库上。在它的根目录（有 `index.toml` 的那个）运行；它们不加载项目。命令见 [cli.md](../cli.md#lunar-index)，JSON 见 [commands.md](commands.md#lunar-index-check-和-lunar-index-bless)，错误码见 [errors.md](errors.md)。
+`lunar index check` 和 `lunar index bless` 作用在索引仓库上。在它的根目录（有 `index.toml` 的那个）运行。它们不加载项目。命令见 [cli.md](../cli.md#lunar-index)，JSON 见 [commands.md](commands.md#lunar-index-check-和-lunar-index-bless)，错误码见 [errors.md](errors.md)。
 
 ## 布局
 
@@ -15,7 +15,7 @@ vendors/<id>.toml     每个 vendor 一个条目，人写
 derived/<id>.toml     每个发布声明了什么，由 `lunar index bless` 写
 ```
 
-别的文件都不读。`vendors/` 和 `derived/` 里只放普通的 `<id>.toml` 文件：链接、目录、别的名字的文件、不是 UTF-8 的名字，都是问题。`index.toml` 必须是普通文件。文件必须是 UTF-8 文本。三种格式都写 `schema = 1`；别的 schema 会被拒绝，消息说明这个 lunar 读哪个 schema；未知的键是错误。
+别的文件都不读。`vendors/` 和 `derived/` 里只放普通的 `<id>.toml` 文件：链接、目录、别的名字的文件、不是 UTF-8 的名字，都是问题。`index.toml` 必须是普通文件。文件必须是 UTF-8 文本。三种格式都写 `schema = 1`。别的 schema 会被拒绝，消息说明这个 lunar 读哪个 schema。未知的键是错误。
 
 ### `index.toml`
 
@@ -38,7 +38,7 @@ reserved = [
 | `hosts` | 否 | 条目 URL 可以用的主机，每个是小写的 `host` 或 `host:port`，只列一次。不写这个键就不限主机。 |
 | `reserved` | 否 | 条目 `{ prefix, url }`。ID 等于 `prefix` 或以 `<prefix>-` 开头的条目，URL 必须以 `url` 开头。`prefix` 是只列一次的 vendor ID；`url` 是以 `/` 结尾的 `https://` URL，不含用户、查询或片段。 |
 
-索引自己没有名字；项目给它用的索引起名。
+索引自己没有名字。项目给它用的索引起名。
 
 ### `vendors/<id>.toml`
 
@@ -65,16 +65,16 @@ releases = [
 | `schema` | 是 | `1`。 |
 | `id` | 是 | vendor ID：小写字母、数字和 `-`，以字母或数字开头。必须等于去掉 `.toml` 的文件名，也等于每个发布根目录 `vendor.toml` 的 `id`。 |
 | `url` | 是 | 仓库。只收 `https://` URL，写法照 [trust.md](trust.md) 接受的（不含用户、查询、片段）。设了 `hosts` 时主机必须在里面，并且要符合 `reserved`。规范化后（主机小写、去掉结尾的 `/` 和 `.git`）在索引里唯一，比较时不分大小写：一个仓库一个条目。`id` 不能是别的条目的当前发布所列成员的 ID。 |
-| `owners` | 是 | 至少一个名字，每个是一行、不超过 200 个字符、不含控制字符和双向控制字符，只列一次。它们告诉索引的审核人该问谁；lunar 不另作他用。 |
+| `owners` | 是 | 至少一个名字，每个是一行、不超过 200 个字符、不含控制字符和双向控制字符，只列一次。它们告诉索引的审核人该问谁，lunar 不另作他用。 |
 | `releases` | 是 | 至少一个发布，旧的在前。每个是 `{ tag }`，可带 `yanked`。 |
 
 `tag` 是不需要加引号的 git 标签名：由字母、数字、`.`、`_`、`+`、`-` 组成的名字用 `/` 连接，任何一段都不以 `.` 开头、不以 `.lock` 结尾，不含 `..`，不以 `.` 结尾，最长 200 个字符。标签只列一次。`yanked` 是不该再使用这个发布的理由：一行，最长 200 个字符，不含控制字符和双向控制字符。撤回的发布仍留在索引里。
 
-发布是 URL 的一个标签，它的提交在该 URL 的 `main` 分支上。
+发布是 URL 的一个标签，它的提交在这个 URL 的 `main` 分支上。
 
 ### `derived/<id>.toml`
 
-这个文件由 `lunar index bless` 写，不要手改。它为条目的每个发布记下标签指向的提交，以及该提交声明的、人们挑选 vendor 时会看的内容。它从不决定信任：`lunar vendor lock` 读锁定的提交本身。
+这个文件由 `lunar index bless` 写，不要手改。它为条目的每个发布记下标签指向的提交，以及这个提交声明的、人们挑选 vendor 时会看的内容。它从不决定信任：`lunar vendor lock` 读锁定的提交本身。
 
 ```toml
 # Written by `lunar index bless`; do not edit.
@@ -127,7 +127,7 @@ releases = [
 | `branches` | 根 `vendor.toml` 的 `branches`。只用于 `kind = "features"`。 |
 | `requires` | 根 `vendor.toml` 的 `requires`，照原样：vendor ID、可选表，或带 `features = false` 的表。 |
 | `members` | 只用于 `kind = "features"`：每个 public 成员 vendor，写成 `{ id, namespace, requires }`，`id` 是 vendor ID，`namespace` 是小写字母、数字、`_` 和 `/`，不为空。private 成员不列。 |
-| `rust` | 只用于 `kind = "features"`：发布里有特性带 Rust 源码时为 `true`，即该特性 `patches/` 以外有文件名以 `.rs` 结尾的文件。这里的特性是有 `manifest.toml`、不在别的特性里面的目录，不算该仓库的索引跳过的顶层目录和它的插件的 data 目录（[见下](#别家特性仓)）。名为 `*.rs` 的符号链接或子模块也算，因为项目列路径时不看模式。为假时省略；写了 `rust = false` 的文件算手改过。 |
+| `rust` | 只用于 `kind = "features"`：发布里有特性带 Rust 源码时为 `true`，也就是这个特性 `patches/` 以外有文件名以 `.rs` 结尾的文件。这里的特性是有 `manifest.toml`、不在别的特性里面的目录，不算这个仓库的索引跳过的顶层目录和它的插件的 data 目录（[见下](#别家特性仓)）。名为 `*.rs` 的符号链接或子模块也算，因为项目列路径时不看模式。为假时省略；写了 `rust = false` 的文件算手改过。 |
 | `plugins` | 发布列出的每个插件：`name`、`vendor`（列出它的成员；根 vendor 的插件没有这个键）、`version`、`summary`、`permission`（有效的那个；没有 entry 的插件是 `none`）、`entry`（`bin`、`exec` 或 `cargo`）、`hooks`、`table`、`keys`（写成 `<table>.<name>`）、`commands`、`reads`、`data` 和 `requires`。每个发布最多 256 个。 |
 
 lunar 会打印行里的文字，所以每个字段都要合它自己的语法，和 lunar 的解析器从发布读时一样：`requires` 的 ID（根和成员的）是 vendor ID，可选项的 namespace 是 `""`（lunar 的根）或成员目录路径，和 `vendor.toml` 一样；插件的 `name` 和它 `requires` 里的插件是插件名，`vendor` 是 vendor ID，`table` 和每个键的两段是小写字母、数字和 `_`、以字母开头，`commands` 是命令名，`reads` 是 `vendor`、`lunar` 或 `plugins`，`data` 是 data 目录名，`requires` 里的特性是特性 ID。`lunar` 是 `X.Y` 或 `X.Y.Z`，`branches` 的每项是 `*` 或分支名，和 `vendor.toml` 一样；`name` 是一行，不含控制字符和 `$`，和 `vendor.toml` 一样，也不含双向控制字符。自由文字（`description`、`license`、插件的 `version` 和 `summary`，以及 `enables`）可以有制表符和换行（`\n` 或 `\r\n`，多行 TOML 字符串会带来），但不能有别的控制字符，也不能有双向控制字符（U+061C、U+200E、U+200F、U+202A 到 U+202E、U+2066 到 U+2069），免得 lunar 打印的文字被藏起来或换了顺序。`hooks`、`permission` 和 `entry` 只取列出的值。
@@ -140,7 +140,7 @@ lunar 会打印行里的文字，所以每个字段都要合它自己的语法�
 keep_order_files = ["derived/*.toml"]
 ```
 
-`keep_order_files` 会替换默认的列表（`**/config.toml`）；索引仓库有上面这一行就够了。要让这些文件完全不被碰，改用 `exclude = ["derived/**"]`。仓库用 `tombi` 时，把 `derived/**` 加进 `tombi.toml` 的 `[files] exclude`，`lunar-style` 也读它。
+`keep_order_files` 会替换默认的列表（`**/config.toml`）。索引仓库有上面这一行就够了。要让这些文件完全不被碰，改用 `exclude = ["derived/**"]`。仓库用 `tombi` 时，把 `derived/**` 加进 `tombi.toml` 的 `[files] exclude`，`lunar-style` 也读它。
 
 ## 合并后不变的内容
 
@@ -195,10 +195,10 @@ lunar index check [--base <rev>] [<id>...]
 1. 一个新的、没有模板的临时裸仓库，git 用清理过的环境：系统 git 配置、replace refs、alternates 和调用者的 `GIT_*` 变量（传输用的除外）都不生效。
 2. `git ls-remote --get-url` 必须原样给出 URL。被 git 配置改写（`insteadOf`）的 URL 被拒绝。
 3. 远端必须公布 `refs/tags/<tag>`。标签用深度 1 取，不跟随 HTTP 重定向（不论用户的 git 配置对这个 URL 怎么写），必须指向提交；取到的提交必须等于远端公布的那个。
-4. 提交必须在该 URL 的 `main` 分支上。
+4. 提交必须在这个 URL 的 `main` 分支上。
 5. 从提交读根 `vendor.toml`，也读成员的 `vendor.toml` 和插件的 `plugin.toml`，用 lunar 自己的解析器。有特性的仓库还要列出提交的树：每个文件、符号链接和子模块的路径和模式。别的文件都不读。
 
-临时仓库合计超过 512 MiB、用时超过 5 分钟，或提交的树的列表（路径、模式和对象 ID）超过 64 MiB（git 在那里被停下），就以问题停下。从发布读的文件最大 1 MiB，必须是普通文件（不能是链接、目录或子模块）。临时仓库事后删除。消息是 lunar 自己的句子；git 打印的内容从不显示，因为它可能含凭据。
+临时仓库合计超过 512 MiB、用时超过 5 分钟，或提交的树的列表（路径、模式和对象 ID）超过 64 MiB（git 在那里被停下），就以问题停下。从发布读的文件最大 1 MiB，必须是普通文件（不能是链接、目录或子模块）。临时仓库事后删除。消息是 lunar 自己的句子。git 打印的内容从不显示，因为它可能含凭据。
 
 发布被拒（`E-INDEX-RELEASE`，在 `vendors/<id>.toml`，消息以 `release <tag>:` 开头）的情形：
 
@@ -217,7 +217,7 @@ lunar index check [--base <rev>] [<id>...]
 
 ### 别家特性仓
 
-有特性的仓库怎么读，由根 `vendor.toml` 决定。`id = "lunar"` 且 `namespace = ""` 的是 lunar 的仓库。别的写了 `namespace` 的根都是别家特性仓（[vendor.md](vendor.md)）：它占一个顶层名字，它的特性、subsystem、组和成员都在这个名字下面。lunar 列出提交的路径，不读特性的任何文件，项目组合这个仓库时会拒的，发布就被拒：
+有特性的仓库怎么读，由根 `vendor.toml` 决定。`id = "lunar"` 且 `namespace = ""` 的是 lunar 的仓库。别的写了 `namespace` 的根都是别家特性仓（[vendor.md](vendor.md)）：它占一个顶层名字，它的特性、subsystem、组和成员都在这个名字下面。lunar 列出提交的路径，不读特性的任何文件。项目组合这个仓库时会拒的情形，发布也一样被拒：
 
 - 根 namespace 是一个顶层名字，由小写字母、数字和 `_` 组成，不是构建赋予了含义的名字，也不是 `lunar`。空 namespace 属于 `lunar`，`lunar` 也没有别的 namespace。
 - 每个成员都在 `<namespace>/` 下面。根以下的每个 `vendor.toml` 都列在 `members` 里。成员目录不是特性目录，也不在特性目录里面。
@@ -227,7 +227,7 @@ lunar index check [--base <rev>] [<id>...]
 下面几条对每个有特性的仓库都成立，lunar 自己的也一样：
 
 - 树里每个路径都是普通路径：没有反斜杠，没有空的、`.` 或 `..` 的名字。git 拒空的、`.` 和 `..` 的名字；反斜杠是 lunar 自己拒的，Unix 上的 git 允许它。lunar 不排出这样的路径，索引一个也不收。
-- 当定义读的每个 `manifest.toml`、`subsystem.toml` 和 `group.toml` 都是普通文件，不是符号链接或子模块。
+- 定义读的每个 `manifest.toml`、`subsystem.toml` 和 `group.toml` 都是普通文件，不是符号链接或子模块。
 - 每个特性目录里直接放着的 `config.toml`、`build.toml` 和 `README.md`，有的话都是普通文件。别处同名的文件和别的文件一样。
 - 插件的 data 目录里，顶上和下面都没有 `manifest.toml`：data 目录里有特性，项目会拒（`<dir>/ is a data directory of plugin <plugin> (vendor <owner>) and holds the feature <feature>`）。
 
@@ -235,9 +235,9 @@ lunar index check [--base <rev>] [<id>...]
 
 本节每条规则不管有多少路径违反，都只报一个问题：问题写出第一个路径，再说还有几个（`(and <n> more such paths)`）。每个路径都算：一个 data 目录里的两个 `manifest.toml` 算两个路径。
 
-找定义的方式和项目一样：不找该仓库的索引跳过的顶层目录（`.git`、`include`、`allow` 和根 `vendor.toml` 的 `skip`），也不找插件的 data 目录；data 目录的其他文件和项目一样不算进特性。插件的 data 目录是它的每个有效 data 名字，放在它的 vendor 的目录里，以及仓库里每个 require 这个 vendor 的 vendor 的目录里，和项目给的一样。只知道发布里的 public 插件：private 成员的插件的 data 目录当普通目录读，所以在那里索引对发布的判断可能和项目不同。插件目录在跳过的顶层目录里时，插件仍写进行里，但不给 data 目录：项目只在跳过的目录之外找特性用的插件清单。`include/` 不管 `skip` 怎么写都读。判断路径的用时和列表大小成线性。
+找定义的方式和项目一样：不找这个仓库的索引跳过的顶层目录（`.git`、`include`、`allow` 和根 `vendor.toml` 的 `skip`），也不找插件的 data 目录；data 目录的其他文件和项目一样不算进特性。插件的 data 目录是它的每个有效 data 名字，放在它的 vendor 的目录里，以及仓库里每个 require 这个 vendor 的 vendor 的目录里，和项目给的一样。只知道发布里的 public 插件：private 成员的插件的 data 目录当普通目录读，所以在那里索引对发布的判断可能和项目不同。插件目录在跳过的顶层目录里时，插件仍写进行里，但不给 data 目录：项目只在跳过的目录之外找特性用的插件清单。`include/` 不管 `skip` 怎么写都读。判断路径的用时和列表大小成线性。
 
-行里只列 public 成员，所以索引只拿 public 成员和别的条目比（[见下](#namespace-和成员-id)）；项目组合仓库时检查每个 vendor。根 namespace 同时是 lunar 仓库的顶层目录，也由项目在组合时查出：索引为别的条目不读 lunar 的树。
+行里只列 public 成员，所以索引只拿 public 成员和别的条目比（[见下](#namespace-和成员-id)）。项目组合仓库时检查每个 vendor。根 namespace 同时是 lunar 仓库的顶层目录，也由项目在组合时查出：索引为别的条目不读 lunar 的树。
 
 ## `lunar index bless`
 
@@ -249,9 +249,9 @@ lunar index bless [<id>...]
 
 - 只读 `vendors/<id>.toml` 里还没有行的发布，读法见[上文](#读一个发布)，为每个加一行，放在已有的行后面，顺序同 `releases`。
 - 已有的行逐字节保留，不再读，不管标签现在指向哪里，也不管发布是否已撤回。
-- 只在文本变了时才写文件，写成新文件再改名覆盖旧的；`derived/` 不存在时创建。别的都不写。
+- 只在文本变了时才写文件，写成新文件再改名覆盖旧的。`derived/` 不存在时创建。别的都不写。
 - 条目有问题就什么都不写。一个发布读不了或被拒，这个条目的行一行都不写（`E-INDEX-RELEASE`）。新行违反 [derived 文件](#derivedidtoml) 的规则（比如文字里有转义字符），或新行让文件超过大小上限，它们的发布也这样被拒，所以 `bless` 写下的 derived 文件能过 `check` 对这个文件的检查（整个索引的总大小只有 `check` 查）。条目自己的文件违反规则、主机或 `reserved` 规则不符、或 derived 文件加载不了（包括是链接、太大或不是 UTF-8 的 derived 文件），就原样不动并报告问题。某行的发布已不在 `vendors/<id>.toml` 里时，这行不删：条目原样不动（`E-INDEX`）。`bless` 只加行，不修复，也不做依赖和基线检查：之后运行 `lunar index check`。
-- `index.toml` 坏了时以 `index.invalid` 停下；`<id>` 不是条目时是 `index.not_found`。
+- `index.toml` 坏了时以 `index.invalid` 停下。`<id>` 不是条目时是 `index.not_found`。
 
 退出码和 `check` 一样，0 或 4。看过 diff 再提交。
 
@@ -346,7 +346,7 @@ index/
 
 只有对其他用户和对项目都安全时，lunar 才用缓存：
 
-- 目录 `lunar`、缓存目录、每个 `<key>` 目录和每个记录都必须属于 lunar 的用户，且组和其他用户不能写。该是目录或文件的地方是链接就拒绝，lunar 不跟随那里的链接。
+- 目录 `lunar`、缓存目录、每个 `<key>` 目录和每个记录都必须属于 lunar 的用户，且组和其他用户不能写。该是目录或文件的地方如果是链接就拒绝，lunar 不跟随那里的链接。
 - 它们上面的每个目录（按写下的路径，也按其中链接指向的地方）都必须属于 root 或 lunar 的用户，且其他用户不能写，除非有粘滞位（组可以写）。否则别的用户可能替换路径的一部分。
 - 缓存从不在项目里面：解析后落在项目根里的缓存目录被拒绝。
 
@@ -354,7 +354,7 @@ index/
 
 ### 取回
 
-取回把索引的 `main` 分支取进一个新的裸仓库，成功后用它替换 `<key>/`，提交在 `refs/lunar/index`。所以缓存只存一个提交，取回失败时缓存保持原样。取回持有缓存目录的锁文件，所以两个 lunar 命令不会同时写缓存；发现锁被占用的命令打印一条提示并等待。读缓存不加锁。它的隔离方式和 `lunar index check` 读一个发布时一样：
+取回把索引的 `main` 分支取进一个新的裸仓库，成功后用它替换 `<key>/`，提交在 `refs/lunar/index`。所以缓存只存一个提交，取回失败时缓存保持原样。取回持有缓存目录的锁文件，所以两个 lunar 命令不会同时写缓存。发现锁被占用的命令打印一条提示并等待。读缓存不加锁。它的隔离方式和 `lunar index check` 读一个发布时一样：
 
 - git 在清理过的环境里运行，裸仓库不带模板创建。
 - `git ls-remote --get-url` 必须打印 URL 本身。被 git 配置改写（`insteadOf`）的 URL 被拒绝，改写不能把 lunar 引到别的仓库。
@@ -372,19 +372,19 @@ index/
 
 ### 坏文件
 
-坏文件只让它的条目失效。索引按 `lunar index check` 的方式加载，违反规则的条目（解析不了的文件、不一致的 `vendors/` 和 `derived/`、不被接受的 URL）被跳过；每个都是索引在 `problems` 里的一个问题，也是标准错误上的一条警告。`index.toml` 缺失或加载不了的索引是 `invalid`：它的条目一个都不用。其他索引照常读。
+坏文件只让它的条目失效。索引按 `lunar index check` 的方式加载，违反规则的条目（解析不了的文件、不一致的 `vendors/` 和 `derived/`、不被接受的 URL）被跳过。每个都是索引在 `problems` 里的一个问题，也是标准错误上的一条警告。`index.toml` 缺失或加载不了的索引是 `invalid`：它的条目一个都不用。其他索引照常读。
 
 ### 多个索引
 
 索引按条目的 URL 合并（规范化后不分大小写比较），不按 ID：
 
-- 第一个列出某 URL 的索引给出这个 vendor，包括它的 `id`、owner 和发布。之后列出该 URL 的索引只确认它的发布，记在 `also` 里。
+- 第一个列出某 URL 的索引给出这个 vendor，包括它的 `id`、owner 和发布。之后列出这个 URL 的索引只确认它的发布，记在 `also` 里。
 - 两个索引把同一个标签钉到两个不同的提交，就是冲突：两个提交都不用。冲突的发布被标出，选它是 `index.conflict`（退出码 4）。
 - 任何索引都能撤回（yank）一个发布，一个索引撤回的发布对所有索引都是撤回的。多个索引撤回的发布显示第一个索引的理由。
 - 两个索引为两个不同的仓库列出同一个 ID 时，这个 ID 有歧义：只给 ID 的命令以 `index.ambiguous`（退出码 4）停下并列出候选。再写上索引，`<index>/<id>`，如 `lunar/lunar-plugins`。未知的索引是 `index.not_found`，没读到的索引是 `index.unavailable`。
 
 ### 最新可用发布
 
-一个 vendor 的最新可用发布，是最新的、没被撤回、没有冲突，且不需要比当前 lunar 更新的 lunar 的发布（按 `derived/` 记录的它声明的 `lunar`）。只有可用的发布才会在不点名时被选中。`lunar vendor search` 把它显示为 `tag`，`lunar vendor info` 显示为 `latest`；vendor 没有可用发布时，它们改为描述最新的发布，这个字段为空。只有更新的 lunar 才读得了的更新发布，标为 `needs lunar <version>`。
+一个 vendor 的最新可用发布，是没被撤回、没有冲突、所需的 lunar 不比当前 lunar 新的发布里最新的一个（按 `derived/` 记录的它声明的 `lunar`）。只有可用的发布才会在不点名时被选中。`lunar vendor search` 把它显示为 `tag`，`lunar vendor info` 显示为 `latest`；vendor 没有可用发布时，它们改为描述最新的发布，这个字段为空。只有更新的 lunar 才读得了的更新发布，标为 `needs lunar <version>`。
 
 搜索接受若干词，每个词（不分大小写）都是 vendor 的某个 ID（任何索引里的）、名称或描述，或某个插件的名称或命令的一部分时，vendor 才匹配；这些由显示的那个发布声明。

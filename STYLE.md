@@ -1,7 +1,5 @@
 # Code and config format
 
-Chinese copy: [STYLE.zh-CN.md](STYLE.zh-CN.md).
-
 Follow these rules for Rust and TOML in this repository. Apply them when writing new code to avoid cleanup later. For kernel-side C, Rust, and TOML rules (in the vendor repository), see `STYLE.md` in `lunarkernel_vendor_oss`. Both repositories use the same TOML rules.
 
 ```sh
@@ -46,7 +44,7 @@ Before writing generated TOML (`lunar.lock`, a module set's `meta.toml`, and `so
 
 ## Documentation language
 
-- The documents under `docs/` have a directory per language: `docs/en/X.md` is in English, and its Chinese copy is `docs/zh-CN/X.md`, at the same path. Elsewhere, every `X.md` other than a `README.md` is in English, and its Chinese copy is `X.zh-CN.md` beside it. The line under the title of an English document links to its Chinese copy, which says the same in Chinese and keeps code, commands, and identifiers unchanged. Where the two differ, the English version wins. A commit that changes one updates the other.
+- The documents under `docs/` have a directory per language: `docs/en/X.md` is in English, and its Chinese copy is `docs/zh-CN/X.md`, at the same path. Elsewhere, every `X.md` other than a `README.md` is in English only and has no Chinese copy. The line under the title of a document under `docs/en/` links to its Chinese copy, which says the same in Chinese and keeps code, commands, and identifiers unchanged. Where the two differ, the English version wins. A commit that changes one updates the other.
 - Every `README.md` outside `docs/en/` and `docs/zh-CN/` holds both languages and has no `README.zh-CN.md`. `docs/README.md` is the index of the documents. A heading reads `<English> · <Chinese>`. Each English paragraph or list item ends with `<br>`, and the next line holds the same text in Chinese in `<sub>`, indented like the item. A table cell that has words reads `<English><br><sub><Chinese></sub>`. Code blocks appear once, in English.
 - The root `README.md` also has single-language copies, `docs/en/README.md` and `docs/zh-CN/README.md`, made from it: the English copy keeps the English text, and the Chinese copy puts the text of each `<sub>` in place of the English. Its language switcher, a line under the badges of the centered title block, links the three. Edit only the root `README.md`; `scripts/fmt.sh` rewrites the copies.
 - `scripts/fmt.sh` runs `scripts/check-doc-lang.py`: any Chinese character or full-width punctuation in an English document (`*.md` except `*.zh-CN.md` and the files under `docs/zh-CN/`) is an error. In a `README.md`, Chinese may stand only inside `<sub>`, after ` · ` in a heading and in the language switcher of the root README. With `--check`, a copy that differs from what the root `README.md` makes is also an error.

@@ -16,12 +16,12 @@ crates/
 
 `crates/` 下的目录名不带 `lunar-` 前缀，包名保留（`lunar-core`、`lunar-cli`、`lunar-plugin-api`、`lunar-style`）。
 
-`lunar-core` 的源文件按职责分在 `src/` 的子目录里（`infra/`、`source/`、`build/`、`kmi/`、`package/`、`image/`、`device/`、`qemu/`、`config/`、`ota/`），`lib.rs` 只声明这些顶层模块。下表第一列是相对 `crates/core/src/` 的路径（`mod` 指该目录的 `mod.rs`）：
+`lunar-core` 的源文件按职责分在 `src/` 的子目录里（`infra/`、`source/`、`build/`、`kmi/`、`package/`、`image/`、`device/`、`qemu/`、`config/`、`ota/`），`lib.rs` 只声明这些顶层模块。下表第一列是相对 `crates/core/src/` 的路径（`mod` 指这个目录的 `mod.rs`）：
 
 | 模块 | 内容 |
 | --- | --- |
 | `infra/home` | `LUNAR_HOME`；保证只往这里写 |
-| `config/` | `lunar.toml`、sources、toolchains、profiles 的数据模型和校验（未知字段报错，profile 与源的 flavor 必须一致） |
+| `config/` | `lunar.toml`、sources、toolchains、profiles 的数据模型和校验（写了未知字段会报错，profile 与源的 flavor 必须一致） |
 | `config/device` | `boards/` 的模型、读取和校验（ID 由路径推出、每层能写的键），按层合并，`device list / show`，profile 带 `device` 时构建用的合并后 profile（[板级分层](../reference/boards.md)） |
 | `source/constants` | 常量文件解析：shell、Starlark、5.10 的 `CLANG_PREBUILT_BIN` 路径形式 |
 | `source/manifest` | repo 格式 manifest 解析（project、path、revision、remote、linkfile） |
@@ -70,13 +70,13 @@ crates/
 | `infra/doctor` | 环境检查 |
 | `infra/report` | 事件和结果；人看的输出与 `--json` 共用一份数据 |
 
-先只拆这三个 crate，等边界稳定了再考虑拆分。
+先只拆这三个 crate，等边界稳定了再考虑继续拆。
 
 - workspace 用 resolver 3、edition 2024，`rust-version = "1.89"`，只用 stable 特性；`Cargo.lock` 入库。
 - 依赖：clap、serde、toml、serde_json、anyhow、thiserror、ureq（rustls）、base64、quick-xml、object（ELF 解析）、sha2、zip（固定 `=9.9.0`）、flate2（gzip 解压和打包，`default-features = false`、feature `zlib-rs`，纯 Rust，MIT OR Apache-2.0）。lz4 legacy 和 tar 自己实现，没有加依赖，也没有需要 C 库的依赖。以后的候选：xz2 / bzip2 / zstd（只在遇到那种压缩的固件时才加）、ratatui + crossterm。
 - git 操作直接调用 `git` 命令（浅拉和 worktree 支持比 libgit2 完整）。
 - 测试不联网：用 `tests/fixtures/` 里各源真实的常量文件、`gki_defconfig`、manifest；临时文件用 `CARGO_TARGET_TMPDIR`，不用 `/tmp`。
 
-开发环境也不影响全局：
+开发环境同样不影响全局：
 - `source scripts/env.sh` 把 `CARGO_HOME` 指到仓库内的 `.cargo-home/`、`TMPDIR` 指到 `.tmp/`，依赖缓存和临时文件都不出仓库目录（两者都在 `.gitignore` 里）。
-- 不放 `rust-toolchain.toml`，免得 rustup 往用户目录下载工具链；本地用已有的工具链，CI 用 stable 把关，两者的 clippy 规则有差异时以 CI 为准。
+- 不放 `rust-toolchain.toml`，免得 rustup 往用户目录下载工具链。本地用已有的工具链，CI 用 stable 把关，两者的 clippy 规则有差异时以 CI 为准。

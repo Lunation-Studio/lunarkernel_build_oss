@@ -1,7 +1,5 @@
 # Contributing
 
-Chinese copy: [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md).
-
 Thanks for helping with LunarKernel. This repository holds `lunar`, the build tool; kernel-side
 features live in the vendor repository, which has its own CONTRIBUTING.md.
 
@@ -31,8 +29,8 @@ features live in the vendor repository, which has its own CONTRIBUTING.md.
 - Keep one topic per pull request, and features and cleanups in separate commits.
 - When you change behavior, update the documents that describe it in the same pull request:
   [docs/en/spec/](docs/en/spec/) for contracts, [docs/en/cli.md](docs/en/cli.md) for commands, and the Chinese
-  copy of every English document you touch (`docs/zh-CN/` for the documents under `docs/en/`,
-  `X.zh-CN.md` elsewhere). A README.md holds both languages.
+  copy under `docs/zh-CN/` of every document you touch under `docs/en/`. A README.md holds both
+  languages; the other documents at the top of the repository are in English only.
   `scripts/fmt.sh` rewrites the copies of the root README.md under `docs/en/` and `docs/zh-CN/`.
 - Commit messages are in English: a subject `<area>: <what changed>` and a body that says why.
 

@@ -8,7 +8,7 @@
 
 一个源一个文件。源 id 在 ACK 上就是分支名；ogki 用 `<品牌>-<SoC>-<KMI 分支>`。
 
-项目的源就是它 `sources/` 目录里的那些：lunar 不回落到自己的源，profile 或板级用的源没有 `sources/<id>.toml` 报 `config.source_missing`。lunar 带每个 ACK 源的模板，都指向 AOSP kernel/common（build 仓的 `templates/project/sources/<id>.toml`，编进二进制；6.12 之前只带通用的 `android/abi_gki_aarch64` 符号列表）；`lunar init --source <id>` 把一份写进项目，之后像项目自己的文件一样改（vendor 符号列表、另一个 clang）。`lunar sources diff` 把项目的源和正在跑的 lunar 的模板对比，`--apply` 写入模板的值（[新建项目](project.md#新建项目)）。项目源写了模板在同一角色里用的 URL 就不用信任（[docs/zh-CN/spec/trust.md](../spec/trust.md)）。
+项目的源就是它 `sources/` 目录里的那些：lunar 不回落到自己的源，profile 或板级用的源没有 `sources/<id>.toml` 时报 `config.source_missing`。lunar 带每个 ACK 源的模板，都指向 AOSP kernel/common（build 仓的 `templates/project/sources/<id>.toml`，编进二进制；6.12 之前只带通用的 `android/abi_gki_aarch64` 符号列表）；`lunar init --source <id>` 把一份写进项目，之后像项目自己的文件一样改（vendor 符号列表、另一个 clang）。`lunar sources diff` 把项目的源和正在跑的 lunar 的模板对比，`--apply` 写入模板的值（[新建项目](project.md#新建项目)）。项目源写了模板在同一角色里用的 URL 就不用信任（[docs/zh-CN/spec/trust.md](../spec/trust.md)）。
 
 完整示例（android14-6.1）：
 
@@ -94,7 +94,7 @@ targets = ["Image"]
 
 字段说明：
 - `kernel`：内核主次版本，例如 `6.1`；完整版本（`6.1.x`）从检出的树里读。
-- `[repo]`：`kind = "git"` 是单个仓库，`tag_glob` 过滤可用的发布 tag。profile 的 tag 恰好匹配一个源的 glob 时，也会选中该源。见 [Profiles](profiles.md)。
+- `[repo]`：`kind = "git"` 是单个仓库，`tag_glob` 过滤可用的发布 tag。profile 的 tag 恰好匹配一个源的 glob 时，也会选中这个源。见 [Profiles](profiles.md)。
 - `[layout]`：
   - `constants`：版本常量所在的文件和格式。`clang_from` 用于没有 `CLANG_VERSION` 的老分支：从指定变量（clang 的路径）里截出版本号。
   - `kmi_generation_file`：`KMI_GENERATION` 不在 constants 里时才写；不写就从 constants 读。
@@ -241,7 +241,7 @@ kernel manifest 的分支都是 `common-<id>`。
 - prebuilts 的 clang 仓库主分支只剩 r522817、r530567、r536225、r547379，旧版本只在各自的 kernel-build 分支里。`master-kernel-build-2021` 有 r416183b，`main-kernel-build-2023` 有 r487747c，`main-kernel-2026` 有 r584948c；2022、2024、2025 三个分支未验证。所以工具链必须按 prebuilts 分支取，不能只看版本号。
 - 6.12、6.18 的 `gki_defconfig`：`RUST=y`、`ANDROID_BINDER_IPC_RUST=m`、`GENDWARFKSYMS=y`、`DEBUG_INFO_DWARF5=y`、`DEBUG_INFO_BTF=y`。
 - 6.12、6.18 的树里没有 `android/` 目录，厂商符号表在 `gki/aarch64/symbols/<厂商>`；5.10 到 6.6 在 `android/abi_gki_aarch64_<厂商>`。
-- ACK 已经有 android18-7.3。以后加分支 = 加一个 `sources/*.toml`，必要时加一个常量格式解析器。
+- ACK 已经有 android18-7.3。以后加分支，就是加一个 `sources/*.toml`，必要时加一个常量格式解析器。
 
 ogki 源（`kind = "manifest"`）示例，OnePlus 12（sm8650）：
 
@@ -338,7 +338,7 @@ projects = [
 
 ## toolchains.toml
 
-描述"组件从哪下载"，版本号和 prebuilts 分支来自源配置。每个项目都要有一份（没有报 `config.toolchains_missing`）；`lunar init` 用 build 仓的模板 `templates/project/toolchains.toml`（编进 lunar）写出它，`lunar sources diff` 拿它和模板对比。模板如下：
+描述"组件从哪下载"，版本号和 prebuilts 分支来自源配置。每个项目都要有一份（没有时报 `config.toolchains_missing`）；`lunar init` 用 build 仓的模板 `templates/project/toolchains.toml`（编进 lunar）写出它，`lunar sources diff` 拿它和模板对比。模板如下：
 
 ```toml
 [component]
@@ -396,7 +396,7 @@ host-sysroot = {
 
 ## 源码获取
 
-- ACK（`kind = "git"`）：一个 bare 仓库 `cache/git/<仓库键>.git`（仓库键由 URL 去掉协议和 `.git`、其余非字母数字字符换成 `_` 得到，例如 `android.googlesource.com_kernel_common`），每次只浅拉需要的 tag：`git fetch --depth=1 <url> refs/tags/<tag>:refs/tags/<tag>`，再 `git worktree add --detach work/<id>/src <commit>`。不同分支、不同 tag 共用一个仓库，工作树用完即删。tag 必须匹配 `repo.tag_glob`；`lunar fetch <源> [--tag <tag>]` 只填充 bare 仓库并把 tag 剥出的 commit 写进锁文件（`source`，已有记录的 commit 不一致就报错），`--worktree <build-id>` / `--remove-worktree <build-id>` 用来测试工作树的创建和删除。
+- ACK（`kind = "git"`）：一个 bare 仓库 `cache/git/<仓库键>.git`（仓库键由 URL 去掉协议和 `.git`、其余非字母数字字符换成 `_` 得到，例如 `android.googlesource.com_kernel_common`），每次只浅拉需要的 tag：`git fetch --depth=1 <url> refs/tags/<tag>:refs/tags/<tag>`，再 `git worktree add --detach work/<id>/src <commit>`。不同分支、不同 tag 共用一个仓库，工作树用完即删。tag 必须匹配 `repo.tag_glob`。`lunar fetch <源> [--tag <tag>]` 只填充 bare 仓库并把 tag 剥出的 commit 写进锁文件（`source`，已有记录的 commit 不一致就报错），`--worktree <build-id>` / `--remove-worktree <build-id>` 用来测试工作树的创建和删除。
 - `tag = "latest"`：用 `git ls-remote --tags` 按 `tag_glob` 过滤，按 `YYYY-MM_rN` 取最新，解析结果写进 `lunar.lock`。
 - manifest（`kind = "manifest"`）：读 repo 格式的 manifest（project、path、revision、remote、linkfile），只浅拉 `projects` 里列出的项目，按 manifest 的 path 摆放；每个项目解析到的 commit 写进锁文件。lunar 读 manifest 和单个文件走 raw.githubusercontent.com，不调用 GitHub API。
 - repos（`kind = "repos"`）：按列出的 url、revision、path 浅拉。

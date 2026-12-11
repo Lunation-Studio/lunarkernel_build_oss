@@ -34,7 +34,7 @@ trusted = [
 
 - `schema`：必填，`1`。
 - `trusted`：每个仓库一条。`url` 必填，写成规整后的形式 `host[:port]/path`（见下文）；写完整 URL，
-  例如 `https://github.com/Org/Repo.git`，是错误，消息会给出该写成的形式。`plugins` 是这个仓库带来的
+  例如 `https://github.com/Org/Repo.git`，是错误，消息会给出应该写成的形式。`plugins` 是这个仓库带来的
   插件最多能做的事：`none`（默认，lunar 不写出来）、`sandbox`、`network` 或 `host`，依次递增。它是
   `lunar.lock` 从这个仓库锁定的每个插件权限的上限（见[插件级别](#插件级别)）。`features = true` 允许这个
   仓库往内核构建里放代码，有特性的仓库需要它（见[有特性的仓库](#有特性的仓库)）；默认的 `false` 不写出来，
@@ -97,9 +97,9 @@ lunar 的 build 仓是 `lunar tool install` 编出钉住的 lunar 所用的仓�
 
 ## 插件级别
 
-vendor 在 `vendor.toml` 里列出的插件会锁进 `lunar.lock`，每个带着自己的权限（[vendor.md](vendor.md)）；
+vendor 在 `vendor.toml` 里列出的插件会锁进 `lunar.lock`，每个带着自己的权限（[vendor.md](vendor.md)）。
 只带插件的没有特性的 vendor 也一样（[插件](../reference/plugins.md)）。vendor 必须在 `trust.toml` 里（`kind` 为 `vendor`），
-它 URL 条目的 `plugins` 级别就是这种插件最多能做的事：`sandbox` 插件要 `sandbox` 或更高，
+它的 URL 条目的 `plugins` 级别就是这种插件最多能做的事：`sandbox` 插件要 `sandbox` 或更高，
 `network` 插件要 `network` 或 `host`，`host` 插件要 `host`。默认的 `none` 不允许这个仓库的任何插件。项目的
 插件（`[plugins] paths`）不需要级别：它们跟着项目本身来。`lunar plugin run --no-sandbox`
 在 bubblewrap 起不来时让 `sandbox` 或 `network` 插件在宿主上跑，vendor 的插件不管权限是什么，都要它的仓级别是
@@ -115,18 +115,18 @@ not isolated`。
 
 有特性的仓库往内核构建里放代码。这里指按单个提交锁定的 vendor（`lunar.toml` 里不写 `ref` 的条目）：
 `lunar` vendor（有没有 `vendor.toml` 都算），或读到的那个提交里根目录 `vendor.toml` 设了 `namespace` 的
-vendor；读不出种类的提交也算（`vendor.toml` 在但解析不了，或者没有克隆、克隆里没有这个提交）。
+vendor。读不出种类的提交也算（`vendor.toml` 在但解析不了，或者没有克隆、克隆里没有这个提交）。
 它的 C 源码和补丁进内核树，补丁能改内核的 Makefile，而 Makefile 在构建机上执行。所以它的 URL 条目除了在
 `trust.toml` 里，还要有 `features = true`。没有特性的 vendor（没有 `namespace`）只带插件，不需要这个标记。
 种类按仓库判断，所以下面的规则对每个有特性的仓库都成立，不只是 `lunar`。
 
 源码仓库 vendor（写了 `ref`、按 KMI 分支锁定的条目）也不需要这个标记，虽然它的模块组会编进内核：它的种类是在
-`lunar.toml` 里手写的（`ref`），不会随 `lunar vendor lock` 拿到的某个提交改变；加这样一个条目是改 `lunar.toml`，
+`lunar.toml` 里手写的（`ref`），不会随 `lunar vendor lock` 拿到的某个提交改变。加这样一个条目是改 `lunar.toml`，
 和它信任的 URL 一起审。这个标记防的是提交能带来的变化：只带插件的仓库变成有特性的，或有特性的仓库换了 URL。
 
 - 读 vendor。读有特性的仓库的命令，在它 `lunar.toml` 条目的 URL 没有 `features = true` 时以
   `trust.unconfirmed` 停下：为构建暂存 vendor、`lunar vendor list` 和 `lunar vendor check`（读本地克隆或
-  `--vendor-dir`，后者当作 vendor `lunar` 读），为它的插件或 vendor 图读锁定的提交（`lunar vendor add`、`vendor update` 和 `vendor remove` 在取数和确认之前在那里读的声明和 `requires` 也算，`lunar` 的也算；这几处核的是 `lunar.lock` 锁定该提交时所用的 URL，`lunar.toml` 现在写的是另一个 URL 时 `at` 是 `lunar.lock: vendor <id>`；没有克隆或没有锁定提交时先报各自的错误，不要这个标记；已列的 vendor 在现有的提交上读不出种类时当作有特性的仓库；`vendor update` 不读它要挪的 vendor 的旧提交，除非那是 `lunar.toml` 仍写着该 URL 的有特性仓库（`lunar` 的只在 `lunar.lock` 有带 `scope` 的插件行时读）；`lunar.lock` 里还留着某个 vendor 的行、而 `vendor add` 或 `vendor update` 要添加这个 vendor 时，那一行的提交什么都不读；`vendor remove` 删掉的那个 vendor，被拒只是一行 `note:`），以及为核对构建的扫描记录和 inspect 记录读
+  `--vendor-dir`，后者当作 vendor `lunar` 读），为它的插件或 vendor 图读锁定的提交（`lunar vendor add`、`vendor update` 和 `vendor remove` 在取数和确认之前在那里读的声明和 `requires` 也算，`lunar` 的也算；这几处核的是 `lunar.lock` 锁定该提交时所用的 URL，`lunar.toml` 现在写的是另一个 URL 时 `at` 是 `lunar.lock: vendor <id>`。没有克隆或没有锁定提交时先报各自的错误，不要这个标记。已列的 vendor 在现有的提交上读不出种类时当作有特性的仓库。`vendor update` 不读它要挪的 vendor 的旧提交，除非那是 `lunar.toml` 仍写着该 URL 的有特性仓库（`lunar` 的只在 `lunar.lock` 有带 `scope` 的插件行时读）；`lunar.lock` 里还留着某个 vendor 的行、而 `vendor add` 或 `vendor update` 要添加这个 vendor 时，那一行的提交什么都不读。`vendor remove` 删掉的那个 vendor，被拒只是一行 `note:`），以及为核对构建的扫描记录和 inspect 记录读
   `lunar` 的克隆（`lunar package`、`lunar device verify`）。`at` 是
   `lunar.toml: vendor <id>`，消息写 `<url> puts code into the kernel build, but trust.toml has no features = true for it`，
   `next` 是 `lunar trust add '<url>' --features`。加载项目时不核这一条，因为仓库的种类写在它的文件里。
@@ -151,9 +151,9 @@ vendor；读不出种类的提交也算（`vendor.toml` 在但解析不了，或
 `lunar.lock` 存在但解析不了（比如版本不支持）时，命令先以 `lock.invalid` 停下，所以不会漏掉检查。
 有来源不在就以 `trust.unconfirmed` 停下：`at` 指第一个写在哪（`lunar.toml: vendor lunar`、
 `lunar.lock: external qcom-msm-6.1`、`sources/<id>.toml: repo.url`），消息列出全部，`next` 给出每个的
-`lunar trust add '<url>'` 命令，URL 按 shell 加了引号。锁定插件的权限超过其仓库条目的 `plugins` 级别时，
+`lunar trust add '<url>'` 命令，URL 按 shell 加了引号。锁定插件的权限超过它的仓库条目的 `plugins` 级别时，
 命令同样停下（`at` 是 `lunar.lock: plugin <名>`，消息写 `permission network (from vendor:lunar) is over
-plugins = "sandbox" of <url> in trust.toml`），`next` 里的命令末尾带 `--plugins <级别>`，即这个仓库锁定插件里
+plugins = "sandbox" of <url> in trust.toml`），`next` 里的命令末尾带 `--plugins <级别>`，也就是这个仓库锁定插件里
 最高的权限。项目的同名插件覆盖掉的锁定插件从不运行，所以它这一行不让命令停下，下一次
 `lunar vendor lock` 会删掉它（读不了 vendor 的插件时，这一行照样算）。没有跳过检查的选项，CI 里也一样核。因为
 `lunar.toml` 也核，`lunar external lock` 这样的命令会在连上没人信任过的 URL 之前停下。
@@ -170,8 +170,8 @@ URL 在其角色里不是 lunar 默认地址的条目：`vendor` 按 ID（按 KM
 `sources/<id>.toml` 的）的 `source` 钉按 ID 和 `ref`，`toolchain` 按组件、`ref`、`subdir` 和仓库，
 `[ak3]`，按名字比较的 `plugin`，以及指向 lunar 自己以外的 build 仓的 `[lunar]`。每处变化是这几种之一：新增、换提交、换 ref（`external`、`devices`、
 `[ak3]` 或按分支锁定的 `vendor` 锁的 `ref` 变了，提交相同也算）、换 URL（写法不同就算；插件指换了 vendor 或仓库，或它们的 URL）、换目录
-（插件从别的目录读）、换权限（插件以别的权限锁定）、删除。`[lunar]` 改指这样的仓库时有一行（种类 `tool`）：新增、换 URL、换提交，或没变但仓库的条目低于 `plugins = "host"`；它和插件一样要确认和信任，级别是 `host`。插件的权限超过其仓库条目的 `plugins` 级别，或仓库
-没有条目时，这一行也要确认。新 lock 里的每个插件都这样核：没变的插件条目超过其仓库级别（级别后来调低了）时
+（插件从别的目录读）、换权限（插件以别的权限锁定）、删除。`[lunar]` 改指这样的仓库时有一行（种类 `tool`）：新增、换 URL、换提交，或没变但仓库的条目低于 `plugins = "host"`；它和插件一样要确认和信任，级别是 `host`。插件的权限超过它的仓库条目的 `plugins` 级别，或仓库
+没有条目时，这一行也要确认。新 lock 里的每个插件都这样核：没变的插件条目超过它的仓库级别（级别后来调低了）时
 也列一行，标 `!`，提交写成 `= <提交>`，所以写 lock 时不会不经确认就把它带过去。锁里的 `ref` 带控制字符是 `lock.invalid`；
 列变化时 ID、ref 和 `from` 跟 URL 一样，可打印 ASCII 以外的字符转义。
 
@@ -188,7 +188,7 @@ lock 时不会不带这个标记就把有特性的仓库带过去。别的写 lo
 这一行照样要过这道确认：先把它的提交核在 URL 的 `main` 分支上，再在终端里问，答 `y` 只写 `trust.toml`；没有终端
 时以 `trust.unconfirmed` 停下。
 
-`features = true` 只给这次运行核过（提交在这一行所锁的 URL 的 `main` 分支上）的行；别的行不问就拒绝
+`features = true` 只给这次运行核过（提交在这一行所锁的 URL 的 `main` 分支上）的行。别的行不问就拒绝
 （`trust.unconfirmed`："was not checked on the main branch of its URL in this run"，重跑命令即可）。新来源和插件
 级别在 `lunar.lock` 之前写进 `trust.toml`，但终端询问期间 `trust.toml` 变了时不覆盖它：命令什么都不写，以
 `trust.unconfirmed` 停下（"trust.toml changed while lunar asked"，重跑命令即可），所以期间被删的条目不会回来。
@@ -203,13 +203,13 @@ lock 时不会不带这个标记就把有特性的仓库带过去。别的写 lo
 - 在终端里（stdin 和 stderr 都是终端，且没给 `--json`）：lunar 把变化打到 stderr，每处一行，列出
   种类、来源及其规整后的 URL、原样的 URL（可打印 ASCII 以外的字符转义）、新旧提交（7 位）、`from`、
   插件的权限（`network (upgrade from sandbox)`、`host (not isolated)`；插件的来源还写出它的目录），URL 不在
-  `trust.toml` 里的标 `new source`，插件超过其仓库级别的标 `needs plugins = "<级别>" in trust.toml`，条目缺
+  `trust.toml` 里的标 `new source`，插件超过它的仓库级别的标 `needs plugins = "<级别>" in trust.toml`，条目缺
   `features = true` 的有特性仓库标 `puts code into the kernel build: needs features = true in trust.toml`，
   并在后面为每个这样的 URL 打一行 `<url> puts code into the kernel build`，然后问一次 `[y/N]`（例如
   `Write lunar.lock and add features = true to trust.toml? [y/N]`）。答 `y` 就写 lock，把新来源以
   `plugins = "none"`（或它锁定的插件需要的级别）加进 `trust.toml`，把已有条目的级别提到它的插件需要的级别，
   并给每个这样的有特性仓库的条目加上 `features = true`。答别的就什么都不写，以 `trust.declined` 停下。
-- 没有终端（CI、云端会话、`--json`）：新增或改动的条目里有 URL 不在 `trust.toml` 的，或插件权限超过其
+- 没有终端（CI、云端会话、`--json`）：新增或改动的条目里有 URL 不在 `trust.toml` 的，或插件权限超过它的
   仓库级别的、或插件需要上面两种确认之一时，或有特性的仓库没有 `features = true` 时，lunar 什么都不写，以
   `trust.unconfirmed` 停下，并给出每个来源的 `lunar trust add '<url>'` 命令（插件需要时带
   `--plugins <级别>`，有特性的仓库带 `--features`）。改动的 URL
@@ -225,7 +225,7 @@ lock 时不会不带这个标记就把有特性的仓库带过去。别的写 lo
 ## `lunar trust init`
 
 `lunar trust init` 按 `lunar trust list` 列出的来源写一个新的 `trust.toml`，文件已存在时拒绝
-（`trust.exists`）。在终端里它先列出这些来源，问一次 `[y/N]`；不答 `y` 就什么都不写
+（`trust.exists`）。在终端里它先列出这些来源，问一次 `[y/N]`。不答 `y` 就什么都不写
 （`trust.declined`）。`lunar.lock` 锁定了某仓库的插件时，这个仓库的 `plugins` 取这些插件里最高的权限；
 清单的 `PLUGINS` 列写出这个级别（host 写成 `host (not isolated)`，并附上[插件级别](#插件级别)里的说明）。
 在 `lunar.lock` 锁定的提交里是有特性仓库的（`lunar`，或那个提交里 `vendor.toml` 设了 `namespace` 的 vendor），
@@ -247,13 +247,13 @@ lock 时不会不带这个标记就把有特性的仓库带过去。别的写 lo
 
 ## `build.json` 里的记录
 
-`build.json` 记下 `trust`：这次构建可能用到、需要信任的来源，写成 `{ kind, url, from }`；用到的 vendor 的锁定插件写成
+`build.json` 记下 `trust`：这次构建可能用到、需要信任的来源，写成 `{ kind, url, from }`。用到的 vendor 的锁定插件写成
 `{ kind = "plugin", url, from, name, permission }`。它们是
 `lunar.toml` 列出的 vendor、external 和机型数据仓（还留在 `lunar.lock` 里、`lunar.toml` 已经删掉的
 条目，以及 `lunar.toml` 已把同一 ID 改指别的仓库的 vendor、external 锁条目，都不算用到）、项目提供时这次构建自己的源、用到的工具链仓库、`[ak3] repo` 和 `[qemu] busybox_url`，
 各自在其角色里是 lunar 默认地址的除外。同一种类、规整后相同的 URL（插件还要名字相同）只列一次，URL 取 `lunar.toml` 的写法
 （只有 lock 写了的来源取 lock 的）。构建只用 lunar 默认地址时这个列表为空。插件取这次构建暂存的每个有特性仓库的（lunar 的和别的），
-各记在自己的仓库下：`from` 是 `vendor:<条目 ID>`，URL 是该条目的。读锁定提交的仓库是 `lunar.lock` 给它锁定的插件（命令读一次的那份锁）；
+各记在自己的仓库下：`from` 是 `vendor:<条目 ID>`，URL 是这个条目的。读锁定提交的仓库是 `lunar.lock` 给它锁定的插件（命令读一次的那份锁）；
 给了 `--vendor-dir` 的仓库是它工作树里 `vendor.toml` 声明的插件，权限取各自
 `plugin.toml` 的（读不了的声明，或 `vendor.toml`、`plugin.toml` 要经链接才到、不是普通文件的，不列，并给出警告）。被项目插件覆盖的插件不列。
 插件在暂存 vendor 时、构建开始前读一次，所以长构建期间改工作树不影响它们。不暂存 vendor 的构建（比如基线）不列插件。
@@ -262,7 +262,7 @@ lock 时不会不带这个标记就把有特性的仓库带过去。别的写 lo
 
 ## 插件来源
 
-信任一个 URL，说明不了只有本地克隆有的提交。`lunar vendor lock` 写入权限为 `network` 或 `host` 的插件行、而旧锁里没有同名、同 vendor URL、同提交、权限不低于它的行时，核对锁定的提交在 `lunar.toml` 里那个 URL 的 `main` 分支上：远端 `refs/heads/main` 等于它，或它是远端 `main` 的祖先（在新建的 bare 仓里判，git 环境是干净的，克隆里的东西伪造不了历史；git 用 `insteadOf` 改写的 URL 查不了）。在 `main` 上的只打一行 `note:`（"on <url> main"）。不在 `main` 上或查不了（比如断网）的提交要在终端确认，没有终端就以 `trust.unconfirmed` 拒绝（"commit X is not on the main branch of <url> (or could not be checked); its network or host plugins would run code that the trusted URL does not have"）；`lunar trust add` 确认不了它，只能在终端确认，或先让这个提交进入那个 `main`。`lunar plugin run --no-sandbox` 在把 vendor 的插件放到宿主上之前再核一次，核不上就拒绝，不问。
+信任一个 URL，说明不了只有本地克隆有的提交。`lunar vendor lock` 写入权限为 `network` 或 `host` 的插件行、而旧锁里没有同名、同 vendor URL、同提交、权限不低于它的行时，核对锁定的提交在 `lunar.toml` 里那个 URL 的 `main` 分支上：远端 `refs/heads/main` 等于它，或它是远端 `main` 的祖先（在新建的 bare 仓里判，git 环境是干净的，克隆里的东西伪造不了历史；git 用 `insteadOf` 改写的 URL 查不了）。在 `main` 上的只打一行 `note:`（"on <url> main"）。不在 `main` 上或查不了（比如断网）的提交要在终端确认，没有终端就以 `trust.unconfirmed` 拒绝（"commit X is not on the main branch of <url> (or could not be checked); its network or host plugins would run code that the trusted URL does not have"）。`lunar trust add` 确认不了它，只能在终端确认，或先让这个提交进入那个 `main`。`lunar plugin run --no-sandbox` 在把 vendor 的插件放到宿主上之前再核一次，核不上就拒绝，不问。
 
 每次核对都拒绝 HTTP 重定向，不管用户的 git 配置对这个 URL 怎么写。所以会重定向的 URL（比如改过名的仓库的旧
 URL）核不了，哪怕 `git clone` 能跟过去：原因写的是仓库 "could not be reached, or it redirects to another
@@ -279,7 +279,7 @@ URL"。把它重定向到的 URL 写进 `lunar.toml`，并信任那个 URL。
 
 ## 插件的作用范围
 
-vendor 插件作用在依赖它的 vendor 的 vendor 上，并选它的 vendor 所依赖的 vendor 的特性；两者都可能在别的仓库里（[插件](../reference/plugins.md#作用范围)）。`lunar.lock` 在它的 `plugin` 行的 `scope` 数组里记下这一点：插件作用在其上的、不在自己仓库里的有特性的 vendor 的 ID（它的钩子为它们运行，或它的键选它们的特性）。没有特性的 vendor 没有自己的有特性仓库，所以它的插件作用到的每个有特性的 vendor 都算；lunar 仓库或别的有特性仓库的插件算其余每个仓库的 vendor。没有 `scope` 的插件不作用在别的仓库上；只有 lunar 仓库、也没有无特性 vendor 的项目里，哪一行都没有 `scope`。锁是批准记录：改 `lunar.lock` 里 `scope` 的人要像改 `trust.toml` 一样被评审。`lunar vendor lock` 用锁定的提交算 `scope`，变宽时要上面说的确认；`lunar vendor check` 和 `lunar check --all` 的 `lock` 节用 `lunar.lock` 和锁定的提交（从本地克隆读，不用工作树）重新算，`scope` 不同的行，变宽变窄都报 `vendor.lock_mismatch`；锁定的提交读不到时，`lunar vendor check` 给 `N-UNCHECKED` 提示，`lock` 节标为 `unavailable`（[commands.md](commands.md#lunar-check---all)）。只有 lunar 的仓库时，不是没有特性的 vendor 的行不对照声明检查，只需 `scope` 为空。构建和 `lunar plugin list`、`show` 要求插件守它的锁行，不论插件是锁定的还是从 `--vendor-dir` 树就地读的：将作用在别的仓库的 vendor 上的插件，只有当 `lunar.lock` 有它这个名字、来自它自己条目（`from`）且在该条目 URL 下的锁行，这一行记了每个这样的 vendor，并且每个都和在 `lunar.lock` 锁定提交上一样属于同一个仓库（照上面的读法，每个命令只读一次，且只在有插件作用到别的仓库时读）时才可用。只有 lunar 的仓库时（它的 vendor 和没有特性的 vendor，没有哪个种类读不出），一个提交都不读：每个这样的 vendor 所在仓库在 `lunar.lock` 里的行，URL 必须是 `lunar.toml` 现在给它条目的 URL。`lunar.toml` 里某个仓库换了 URL 之后，这种插件一直不可用，直到 `lunar vendor lock` 把这个仓库锁到新 URL、作用范围重新确认。否则不可用（`plugin.not_locked`；钩子不运行，键不注册，所以 profile 写了它的键就以 `config.invalid` 失败，说明里带 `plugin.not_locked` 的文字）；工作树里的插件绝不沿用别的仓库同名插件的锁行。范围变小在这里没关系。和它作用的 vendor 在同一个仓库里的插件不需要确认：能改一个 vendor 的 `requires` 的人也能改它的插件代码。
+vendor 插件作用在依赖它的 vendor 的 vendor 上，并选它的 vendor 所依赖的 vendor 的特性。两者都可能在别的仓库里（[插件](../reference/plugins.md#作用范围)）。`lunar.lock` 在它的 `plugin` 行的 `scope` 数组里记下这一点：插件作用在其上的、不在自己仓库里的有特性的 vendor 的 ID（它的钩子为它们运行，或它的键选它们的特性）。没有特性的 vendor 没有自己的有特性仓库，所以它的插件作用到的每个有特性的 vendor 都算；lunar 仓库或别的有特性仓库的插件算其余每个仓库的 vendor。没有 `scope` 的插件不作用在别的仓库上。只有 lunar 仓库、也没有无特性 vendor 的项目里，哪一行都没有 `scope`。锁是批准记录：改 `lunar.lock` 里的 `scope` 要像改 `trust.toml` 一样评审。`lunar vendor lock` 用锁定的提交算 `scope`，变宽时要上面说的确认；`lunar vendor check` 和 `lunar check --all` 的 `lock` 节用 `lunar.lock` 和锁定的提交（从本地克隆读，不用工作树）重新算，`scope` 不同的行，变宽变窄都报 `vendor.lock_mismatch`。锁定的提交读不到时，`lunar vendor check` 给 `N-UNCHECKED` 提示，`lock` 节标为 `unavailable`（[commands.md](commands.md#lunar-check---all)）。只有 lunar 的仓库时，不是没有特性的 vendor 的行不对照声明检查，只需 `scope` 为空。构建和 `lunar plugin list`、`show` 要求插件守它的锁行，不论插件是锁定的还是从 `--vendor-dir` 树就地读的：将作用在别的仓库的 vendor 上的插件，只有当 `lunar.lock` 有它这个名字、来自它自己条目（`from`）且在该条目 URL 下的锁行，这一行记了每个这样的 vendor，并且每个都和在 `lunar.lock` 锁定提交上一样属于同一个仓库（照上面的读法，每个命令只读一次，且只在有插件作用到别的仓库时读）时才可用。只有 lunar 的仓库时（它的 vendor 和没有特性的 vendor，没有哪个种类读不出），一个提交都不读：每个这样的 vendor 所在仓库在 `lunar.lock` 里的行，URL 必须是 `lunar.toml` 现在给它条目的 URL。`lunar.toml` 里某个仓库换了 URL 之后，这种插件一直不可用，直到 `lunar vendor lock` 把这个仓库锁到新 URL、作用范围重新确认。否则不可用（`plugin.not_locked`；钩子不运行，键不注册，所以 profile 写了它的键就以 `config.invalid` 失败，说明里带 `plugin.not_locked` 的文字）。工作树里的插件绝不沿用别的仓库同名插件的锁行。范围变小在这里没关系。和它作用的 vendor 在同一个仓库里的插件不需要确认：能改一个 vendor 的 `requires` 的人也能改它的插件代码。
 
 ## 已知局限
 
@@ -296,13 +296,13 @@ vendor 插件作用在依赖它的 vendor 的 vendor 上，并选它的 vendor �
   `http.<url>.followRedirects` 照样生效。
 - 40 位十六进制的 `ref` 当作提交用。GitHub 通过每个仓库的 URL 提供整个 fork 网络的提交，所以已信任
   GitHub URL 上的这种 ref 可能解析到只有某个 fork 才有的提交。
-- vendor 的本地克隆提供锁定提交的对象；lunar 不核这个克隆是不是从 vendor URL 抓来的。
+- vendor 的本地克隆提供锁定提交的对象，lunar 不核这个克隆是不是从 vendor URL 抓来的。
 - `scripts/module-layer/fetch.py` 和 `scripts/check-pins.py`（只留给 build 仓自己的模块层来源，即 `scripts/module-layer/sources.toml`）单独运行，读这些来源，不核 `trust.toml`。`lunar check --all` 在信任检查之后自己核 `lunar.lock` 的钉。
 - `plugins` 级别按仓库，不按插件：为一个插件提级，就允许这个仓库的每个插件做到这一级。`host` 插件不隔离地
   运行，和 host 执行器上的构建一样。
 - 给 vendor 某一级信任，也就在这一级信任它的 Rust 插件的编译：`lunar plugin run` 会编译它们，构建脚本和
-  过程宏按插件的隔离运行（`host` 在宿主上）。它们的 Cargo 依赖来自插件自己的 `Cargo.lock` 写的 URL；
-  `lunar plugin fetch` 在网络沙箱里取；没有特性的 vendor 里有 `host` 的 Rust 插件时在宿主上取（`lunar` 的插件看它自己是不是 `host`）。信任覆盖 vendor 本身，
+  过程宏按插件的隔离运行（`host` 在宿主上）。它们的 Cargo 依赖来自插件自己的 `Cargo.lock` 写的 URL。
+  `lunar plugin fetch` 在网络沙箱里取。没有特性的 vendor 里有 `host` 的 Rust 插件时在宿主上取（`lunar` 的插件看它自己是不是 `host`）。信任覆盖 vendor 本身，
   不覆盖这些 URL。
 - 交给钉住的 lunar 只运行 `lunar tool install` 记在项目之外、SHA-256 相符的二进制（[commands.md](commands.md#交给钉住的-lunar)）。有人不经安装放进项目 `.lunar/tool/` 的二进制从不运行。
 - `lunar.lock [lunar] url` 里过时的 fork URL 会挡住 `lunar lock --tool`，它写之前先核信任。恢复办法：`lunar trust add '<url>' --plugins host`，或手工改 `lunar.lock` 里的 `[lunar] url`。

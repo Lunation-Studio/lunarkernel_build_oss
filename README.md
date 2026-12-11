@@ -40,7 +40,7 @@ cd ../my-project
 ```
 
 Then name the vendor and add a profile in `my-project`, and run the checks and a build plan there with `../lunarkernel_build_oss/target/debug/lunar`. [Getting started](docs/en/guide/getting-started.md) walks through each step.<br>
-<sub>然后在 `my-project` 里写上 vendor、加一个 profile，在那里用 `../lunarkernel_build_oss/target/debug/lunar` 跑检查、看构建计划。每一步见[上手](docs/zh-CN/guide/getting-started.md)。</sub>
+<sub>然后在 `my-project` 里写上 vendor、加一个 profile，在那里用 `../lunarkernel_build_oss/target/debug/lunar` 跑检查、看构建计划。每一步见[快速上手](docs/zh-CN/guide/getting-started.md)。</sub>
 
 ### Install · 安装
 
@@ -81,7 +81,7 @@ Run `lunar check --all` in the project before you submit a change.<br>
   <sub>没有节失败时退出码为 0。某节缺工具时报 `unavailable`，并附 `tool.missing` 安装提示。全部开发工具见 `lunar doctor`。</sub>
 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes the rest of the workflow, and [STYLE.md](STYLE.md) the code and TOML format.<br>
-<sub>其余流程见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)，代码和 TOML 格式见 [STYLE.zh-CN.md](STYLE.zh-CN.md)。</sub>
+<sub>其余流程见 [CONTRIBUTING.md](CONTRIBUTING.md)，代码和 TOML 格式见 [STYLE.md](STYLE.md)（都只有英文版）。</sub>
 
 ## Directories · 目录
 
@@ -105,13 +105,13 @@ docs/                 Documentation, in docs/en/ and docs/zh-CN/
 
 | Document<br><sub>文档</sub> | Contents<br><sub>内容</sub> |
 | --- | --- |
-| [Overview](docs/en/guide/overview.md)<br><sub>[概览](docs/zh-CN/guide/overview.md)</sub> | What lunar builds, how a build runs and how the repositories divide the work.<br><sub>lunar 构建什么、一次构建怎么走、各仓库怎么分工。</sub> |
-| [Getting started](docs/en/guide/getting-started.md)<br><sub>[上手](docs/zh-CN/guide/getting-started.md)</sub> | Set up the repositories, build lunar and run the first checks and builds.<br><sub>准备仓库、编出 lunar，跑第一次检查和构建。</sub> |
+| [Overview](docs/en/guide/overview.md)<br><sub>[概览](docs/zh-CN/guide/overview.md)</sub> | What lunar builds, how a build runs and how the repositories divide the work.<br><sub>lunar 能构建什么、一次构建是怎么跑完的，以及几个仓库各管什么。</sub> |
+| [Getting started](docs/en/guide/getting-started.md)<br><sub>[快速上手](docs/zh-CN/guide/getting-started.md)</sub> | Set up the repositories, build lunar and run the first checks and builds.<br><sub>准备好仓库，编译 lunar，跑通第一次检查和构建。</sub> |
 | [Reference](docs/en/reference/)<br><sub>[参考](docs/zh-CN/reference/)</sub> | Project files, feature format, builds, KMI checks, versions, packaging, validation and plugins.<br><sub>项目文件、特性格式、构建、KMI 检查、版本、打包、验证和插件。</sub> |
 | [Command reference](docs/en/cli.md)<br><sub>[命令参考](docs/zh-CN/cli.md)</sub> | Every command and its options.<br><sub>全部命令及选项。</sub> |
 | [Specifications](docs/en/spec/)<br><sub>[规范](docs/zh-CN/spec/)</sub> | Stable contracts: inspection commands and their JSON, error codes, `vendor.toml`, exemption entries, module groups and source trust (`trust.toml`).<br><sub>稳定契约：查询类命令及其 JSON、错误码、`vendor.toml`、豁免条目、模块组和来源信任（`trust.toml`）。</sub> |
-| [Contributing](CONTRIBUTING.md)<br><sub>[参与贡献](CONTRIBUTING.zh-CN.md)</sub> | How to set up, check and submit a change.<br><sub>怎么准备环境、检查和提交改动。</sub> |
-| [Code and configuration format](STYLE.md)<br><sub>[代码与配置格式](STYLE.zh-CN.md)</sub> | Rust, TOML and documentation format rules.<br><sub>Rust、TOML 和文档的格式规则。</sub> |
+| [Contributing](CONTRIBUTING.md)<br><sub>[参与贡献](CONTRIBUTING.md)（英文）</sub> | How to set up, check and submit a change.<br><sub>怎么准备环境、检查和提交改动。</sub> |
+| [Code and configuration format](STYLE.md)<br><sub>[代码与配置格式](STYLE.md)（英文）</sub> | Rust, TOML and documentation format rules.<br><sub>Rust、TOML 和文档的格式规则。</sub> |
 
 The maintainers provide `lunar publish` through an unpublished command plugin for their own releases.<br>
 <sub>`lunar publish` 由维护者自用的命令插件提供，这个插件不公开。</sub>
