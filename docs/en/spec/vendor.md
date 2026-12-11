@@ -1,7 +1,6 @@
 # Vendor repositories
 
 Status: schema 1, pre-1.0 (`0.x` releases may change it; each change comes with a migration path).
-Chinese copy: [vendor.md](../../zh-CN/spec/vendor.md).
 
 A *vendor* is a git repository of LunarKernel features, or, as a *vendor without features*, of build pipeline plugins only ([below](#vendors-without-features)). The build project (`lunar.toml`) says
 where each vendor is fetched from; the vendor says what it is in a `vendor.toml` at its root.

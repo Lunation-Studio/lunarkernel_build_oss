@@ -1,7 +1,5 @@
 # 内核源码与工具链
 
-英文原文：[sources.md](../../en/reference/sources.md)，两者不一致时以英文版为准。
-
 `lunar` 怎么描述内核源码和它的工具链、怎么获取它们，包括 ogki 源码。
 
 ## sources/\<id\>.toml

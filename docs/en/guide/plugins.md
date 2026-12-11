@@ -1,7 +1,5 @@
 # Writing your first plugin
 
-Chinese copy: [plugins.md](../../zh-CN/guide/plugins.md).
-
 A plugin is a program that lunar runs against a finished build: a check that does not need to run on
 every build, such as a stress test or a benchmark. lunar gives it the build in `context.json` and
 reads its verdict from `result.json`. This page writes one, runs it and shows what to change.

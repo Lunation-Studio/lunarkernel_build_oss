@@ -1,7 +1,5 @@
 # Kernel sources and toolchains
 
-Chinese copy: [sources.md](../../zh-CN/reference/sources.md).
-
 How `lunar` describes a kernel source and its toolchain, and how it fetches them, including ogki sources.
 
 ## sources/\<id\>.toml

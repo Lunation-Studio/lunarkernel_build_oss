@@ -1,7 +1,5 @@
 # 验证
 
-英文原文：[validation.md](../../en/reference/validation.md)，两者不一致时以英文版为准。
-
 真机原厂模块集、静态模块检查、QEMU 检查和读取内核镜像。
 
 ## 提取与保管真机模块

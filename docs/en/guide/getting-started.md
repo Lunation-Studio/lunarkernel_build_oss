@@ -1,7 +1,5 @@
 # Getting started
 
-Chinese copy: [getting-started.md](../../zh-CN/guide/getting-started.md).
-
 Build lunar from `lunarkernel_build_oss` and use it on your own project. Keep the tool checkout,
 the `lunarkernel_vendor_oss` feature checkout and your `my-project` directory side by side.
 

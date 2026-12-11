@@ -1,7 +1,5 @@
 # Profile
 
-英文原文：[profiles.md](../../en/reference/profiles.md)，两者不一致时以英文版为准。
-
 构建 profile（`profiles/<name>.toml`）的格式。
 
 一次"构建什么"的完整描述。示例（`profiles/gki-android14-6.1.toml`）：

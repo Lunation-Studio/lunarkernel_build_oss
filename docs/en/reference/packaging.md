@@ -1,7 +1,5 @@
 # AnyKernel3 packaging
 
-Chinese copy: [packaging.md](../../zh-CN/reference/packaging.md).
-
 How `lunar` packages a build as an AnyKernel3 (AK3) zip.
 
 ## Upstream and revision pinning

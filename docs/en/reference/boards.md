@@ -1,7 +1,5 @@
 # Board layers
 
-Chinese copy: [boards.md](../../zh-CN/reference/boards.md).
-
 The SoC, OEM, OS version, device and stock firmware layers under `boards/`.
 
 A device's features, config values, the keys of plugins (such as the block lists of our vendor's module blocklist plugin), and reserved fields used by stock modules are split across the board layers under `boards/`, with a separate table per KMI branch. Profiles cover only building and packaging. If `boards/` is absent, there are no device definitions. All tables reject unknown fields (`config/device.rs`).

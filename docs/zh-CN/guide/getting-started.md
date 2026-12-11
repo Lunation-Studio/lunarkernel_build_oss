@@ -1,7 +1,5 @@
 # 快速上手
 
-英文原文：[getting-started.md](../../en/guide/getting-started.md)，两者不一致时以英文版为准。
-
 这一篇从 `lunarkernel_build_oss` 编出 lunar，再用它构建你自己的项目。工具仓、存放特性的 `lunarkernel_vendor_oss` 仓和你的项目目录 `my-project` 放在同一个父目录下。
 
 ## 需要的工具

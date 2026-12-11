@@ -1,7 +1,5 @@
 # Validation
 
-Chinese copy: [validation.md](../../zh-CN/reference/validation.md).
-
 Stock module sets from real devices, static module checks, QEMU checks and reading kernel images.
 
 ## Extracting and storing modules from real devices

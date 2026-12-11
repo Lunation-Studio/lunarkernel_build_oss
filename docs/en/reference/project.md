@@ -1,7 +1,5 @@
 # Projects and lunar.toml
 
-Chinese copy: [project.md](../../zh-CN/reference/project.md).
-
 The repositories and directories that a project uses, the runtime directory and the global settings in `lunar.toml`.
 
 ## This repository

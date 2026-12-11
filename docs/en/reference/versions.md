@@ -1,7 +1,5 @@
 # Versions
 
-Chinese copy: [versions.md](../../zh-CN/reference/versions.md).
-
 Product versions, kernel version strings (`uname -r`), filenames and tags.
 
 ## Product version

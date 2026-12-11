@@ -1,7 +1,5 @@
 # Build
 
-Chinese copy: [build.md](../../zh-CN/reference/build.md).
-
 The isolated build environment, how features are integrated into a kernel tree, and the build pipeline.
 
 ## Isolated build environment

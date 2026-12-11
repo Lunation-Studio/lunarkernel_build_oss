@@ -1,6 +1,6 @@
 # Exemption entries (`allow/`)
 
-Status: started; pre-1.0. Chinese copy: [allow.md](../../zh-CN/spec/allow.md).
+Status: started; pre-1.0.
 
 A check that lets something through on purpose reads the exemption from an entry file, never from
 code or a private list. Every entry says what it exempts, why, and until when, and the tools report

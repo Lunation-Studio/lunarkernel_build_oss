@@ -1,6 +1,6 @@
 # MCP server
 
-Status: started; pre-1.0. Chinese copy: [mcp.md](../../zh-CN/spec/mcp.md).
+Status: started; pre-1.0.
 
 `lunar mcp` serves lunar to an AI agent over the Model Context Protocol (MCP): the inspection
 commands, the commands that build, boot in QEMU, KMI-check and package a kernel, the read-only

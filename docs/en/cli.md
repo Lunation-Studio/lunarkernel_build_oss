@@ -1,7 +1,5 @@
 # Command reference
 
-Chinese copy: [cli.md](../zh-CN/cli.md).
-
 Every `lunar` command with its options. The JSON contracts of the inspection commands are in
 [spec/commands.md](spec/commands.md), the error codes in [spec/errors.md](spec/errors.md).
 

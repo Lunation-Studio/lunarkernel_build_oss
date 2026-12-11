@@ -1,6 +1,6 @@
 # Inspection commands
 
-Status: started; pre-1.0. Chinese copy: [commands.md](../../zh-CN/spec/commands.md).
+Status: started; pre-1.0.
 
 These commands answer questions about a build without compiling anything. Each prints text by
 default and one JSON document with `--json`. Every JSON document is an object whose first field is

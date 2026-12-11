@@ -1,7 +1,5 @@
 # KMI checks
 
-Chinese copy: [kmi.md](../../zh-CN/reference/kmi.md).
-
 The KMI gate, the protected exports list and force loading.
 
 ## KMI gate

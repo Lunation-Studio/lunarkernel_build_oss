@@ -1,7 +1,5 @@
 # Code structure
 
-Chinese copy: [architecture.md](../../zh-CN/contributing/architecture.md).
-
 How the Rust code of `lunar` is organized.
 
 ```

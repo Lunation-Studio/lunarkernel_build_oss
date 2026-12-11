@@ -1,6 +1,6 @@
 # Module groups of source repositories (`group.toml`)
 
-Status: started; pre-1.0. Chinese copy: [group.md](../../zh-CN/spec/group.md).
+Status: started; pre-1.0.
 
 A *module group* is a set of vendor modules that a device builds outside the features: the SoC
 modules, or a driver such as a fingerprint sensor. The board layers select groups by ID in

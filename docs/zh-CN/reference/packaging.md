@@ -1,7 +1,5 @@
 # AnyKernel3 打包
 
-英文原文：[packaging.md](../../en/reference/packaging.md)，两者不一致时以英文版为准。
-
 `lunar` 怎么把构建打成 AnyKernel3（AK3）刷机包。
 
 ## 上游与固定

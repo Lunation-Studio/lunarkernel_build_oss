@@ -1,7 +1,5 @@
 # 版本
 
-英文原文：[versions.md](../../en/reference/versions.md)，两者不一致时以英文版为准。
-
 产品版本、内核版本串（`uname -r`）、文件名和 tag。
 
 ## 产品版本

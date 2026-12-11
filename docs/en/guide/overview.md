@@ -1,7 +1,5 @@
 # Overview
 
-Chinese copy: [overview.md](../../zh-CN/guide/overview.md).
-
 What `lunar` builds, how a build runs and how the repositories divide the work.
 
 ## Goals and non-goals

@@ -30,7 +30,7 @@ features live in the vendor repository, which has its own CONTRIBUTING.md.
 - When you change behavior, update the documents that describe it in the same pull request:
   [docs/en/spec/](docs/en/spec/) for contracts, [docs/en/cli.md](docs/en/cli.md) for commands, and the Chinese
   copy under `docs/zh-CN/` of every document you touch under `docs/en/`. A README.md holds both
-  languages; the other documents at the top of the repository are in English only.
+  languages.
   `scripts/fmt.sh` rewrites the copies of the root README.md under `docs/en/` and `docs/zh-CN/`.
 - Commit messages are in English: a subject `<area>: <what changed>` and a body that says why.
 

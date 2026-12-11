@@ -1,6 +1,6 @@
 # Error codes
 
-Status: started; pre-1.0. Chinese copy: [errors.md](../../zh-CN/spec/errors.md).
+Status: started; pre-1.0.
 
 Every lunar error has a stable `code`. With `--json` it is printed in the error document together
 with `at` (where the problem is: a file with its line when known and the key, or a feature ID;

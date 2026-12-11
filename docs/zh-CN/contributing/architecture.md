@@ -1,7 +1,5 @@
 # 代码结构
 
-英文原文：[architecture.md](../../en/contributing/architecture.md)，两者不一致时以英文版为准。
-
 `lunar` 的 Rust 代码怎么组织。
 
 ```

@@ -69,7 +69,7 @@ cargo install --locked lunar-cli \
 - 文本和 JSON 报告相同的问题，默认的文本输出会合并重复问题。工具和 agent 用 `--json`。
 - 没有节失败时退出码为 0。某节缺工具时报 `unavailable`，并附 `tool.missing` 安装提示。全部开发工具见 `lunar doctor`。
 
-其余流程见 [CONTRIBUTING.md](../../CONTRIBUTING.md)，代码和 TOML 格式见 [STYLE.md](../../STYLE.md)（都只有英文版）。
+其余流程见 [CONTRIBUTING.md](../../CONTRIBUTING.md)，代码和 TOML 格式见 [STYLE.md](../../STYLE.md)。
 
 ## 目录
 
@@ -97,8 +97,8 @@ docs/                 Documentation, in docs/en/ and docs/zh-CN/
 | [参考](reference/) | 项目文件、特性格式、构建、KMI 检查、版本、打包、验证和插件。 |
 | [命令参考](cli.md) | 全部命令及选项。 |
 | [规范](spec/) | 稳定契约：查询类命令及其 JSON、错误码、`vendor.toml`、豁免条目、模块组和来源信任（`trust.toml`）。 |
-| [参与贡献](../../CONTRIBUTING.md)（英文） | 怎么准备环境、检查和提交改动。 |
-| [代码与配置格式](../../STYLE.md)（英文） | Rust、TOML 和文档的格式规则。 |
+| [参与贡献](../../CONTRIBUTING.md) | 怎么准备环境、检查和提交改动。 |
+| [代码与配置格式](../../STYLE.md) | Rust、TOML 和文档的格式规则。 |
 
 `lunar publish` 由维护者自用的命令插件提供，这个插件不公开。
 

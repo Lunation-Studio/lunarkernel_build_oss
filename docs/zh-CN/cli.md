@@ -1,7 +1,5 @@
 # 命令参考
 
-英文原文：[cli.md](../en/cli.md)，两者不一致时以英文版为准。
-
 `lunar` 的全部命令和选项。检查类命令的 JSON 契约见 [spec/commands.md](spec/commands.md)，
 错误码见 [spec/errors.md](spec/errors.md)。
 

@@ -1,6 +1,6 @@
 # 源码仓的模块组（`group.toml`）
 
-状态：已开始；1.0 之前。英文原文：[group.md](../../en/spec/group.md)，两者不一致时以英文版为准。
+状态：已开始；1.0 之前。
 
 *模块组*是设备在特性之外还要编的一组 vendor 模块，比如 SoC 模块，或者指纹传感器这类驱动。板级各层在
 `[kernel."<branch>"] module_groups` 里按 ID 选组（[板级分层](../reference/boards.md)）。

@@ -1,7 +1,5 @@
 # 板级分层
 
-英文原文：[boards.md](../../en/reference/boards.md)，两者不一致时以英文版为准。
-
 `boards/` 下的 SoC、OEM、OS 版本、设备和原厂固件分层。
 
 一台机器的特性、配置值、插件的键（比如我们 vendor 模块黑名单插件的黑名单列表）和原厂模块占用的保留字段，分写在 `boards/` 下的各板级层里，按 KMI 分支分表，profile 只写构建和打包的事。没有 `boards/` 就是没有设备。所有表写了未知字段都会报错（`config/device.rs`）。

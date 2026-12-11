@@ -1,7 +1,5 @@
 # Build pipeline plugins
 
-Chinese copy: [plugins.md](../../zh-CN/reference/plugins.md).
-
 Plugin protocol v1 for checks that run on a finished build.
 
 Checks that do not need to run on every build live outside the core as plugins. The first is the zram stress check, which lives in the official plugin vendor. The core only provides discovery, context, execution, result validation, and service commands that plugins can call (currently only `lunar qemu run`). The core and Rust plugins share the protocol types in `crates/plugin-api`.

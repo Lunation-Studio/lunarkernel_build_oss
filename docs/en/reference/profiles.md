@@ -1,7 +1,5 @@
 # Profiles
 
-Chinese copy: [profiles.md](../../zh-CN/reference/profiles.md).
-
 The format of a build profile, `profiles/<name>.toml`.
 
 A complete description of "what to build" for one build. Example (`profiles/gki-android14-6.1.toml`):

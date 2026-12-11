@@ -70,9 +70,9 @@ The stable contracts. Keep them true when you change behavior.<br>
 ## Contributing · 参与贡献
 
 - [Contributing](../CONTRIBUTING.md)<br>
-  <sub>[参与贡献](../CONTRIBUTING.md)（英文）</sub>
+  <sub>[参与贡献](../CONTRIBUTING.md)</sub>
 - [Code and configuration format](../STYLE.md)<br>
-  <sub>[代码与配置格式](../STYLE.md)（英文）</sub>
+  <sub>[代码与配置格式](../STYLE.md)</sub>
 - [Code structure](en/contributing/architecture.md)<br>
   <sub>[代码结构](zh-CN/contributing/architecture.md)</sub>
 - [lunar-style](../crates/style/README.md): the TOML style checker.<br>

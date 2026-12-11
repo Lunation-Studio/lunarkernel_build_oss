@@ -1,7 +1,5 @@
 # 项目与 lunar.toml
 
-英文原文：[project.md](../../en/reference/project.md)，两者不一致时以英文版为准。
-
 项目用到的仓库和目录、运行时目录，以及 `lunar.toml` 里的全局设置。
 
 ## 本仓库

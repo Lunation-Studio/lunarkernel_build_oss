@@ -1,7 +1,6 @@
 # vendor 仓库
 
 状态：schema 1，1.0 之前（`0.x` 版本可能改动，每次都给迁移办法）。
-英文原文：[vendor.md](../../en/spec/vendor.md)，两者不一致时以英文版为准。
 
 *vendor* 是放 LunarKernel 特性的 git 仓库，也可以是*没有特性的 vendor*，只放构建流水线插件（[见下](#没有特性的-vendor)）。构建项目（`lunar.toml`）只写每个 vendor 去哪取；
 vendor 自己在根目录的 `vendor.toml` 里说明自己是什么。

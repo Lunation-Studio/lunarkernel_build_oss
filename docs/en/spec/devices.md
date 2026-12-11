@@ -1,6 +1,6 @@
 # Device data repositories (`devices`)
 
-Status: started; pre-1.0. Chinese copy: [devices.md](../../zh-CN/spec/devices.md).
+Status: started; pre-1.0.
 
 A device data repository holds the metadata of stock module sets: for each module set its
 `meta.toml` (what `lunar modules extract` wrote) and `release.toml` (where its archive is). The

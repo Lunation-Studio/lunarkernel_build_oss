@@ -1,6 +1,6 @@
 # Source trust (`trust.toml`)
 
-Status: started; pre-1.0. Chinese copy: [trust.md](../../zh-CN/spec/trust.md).
+Status: started; pre-1.0.
 
 A project lists the repositories it trusts in `trust.toml` at its root. Every repository URL that
 `lunar.toml`, `lunar.lock` or the project's own files name must be in it, except lunar's defaults

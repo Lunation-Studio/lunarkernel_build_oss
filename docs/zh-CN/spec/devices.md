@@ -1,6 +1,6 @@
 # 机型数据仓（`devices`）
 
-状态：已开始；1.0 之前。英文原文：[devices.md](../../en/spec/devices.md)，两者不一致时以英文版为准。
+状态：已开始；1.0 之前。
 
 机型数据仓放原厂模块集的元数据：每个模块集一份 `meta.toml`（`lunar modules extract` 写的那份）和一份
 `release.toml`（归档在哪里）。归档本身，也就是从真机固件里提取的厂商模块，是 Release 附件，不进 git。

@@ -1,7 +1,6 @@
 # Index repositories
 
 Status: schema 1, pre-1.0 (`0.x` releases may change it; each change comes with a migration path).
-Chinese copy: [index.md](../../zh-CN/spec/index.md).
 
 An *index repository* is a git repository that lists vendors and their releases, so that a project
 can find a vendor and the commit of each release. It is data only. What a project trusts and what
